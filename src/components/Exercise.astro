@@ -1,0 +1,21 @@
+---
+import type { Exercise } from '../lib/schemas';
+import Decide from '../practice/Decide'; import Sort from '../practice/Sort'; import Score from '../practice/Score';
+import SpotIssues from '../practice/SpotIssues'; import FixIt from '../practice/FixIt'; import Write from '../practice/Write';
+import Canvas from '../practice/Canvas'; import CodeTranscript from '../practice/CodeTranscript'; import ReadData from '../practice/ReadData';
+import FlowBuilder from '../practice/FlowBuilder'; import FieldTask from '../practice/FieldTask';
+interface Props { ex: Exercise; k: string }
+const { ex, k } = Astro.props;
+const { title, intro } = ex;
+---
+{ex.component === 'Decide' && <Decide client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'Sort' && <Sort client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'Score' && <Score client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'SpotIssues' && <SpotIssues client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'FixIt' && <FixIt client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'Write' && <Write client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'Canvas' && <Canvas client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'CodeTranscript' && <CodeTranscript client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'ReadData' && <ReadData client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'FlowBuilder' && <FlowBuilder client:visible {k} {title} {intro} data={ex.data} />}
+{ex.component === 'FieldTask' && <FieldTask client:visible {k} {title} {intro} data={ex.data} />}

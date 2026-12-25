@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Portfolio from '../islands/Portfolio';
+import { modules } from '../data/curriculum';
+import { withBase } from '../lib/base';
+---
+<Base title="Portfolio" section="Portfolio"><header class="page-head no-print"><p style="font:700 var(--t-xxl)/1.1 var(--font-ui);color:var(--ink);margin:0">Portfolio</p><p>Your project work, put together as a case study.</p></header><Portfolio client:load modules={modules.map((m) => ({ n: m.n, title: m.title, lessons: m.lessons.map((l) => l.id) }))} path={withBase('/path/')} /></Base>

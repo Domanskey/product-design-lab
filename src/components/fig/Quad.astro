@@ -1,0 +1,7 @@
+---
+import { inline } from '../../lib/rich';
+/** Two by two. Cells run top left, top right, bottom left, bottom right. `hot` highlights one cell. */
+interface Props { caption: string; x: [string, string]; y: [string, string]; cells: [string, string][]; hot?: number }
+const { caption, x, y, cells, hot } = Astro.props;
+---
+<figure class="fig"><div class="f-quad"><span class="y">{y[0]} → {y[1]}</span>{cells.map(([t, d], i) => <div class:list={['c', { hot: i === hot }]}><b>{t}</b><span set:html={inline(d)} /></div>)}<span class="x"><span>{x[0]}</span><span>{x[1]}</span></span></div><figcaption>{caption}</figcaption></figure>

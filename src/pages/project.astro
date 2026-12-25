@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Project from '../islands/Project';
+import { getMeta } from '../lib/lessons';
+const lessons = await getMeta();
+---
+<Base title="Project" section="Project"><header class="page-head"><h1>Project</h1><p>One product, from first question to case study.</p></header><Project client:load {lessons} /></Base>

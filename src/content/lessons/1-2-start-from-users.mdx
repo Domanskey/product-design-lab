@@ -1,0 +1,288 @@
+---
+id: "1.2"
+title: Start from users
+module: 1
+order: 2
+minutes: 38
+topics:
+  - user-centered-design
+  - agile-ux-lean-ux
+summary: Put real people into the process early, even when the sprint has two weeks and nobody planned time for research.
+objectives:
+  - Plan a small round of research that fits inside a two-week sprint
+  - Spot when a team is designing for itself
+  - Choose between Agile and Lean habits for a given risk
+situation: |-
+  Monday morning, sprint planning. Your team builds software that helps schools send letters to parents. The backlog says: "Redesign the consent form for school trips. 8 points. Designer: you. Start building Thursday."
+
+  You ask who has talked to parents. The product manager says: "We are all parents here. We know what they need." Two people laugh. Nobody writes anything down.
+
+  You look at the team: six people, all fluent in the local language, all comfortable with apps, all with office jobs. The school that complained is in a district where many families share one phone and fill in forms late at night after a shift.
+
+  You have three days until the engineers need something to build. A full study is impossible. Doing nothing feels wrong. What can you do by Thursday?
+firstTry:
+  component: Decide
+  title: Three days until building starts
+  intro: Pick the best use of your time before Thursday.
+  data:
+    scenes:
+      - id: a
+        text: The engineers start on Thursday. You have about ten free hours until then.
+        choices:
+          - text: Use the ten hours to design the best form you can. Ask parents after it ships.
+            verdict: weak
+            feedback: The form will reflect the six people in the room. If it fails for shared phones, you will learn that from complaints, after the code is written.
+          - text: Spend two hours with three parents from that school, watching them fill in the current form. Design with the rest.
+            verdict: strong
+            feedback: Three people will not tell you everything, but they can show you problems nobody in the room has. You keep eight hours to design.
+          - text: Send a survey to all parents tonight.
+            verdict: partial
+            feedback: You would hear from more people, but only from those who answer surveys, and only what they can put into words. Watching someone get stuck shows more, faster.
+          - text: Ask to move the sprint by three weeks so you can do proper research.
+            verdict: weak
+            feedback: Sometimes that is right, for big and risky work. For one form it spends a lot of trust on something that two hours could begin to answer.
+    debrief: "You do not have to choose between a perfect study and no study. The question is always: what is the smallest contact with real people that could change what we build this week?"
+case:
+  company: An online retailer and the "$300 million button"
+  story: |-
+    Jared Spool's team studied a large online shop. After people filled their cart and pressed Checkout, they met a small form: email, password, **Login**, **Register** and a link for forgotten passwords. The shop's team believed it would save returning customers time.
+
+    Watching real shoppers told a different story. New customers resented having to register. One said: "I'm not here to enter into a relationship." Returning customers could not remember which email or password they had used. In the shop's own data, 45 percent of customers had more than one registration, and around 160,000 password requests came in every day.
+
+    The designers replaced Register with a **Continue** button and a sentence saying that no account was needed.
+  question: The team had good reasons for the login form. Why did they not see the problem themselves, and what finally showed it?
+  takeaway: |-
+    They knew the form too well and saw it as a favor to repeat customers. Watching people buy, and then checking the database, showed that the favor worked for almost nobody.
+
+    According to Spool, purchases rose by 45 percent and the shop took an additional 300 million dollars in the first year. The method behind it was simple: sit next to people who are spending their own money.
+  caveat: Spool does not name the retailer, and the figures come from his article alone, so nobody outside can check them. The observed behavior is the solid part. Treat the money as an illustration.
+  sources:
+    - title: The $300 Million Button, Center Centre
+      url: https://articles.centercentre.com/three_hund_million_button/
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: A sprint with too little time
+    intro: You design for a delivery company. Drivers use the app to report damaged parcels. You have one sprint.
+    data:
+      meters:
+        - id: evidence
+          label: Evidence from drivers
+          start: 0
+        - id: time
+          label: Time left
+          start: 5
+      scenes:
+        - id: plan
+          text: 'Day 1. The goal says "faster damage reports". The product manager, Ilse, has a sketch: a form with nine fields. Building starts on day 5.'
+          choices:
+            - text: Ask to ride along with one driver tomorrow morning, and invite an engineer.
+              verdict: strong
+              feedback: Half a day. You see the driver standing in the rain with one free hand. The nine-field form suddenly looks different to you and to the engineer.
+              next: ride
+              effects:
+                evidence: 2
+                time: -1
+            - text: Read the last 100 damage reports instead.
+              verdict: partial
+              feedback: Good and cheap. You find that most reports have one photo and two words. You learn what people send, but not why they send so little.
+              next: ride
+              effects:
+                evidence: 1
+                time: -1
+            - text: Improve the sketch. Nine clear fields are better than nine unclear ones.
+              verdict: weak
+              feedback: You made the wrong thing neater. Nobody has asked yet whether nine fields can be filled in at a doorstep.
+              next: late
+              effects:
+                time: -1
+        - id: late
+          text: 'Day 4. The form looks good. An engineer who used to deliver parcels says: "I would never fill that in. I have 90 stops." Building starts tomorrow.'
+          choices:
+            - text: Print the form and try it with two drivers at the depot at 6 in the morning. Bring a one-photo version too.
+              verdict: strong
+              feedback: Late, but not too late. Both drivers ignore the long form and use the photo one.
+              next: bet
+              effects:
+                evidence: 2
+                time: -1
+            - text: Thank them for the input and hand over the design. One opinion is not research.
+              verdict: weak
+              feedback: True, one opinion is not proof. But it is a warning from someone who did the job, and checking it would take one early morning.
+              next: bet
+              effects:
+                evidence: -1
+                time: -1
+        - id: ride
+          text: 'Day 2. You learned that drivers report damage with one hand, in under 20 seconds, or not at all. Ilse worries: "But the claims team needs all nine fields."'
+          choices:
+            - text: Ask the claims team which fields they act on, and which they could get from the order number.
+              verdict: strong
+              feedback: They are users too. It turns out that five fields are already known from the barcode, and two are never read.
+              next: bet
+              effects:
+                evidence: 2
+                time: -1
+            - text: Side with the drivers. They are the users, so the form gets one field.
+              verdict: partial
+              feedback: Drivers matter, but the people who read the reports are users of the same service. If claims cannot work, damage reports become useless, however fast.
+              next: bet
+              effects:
+                evidence: 0
+            - text: Keep nine fields and make them optional.
+              verdict: weak
+              feedback: It feels like a compromise. In practice drivers still see a wall of fields, and claims still gets empty ones.
+              next: bet
+              effects:
+                time: -1
+        - id: bet
+          text: "Day 5. You propose: scan the barcode, take one photo, tap one of four damage types. Engineers estimate four days. How do you write the goal for the sprint?"
+          choices:
+            - text: '"We believe drivers will report damage at the door if it takes under 20 seconds. We test it with 5 drivers in one depot. We are wrong if fewer than half of damaged parcels get a report."'
+              verdict: strong
+              feedback: This is a bet that can lose. It names the people, the behavior, the size and the number that would change your mind.
+              next: done
+              effects:
+                evidence: 1
+            - text: '"Ship the new damage form to all drivers and measure satisfaction."'
+              verdict: partial
+              feedback: It has a measure, but satisfaction will not tell you if damage gets reported. And releasing to everyone makes a mistake expensive.
+              next: done
+            - text: '"Finish the damage form: 8 points."'
+              verdict: weak
+              feedback: That measures how busy you were. You could finish all 8 points and learn nothing.
+              next: done
+      ends:
+        - id: done
+          title: End of the sprint
+          text: Something small is in the hands of a few drivers. Whatever happens next, you will find out in days and not in a quarter.
+      debrief: |-
+        You never had enough time for "proper" research, and you still had many chances to meet users. A ride along, a printout at the depot, a question to the claims team. Each took less than a day.
+
+        Also notice who counts as a user. The person tapping the screen and the person reading the result are both part of the experience.
+projectStep:
+  prompt: |-
+    Plan the first contact with real users for your project. You will use the practice pack for the interviews, but write the plan as if you had to do it this week, with one engineer and ten free hours.
+
+    Finish with one bet in the Lean UX form.
+  artifact:
+    type: learning-plan
+    title: Learning plan
+  buildsOn:
+    - "1.1"
+  fields:
+    - id: who-i-need-to-meet-and-who-i
+      label: Who I need to meet, and who is easy to forget
+      hint: Include people who are affected but do not use the screen
+      rows: 4
+    - id: what-i-will-watch-or-ask
+      label: What I will watch or ask
+      hint: Something they do, not only what they think
+      rows: 4
+    - id: how-it-fits-into-ten-hours
+      label: How it fits into ten hours
+      hint: "Be concrete: when, where, how many"
+      rows: 4
+    - id: my-first-bet
+      label: My first bet
+      hint: We believe … We will know we are wrong if …
+      rows: 4
+  rubric:
+    - Would the plan put you in contact with someone unlike you or your friends?
+    - Does it include watching behavior, not only asking for opinions?
+    - Could you really do it in ten hours?
+    - Does the bet say what result would prove it wrong?
+  example: |-
+    **Who (Clinic Queue).** Patients who book by phone, and the receptionist who answers. Easy to forget: relatives who book for someone else.
+
+    **What.** Sit in the waiting room for one morning. Note what people ask at the desk. Ask three of them to show me how they booked today.
+
+    **Ten hours.** Tuesday 8 to 12 in the clinic. Wednesday two hours with the receptionist on her break and after closing. The rest to write up and share.
+
+    **Bet.** We believe people arrive too early because they do not trust the time they were given. We are wrong if most of them say they came early for another reason, such as the bus.
+  exampleWhy: It fits the time, it starts with watching, and it includes the receptionist, whose day the product will change most. The bet can fail, and either result tells the team what to do next.
+fieldTask:
+  prompt: Ask someone who did not grow up with smartphones, or who uses one very differently from you, to do one task in an app you know well. Say nothing for three minutes. Write down the first moment you wanted to help.
+  minutes: 15
+videos:
+  - id: Y_C9jKXUVnE
+    title: What is Lean UX?
+    channel: NNgroup
+    minutes: 4.4
+    why: A clear short explanation of Lean UX and why it talks about assumptions.
+    watchFor: What does Lean UX use in place of detailed documents?
+    checkedOn: 2026-12-26
+  - id: XLvx-hCmKPk
+    title: Attributes of Effective Agile UX
+    channel: NNgroup
+    minutes: 3.5
+    why: Shows what teams that do UX well inside Agile have in common.
+    watchFor: Which of these habits could one designer start alone?
+    checkedOn: 2026-12-26
+readings:
+  - title: User centered design
+    url: https://ixdf.org/literature/topics/user-centered-design
+    publisher: Interaction Design Foundation
+    why: A good map of the process and its principles, with examples for each stage.
+    checkedOn: 2026-12-26
+  - title: "Lean UX and Agile: study guide"
+    url: https://www.nngroup.com/articles/lean-ux-agile-study-guide/
+    publisher: Nielsen Norman Group
+    why: A collection to return to when you join your first Agile team.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Building starts in three days and nobody has talked to a user. What do you do first?
+    a: Find two or three real users and watch them do the task with whatever exists now. Then design with the time that is left.
+  - q: 'A colleague says: "We are all users of this, so we know." What is the risk?'
+    a: The team knows too much about the product and is often similar to each other. Check with someone unlike you before you rely on it.
+  - q: The team is guessing and a mistake would be costly. Ship small, or stop and learn?
+    a: Stop and learn. Talk to people before anyone writes code. Ship small when mistakes are cheap to fix.
+  - q: How do you turn "build a reminder" into a Lean UX bet?
+    a: Name the people, the behavior you expect to change, and the result that would prove you wrong. Then do the smallest test of that.
+  - q: The third round of interviews repeats the second. What now?
+    a: Stop and decide. More research would only delay the next step.
+---
+
+**User-centered design** means that decisions start from the people who will use the product, and are checked with them again and again. It is not a phase at the beginning. It is a loop that keeps running.
+
+The opposite is not evil. It is ordinary. Teams design for themselves because they are the users they know best. The trouble is that a team knows too much. You know what "sync" means, where the button hides and why the form needs a reference number. Your users know none of that.
+
+## The loop
+
+<Flow caption="The loop is the same for a one-day fix and a one-year project. Only the size changes." items={[["Context", "Who are they, where are they, what are they doing?"], ["Need", "What must they get done?"], ["Design", "Make something they can react to"], ["Check", "Watch them use it"]]} loop="Repeat until the problems you find are small" />
+
+Two rules keep it honest. First, **watch what people do, not only what they say**. Second, **test the design, not the person**. When someone gets lost, the form failed, not the parent.
+
+## Where Agile fits
+
+**Agile** is a way of building in short rounds, often two weeks, called sprints. Each round ends with something that works. The team can change direction after every round.
+
+Agile solved a real problem: plans that were wrong for a year before anyone noticed. But it was written by software developers, and it says little about how to find out what people need. So design often gets squeezed into the same two weeks as building. The designer draws on Monday what engineers need on Tuesday, and research disappears.
+
+Teams that make it work usually do three things:
+
+- **Look one step ahead.** While engineers build this sprint's work, the designer learns about the next one or two.
+- **Keep a steady rhythm of contact.** Talking to a few users every week or two beats a large study once a year. Nobody has to ask for permission each time.
+- **Share the watching.** One engineer who sees a parent struggle needs no convincing slide.
+
+## Where Lean UX fits
+
+**Lean UX** starts from a different worry: that we build the wrong thing very efficiently. It treats every idea as a bet. Instead of "we will build a reminder", the team writes: "We believe that a reminder will get more forms back on time. We will know if returned forms rise in one school." Then it does the smallest thing that could prove the bet wrong.
+
+That small thing is often called a **minimum viable product**: the least you can put in front of people to learn something true. It is not a bad first version. It can be a paper form, a phone call or an email sent by hand.
+
+<Pair caption="Same week, same team. The difference is what counts as progress." weak="Progress is output" strong="Progress is learning" a={["Eight points finished", "The form matches the mockup", "Feedback arrives after launch", "Changing the plan is a failure"]} b={["We know why forms come back late", "Three parents completed it without help", "Feedback arrives before building", "Changing the plan is the point"]} />
+
+You do not need to pick a team flag. Agile is about how to **deliver** in small steps. Lean UX is about how to **decide** in small steps. User-centered design supplies what both need: contact with the people you serve.
+
+## How much research is enough?
+
+Match it to the cost of being wrong. Ask two questions: how sure are we, and how bad is it if we are not?
+
+<Quad caption="A two-minute way to size research in a planning meeting." x={["We have evidence", "We are guessing"]} y={["Cheap to fix", "Costly to fix"]} cells={[["Check once", "One quick test before building"], ["Stop and learn", "Talk to people before anyone writes code"], ["Just ship", "Watch the results"], ["Ship small", "Release to a few and look closely"]]} hot={1} />
+
+## When not to lead with user research
+
+Some questions have known answers. You do not need interviews to learn that text must be readable or that a button should look like one. Use existing guidance and spend your research time on what is particular to your users.
+
+Research can also become a way to avoid deciding. If a third round of interviews tells you the same thing as the second, stop. And users can tell you about their problems, but they are not responsible for the solution. "Parents asked for a chat" is a clue about a need. It is not a design.

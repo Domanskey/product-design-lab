@@ -1,0 +1,6 @@
+---
+import { inline } from '../../lib/rich';
+interface Props { caption: string; head: string[]; rows: string[][] }
+const { caption, head, rows } = Astro.props;
+---
+<figure class="fig"><div class="scroll" tabindex="0" role="region" aria-label={caption}><table class="f-tbl"><thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row" set:html={inline(c)} /> : <td set:html={inline(c)} />)}</tr>)}</tbody></table></div><figcaption>{caption}</figcaption></figure>

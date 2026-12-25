@@ -1,1 +1,10 @@
-<html lang="en"><head><meta charset="utf-8"><title>Product Design Lab</title></head><body><h1>Product Design Lab</h1></body></html>
+---
+import Base from '../layouts/Base.astro';
+import Today from '../islands/Today';
+import { getMeta } from '../lib/lessons';
+import { withBase } from '../lib/base';
+import { allLessons } from '../data/curriculum';
+const lessons = await getMeta();
+const urls = { review: withBase('/review/'), project: withBase('/project/'), settings: withBase('/settings/'), path: withBase('/path/'), portfolio: withBase('/portfolio/') };
+---
+<Base title="Product Design Lab" section="Today"><Today client:load {lessons} total={allLessons.length} {urls} /></Base>

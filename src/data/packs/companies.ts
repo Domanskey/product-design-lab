@@ -1,0 +1,32 @@
+import type { BriefId } from '../../lib/store';
+
+/** One-page company briefs. Everything here is invented for practice. */
+export const companies: Record<BriefId, { heading: string; body: string }[]> = {
+  leftovers: [
+    { heading: 'The company', body: 'Leftovers Home is a team of eleven people. Its app helps households use up food before it spoils. It launched 14 months ago and has 38,000 registered accounts. A small investment runs out in about ten months.' },
+    { heading: 'How it earns money', body: 'The app is free for one person. A household plan costs €29 a year and lets several people share a food list. About 3 percent of accounts pay. A supermarket chain is interested in a partnership, but it wants to see that people keep using the app.' },
+    { heading: 'What the business wants', body: '- More households still active after the first month. Today it is roughly one in eight.\n- 2,000 paying households by the end of next year, up from about 1,100.\n- A story the supermarket partner can believe.' },
+    { heading: 'Who uses it', body: 'Mostly adults between 25 and 55 who cook at home several times a week. Many live with a partner or children. People install the app after a clear-out of the fridge, or in January.' },
+    { heading: 'What exists today', body: 'People add food by typing or by scanning a barcode. The app shows a list sorted by date and sends a reminder at 12:00 when something is about to expire. It suggests recipes from a licensed collection. The barcode scanner took four months to build, and the founders are proud of it.' },
+    { heading: 'Constraints', body: '- One designer, three engineers, one product manager.\n- The recipe license ends in eight months and is expensive.\n- Fresh food has no barcode, and there is no reliable way to know an expiry date without asking.\n- The app must not give unsafe advice about spoiled food. The team follows one rule: when in doubt, say so.\n- iPhone and Android, one shared codebase.' },
+    { heading: 'What people in the company believe', body: 'Ines, a founder, thinks people waste food because they forget it. Tobias, who runs marketing, thinks guilt is the strongest motivator. Marek, an engineer, thinks scanning must become faster. Nobody has checked.' },
+  ],
+  clinic: [
+    { heading: 'The clinic', body: 'Lindenhof is a small family clinic in a town of 24,000 people. It has four doctors, two nurses and three receptionists. Around 110 patients come in on a normal day, and the phone rings about 190 times.' },
+    { heading: 'How it earns money', body: 'Most visits are paid by public health insurance at fixed rates. An empty slot earns nothing, and a day that runs late costs overtime. The clinic does not want to see more patients per hour. It wants fewer empty slots and calmer days.' },
+    { heading: 'What the clinic wants', body: '- Fewer missed appointments. Today about one in nine.\n- Fewer calls at the desk between 8:00 and 10:00.\n- Patients who complain less about waiting, and staff who stay. One receptionist left last spring.' },
+    { heading: 'Who uses it', body: 'Patients of every age, from parents with babies to people over 85. About a fifth prefer a language other than the local one. Relatives and carers often book for someone else. Receptionists use the calendar all day.' },
+    { heading: 'What exists today', body: 'Patients can call, come in, or use an online booking page that was added two years ago. About 22 percent of bookings are made online. The page shows free times but not what to choose when you are unsure. In the waiting room, names are called out. Nobody is told about delays unless they ask.' },
+    { heading: 'Constraints', body: '- The booking system belongs to an outside supplier. It can share free slots and take bookings. It cannot reorder a day or estimate delays.\n- Health data is protected by law. No names on public screens, and no health details in text messages.\n- No app that must be installed. The clinic tried one and 60 people used it.\n- Budget for one designer and one engineer for four months.\n- Urgent cases always go first.' },
+    { heading: 'What people in the clinic believe', body: 'Dr. Lind, who owns the clinic, thinks patients are careless about appointments. Petra, the senior receptionist, thinks online booking creates more work than it saves. Samir, a nurse, thinks people would accept waiting if someone told them the truth. Nobody has checked.' },
+  ],
+  paid: [
+    { heading: 'The company', body: 'Paid is a team of nine people. Its web app lets freelancers write invoices and see who has paid. It has 6,400 active accounts, mostly designers, translators, photographers and developers who work alone.' },
+    { heading: 'How it earns money', body: 'Writing up to three invoices a month is free. The full plan costs €9 a month. About 1,500 people pay. Many cancel after four or five months, often in a quiet month without invoices.' },
+    { heading: 'What the business wants', body: '- Fewer cancellations. About 7 percent of paying customers leave every month.\n- To be known for one thing: helping people get paid on time.\n- No rise in support cost. Two people answer all messages.' },
+    { heading: 'Who uses it', body: 'Freelancers with 3 to 15 clients. Their income goes up and down. Many do invoices late in the evening or at the end of the month. Their clients also see the product: every invoice and reminder arrives in a client’s inbox.' },
+    { heading: 'What exists today', body: 'People create an invoice from a template and send it as a PDF by email. The dashboard shows totals and a list. When an invoice is late, a red label appears. There is a "Send reminder" button with one fixed text. About one in five late invoices ever gets a reminder.' },
+    { heading: 'Constraints', body: '- Invoices are legal documents. Once sent, they cannot be edited, only corrected with a new document.\n- The bank connection only works in some countries and is delayed by up to a day, so the app may not know that an invoice was paid.\n- Late fees and rules differ by country. The app cannot give legal advice.\n- One designer, two engineers.\n- Emails come from the company’s address and must not end up in spam.' },
+    { heading: 'What people in the company believe', body: 'Noor, the founder and a former freelancer, thinks people feel ashamed to ask for money. Viktor, who runs growth, wants fully automatic reminders. Elin, in support, thinks many invoices are late because something on them was wrong. Nobody has checked.' },
+  ],
+};

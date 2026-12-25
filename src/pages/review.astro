@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Review from '../islands/Review';
+import { getLessons, slugOf } from '../lib/lessons';
+import { lessonPath, withBase } from '../lib/base';
+const cards = (await getLessons()).flatMap(({ data: d }) => d.reviewCards.map((c, i) => ({ id: `${d.id}#${i}`, q: c.q, a: c.a, lesson: d.title, href: lessonPath(slugOf(d.id)) })));
+---
+<Base title="Review" section="Review"><header class="page-head"><h1>Review</h1><p>Short questions about decisions, repeated just before you would forget them.</p></header><Review client:load {cards} path={withBase('/path/')} /></Base>

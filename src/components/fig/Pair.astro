@@ -1,0 +1,7 @@
+---
+import { inline } from '../../lib/rich';
+/** Weak against strong, side by side. */
+interface Props { caption: string; weak: string; strong: string; a: string[]; b: string[] }
+const { caption, weak, strong, a, b } = Astro.props;
+---
+<figure class="fig"><div class="f-pair"><div><strong>{weak}</strong><ul>{a.map((x) => <li set:html={inline(x)} />)}</ul></div><div><strong>{strong}</strong><ul>{b.map((x) => <li set:html={inline(x)} />)}</ul></div></div><figcaption>{caption}</figcaption></figure>

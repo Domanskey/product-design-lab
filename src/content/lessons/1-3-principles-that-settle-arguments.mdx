@@ -1,0 +1,252 @@
+---
+id: "1.3"
+title: Principles that settle arguments
+module: 1
+order: 3
+minutes: 36
+topics:
+  - design-principles
+  - functionality-over-polish
+  - iteration-over-perfection
+summary: Write principles that take a side, then use them to end a real disagreement about polish, scope and speed.
+objectives:
+  - Write design principles that rule something out
+  - Settle a design disagreement by using a principle and not by rank
+  - Decide what must work now and what can improve later
+situation: |-
+  Your team is two weeks from launching a page where people report broken street lights. The meeting has been going for fifty minutes.
+
+  One designer wants an animated map, because "this is people's first impression of the city". An engineer wants to launch today with a plain form, because "done is better than perfect". The manager says the form must also work for graffiti and potholes, "since we are at it".
+
+  Everyone is smart. Everyone cares. All three quote something they believe in: quality, speed, ambition. The loudest person is starting to win.
+
+  On the wall hangs a poster with the team's design principles: "Simple. Beautiful. Innovative. User-friendly." You read it twice. It does not help. Which side would "simple" take here? What would a useful poster have said?
+firstTry:
+  component: Sort
+  title: Which of these would settle an argument?
+  intro: Imagine each sentence on the poster. Could someone use it to win or lose the street light debate?
+  data:
+    groups:
+      - id: useful
+        label: Would settle something
+      - id: empty
+        label: Everyone would nod
+    cards:
+      - id: simple
+        text: Keep it simple
+        answer:
+          - empty
+        why: All three people think their version is simple. Nobody would argue for "complicated", so the sentence rules nothing out.
+      - id: dark
+        text: It must work on a cheap phone, in the dark, with one hand
+        answer:
+          - useful
+        why: The animated map now has to prove that it does. This sentence can say no.
+      - id: delight
+        text: Delight our users
+        answer:
+          - empty
+        why: Pleasant, but the map designer and the form engineer would both claim it.
+      - id: one
+        text: Do one thing completely before starting a second
+        answer:
+          - useful
+        why: "It answers the manager directly: potholes come after street lights work from report to repair."
+      - id: quality
+        text: Quality in everything we do
+        answer:
+          - empty
+        why: Who is against quality? It gives no way to choose between two kinds of it.
+      - id: fast
+        text: A reported light today beats a prettier report next month
+        answer:
+          - useful
+        why: It takes a side between speed and beauty. You may disagree with it, which is exactly why it is useful.
+    debrief: 'Try the opposite test: could a sensible team believe the reverse? "Show everything at once" is a sensible principle for a trading screen, so "one thing at a time" says something. Nobody would choose "make it confusing", so "make it clear" says nothing.'
+case:
+  company: GOV.UK design principles
+  story: |-
+    In 2012 the UK's Government Digital Service was replacing many separate government websites with one, GOV.UK. Hundreds of people across departments would make decisions about it, and most of them would never meet.
+
+    The team published ten design principles as one simple web page, where every principle had its own link. Its authors wrote that too many design guidelines appear as huge PDFs that go unread. Under each principle they put examples of real work.
+
+    One of them reads "Do the hard work to make it simple". The text says that making something look simple is easy, while making it simple to use is much harder, and that "It's always been that way" is not an acceptable answer. Another tells teams to start small and iterate, and adds that a prototype that does not work should be scrapped.
+  question: '"Make it simple" would be an empty principle. What makes "Do the hard work to make it simple" able to settle an argument?'
+  takeaway: |-
+    It names who pays. The hard work belongs to the government, not to the citizen. When a department says "our system needs this reference number, so people must type it in", the principle takes a side: find a way to look it up.
+
+    The form mattered as well. One page, a link for each principle, real examples. People can paste a link into an argument, and more than a decade later the page is still online and maintained.
+  caveat: The sources describe the principles and the intention behind them. They do not measure how often teams follow them.
+  sources:
+    - title: Government Design Principles, GOV.UK
+      url: https://www.gov.uk/guidance/government-design-principles
+      checkedOn: 2026-12-26
+    - title: Introducing the design principles, Government Digital Service
+      url: https://gds.blog.gov.uk/2012/04/03/introducing-the-design-principles-alpha-for-gds/
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Principles that can lose
+    intro: Write two principles for the street light service, then use one to end the meeting.
+    data:
+      task: |-
+        The service lets people report a broken street light. This is what the team knows:
+
+        - Most reports are made outdoors, in the evening, on a phone.
+        - A third of reports lack a usable location, so crews cannot find the light.
+        - Many people report the same light, then call to ask if anyone is coming.
+        - The launch is in two weeks. One designer wants an animated map. One engineer wants to ship the plain form today. The manager wants potholes and graffiti too.
+      fields:
+        - id: principle-1
+          label: Principle 1
+          rows: 4
+          hint: State it, then add "even if …" and name what you give up
+        - id: principle-2
+          label: Principle 2
+          rows: 4
+          hint: It should come from a different fact than the first one
+        - id: end-the-argument
+          label: End the argument
+          rows: 5
+          hint: Disagreement, principle, result, cost. Four sentences you could say out loud
+        - id: what-ships-in-two-weeks-and
+          label: What ships in two weeks, and what comes in the next round
+          rows: 4
+          hint: A thin slice, plus the question the next round answers
+      rubric:
+        - Could a sensible team believe the opposite of each principle?
+        - Does each principle come from a fact about these users, not from general advice?
+        - Does your statement use the principle to say no to something specific?
+        - Does it say what the decision costs?
+        - Is the first release small, but complete from report to repair?
+      example: |-
+        **Principle 1.** A crew must be able to find the light, even if reporting takes one more step.
+
+        **Principle 2.** Tell people what happens next, even if the news is "nothing yet".
+
+        **End the argument.** We disagree about the map and about shipping today. We agreed that crews must be able to find the light. So we do not ship today's form, which has no usable location, and we do not build the animated map either: we ask for the phone's location and the number on the lamp post. It costs us a week and a less impressive first screen.
+
+        **Two weeks.** Street lights only: location, lamp number, confirmation with a status link. Next round: do status links reduce calls? If yes, we add potholes.
+      exampleWhy: The first principle disappoints both the map designer and the engineer, for a reason both can check. It comes from the third of reports without a location. The scope is one kind of report, but it runs from the street to the crew and back to the person. Potholes are not rejected, they wait for an answer.
+projectStep:
+  prompt: |-
+    Write three design principles for your project. Base each one on something in the brief, or on a question from your first read. You will change them when research proves you wrong, and that is fine.
+
+    Then test each against a disagreement you can imagine in this company.
+  artifact:
+    type: principles
+    title: Design principles
+  buildsOn:
+    - "1.1"
+    - "1.2"
+  fields:
+    - id: principle-1-and-its-reason
+      label: Principle 1 and its reason
+      rows: 4
+    - id: principle-2-and-its-reason
+      label: Principle 2 and its reason
+      rows: 4
+    - id: principle-3-and-its-reason
+      label: Principle 3 and its reason
+      rows: 4
+    - id: a-disagreement-one-of-them-s
+      label: A disagreement one of them settles
+      hint: Who wants what, and who gives way?
+      rows: 4
+  rubric:
+    - Does every principle name what you give up?
+    - Can you point to a fact or an open question behind each one?
+    - Do the three cover different kinds of decisions?
+    - Did the example disagreement end with a clear loser?
+  example: |-
+    **1.** Chasing money must never make the freelancer feel rude, even if a harder tone would work faster. Reason: the brief says users fear losing clients.
+
+    **2.** Show one next step, not a dashboard, even if experts want charts. Reason: people open the app between jobs.
+
+    **3.** Never send anything to a client that the freelancer has not seen, even if automation would save time. Reason: one wrong reminder can end a contract. Still a guess, to be checked in interviews.
+
+    **Disagreement (Paid brief).** Marketing wants reminders to go out automatically from day one. Principle 3 says no: the first version drafts them and waits for a tap. Marketing gives way on speed.
+  exampleWhy: Each has an "even if" that hurts somebody. The third is honest about being a guess and says how it will be checked. The disagreement is realistic for this company, not a generic one.
+fieldTask:
+  prompt: Pick an app you like. From its behavior alone, write down one principle its team seems to follow and what it gives up for that. Find one screen that breaks the rule.
+  minutes: 10
+videos:
+  - id: QKdcORGxaD8
+    title: "Quantity Yields Quality in UX: Iterative vs. Parallel vs. Competitive Design"
+    channel: NNgroup
+    minutes: 5
+    why: Explains three ways of improving a design through rounds and alternatives, with evidence for why quantity helps.
+    watchFor: When does making several versions at once beat improving one?
+    checkedOn: 2026-12-26
+readings:
+  - title: Government design principles
+    url: https://www.gov.uk/guidance/government-design-principles
+    publisher: GOV.UK
+    why: Read all ten and look for who gives way in each.
+    checkedOn: 2026-12-26
+  - title: Design principles to support better decision making
+    url: https://www.nngroup.com/articles/design-principles/
+    publisher: Nielsen Norman Group
+    why: A practical way to write principles for one product with your team.
+    checkedOn: 2026-12-26
+  - title: Design principles collection
+    url: https://principles.design/
+    publisher: principles.design
+    why: Hundreds of real sets. Use it to practise the opposite test.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Your team proposes the principle "Be intuitive". How do you test it?
+    a: Ask whether a sensible team could believe the opposite, and who loses when it wins. If nobody does, rewrite it with an "even if".
+  - q: "Two weeks to launch: six half-working features or one complete one?"
+    a: One complete one. A thin slice that works from start to finish gives value and teaches you something.
+  - q: When is "ship it and iterate" the wrong advice?
+    a: When a mistake could hurt people or cannot be undone, such as medical, payment, privacy or emergency features. Iterate with prototypes first.
+  - q: Two colleagues argue about a design, and the louder one is winning. What do you say?
+    a: Name the disagreement, the principle the team agreed on, the result, and what it costs.
+  - q: A principle leads to a clearly bad decision. What do you do?
+    a: Rewrite the principle. It is a tool, not a law.
+---
+
+A **design principle** is a short statement that helps a team choose between two good options. If it only separates good from bad, you do not need it. You need help when speed fights quality, or when new users and experts want different things.
+
+## Make it possible to lose
+
+The useful test is to ask who loses when the principle wins. "Be simple" has no loser. "Beginners first, even if experts need an extra click" does: experts. That is honest, and it saves an hour of debate.
+
+<Pair caption="Weak principles describe a mood. Strong ones name what you give up." weak="Everyone nods" strong="Someone has to give way" a={["Simple", "Innovative", "User-friendly", "Consistent"]} b={["One question per screen, even if there are more screens", "Use what people know from other apps, even if ours would be nicer", "Beginners first, even if experts need an extra click", "Break the pattern when it helps someone in a hurry"]} />
+
+A good set is small, usually three to five. It comes from what you know about your users, not from a list on the internet. If your users are nurses on night shift, "calm at 3 am" is worth more than any general rule.
+
+Write each one in three parts: the statement, the reason, and an example of a decision it made. The example matters most. A principle without a story is a slogan.
+
+## Function before polish
+
+**Functionality over polish** is one principle worth examining, because you will meet it in every project. It says: first make sure the thing does its job, then make it beautiful.
+
+It does not say that looks are unimportant. Looks affect whether people trust a page and whether they can read it. The point is order. If the report never reaches the repair crew, smooth corners do not help. Think of layers. Each one only counts if the one below it holds.
+
+<Fig caption="Build from the bottom. Do a thin slice through every layer rather than finishing one layer for everything.">
+<svg viewBox="0 0 520 240" role="img" aria-label="Four stacked layers: works, reliable, easy, pleasant. A highlighted vertical slice passes through all four."><g><rect x="60" y="180" width="400" height="44" class="f-fill"/><rect x="100" y="130" width="320" height="44" class="f-fill"/><rect x="140" y="80" width="240" height="44" class="f-fill"/><rect x="180" y="30" width="160" height="44" class="f-fill"/><rect x="236" y="24" width="48" height="206" class="f-hot" opacity="0.85"/></g><text x="74" y="207">Works: the light gets fixed</text><text x="112" y="157">Reliable</text><text x="152" y="107">Easy</text><text x="186" y="57">Pleasant</text><text x="300" y="20" class="f-soft">First release: one thin slice</text></svg>
+</Fig>
+
+The picture has a second message. "Function first" does not mean "ship something ugly and broken". A first release should be a narrow slice through all layers: **few things, done properly**. One kind of report that works, is easy and looks trustworthy beats six kinds that half work.
+
+## Iteration over perfection
+
+**Iteration** means improving something in rounds, with feedback between them. The reason to prefer it is humble: you cannot know what is wrong with a design until people use it. Time spent perfecting a guess is still time spent on a guess.
+
+So release the thin slice, watch, repair, extend. Each round should answer a question. A round that only moves pixels around is not iteration. It is polishing with a calendar.
+
+Two warnings belong here. "We will fix it later" is only true if later exists, so put the follow-up into the plan before launch, not after. And iteration needs a design that can be changed. Data you promised to delete or a price you printed cannot be iterated.
+
+## When not to use these ideas
+
+Do not launch rough versions where a mistake hurts someone. Medical doses, payments, emergency alerts and privacy settings must be right the first time they reach the public. There you iterate too, but with prototypes and test users, before release.
+
+And polish can be the function. If you sell trust, as a bank or a funeral home does, a careless page fails at its main job.
+
+Also stay careful with principles themselves. They are not laws. When following one leads to an obviously bad result, the principle is telling you that it needs rewriting. And never write them alone. A set that a team argued about for an afternoon will be used. A set that arrives by email will become a poster.
+
+## Using one in a meeting
+
+Say it in this order: the disagreement, the principle, the result, the cost. "We disagree about the map. We agreed that reports must work on cheap phones in the dark. So we launch with the form and an address field. It costs us a nicer first impression, and we look at that again in March." Nobody lost to a louder person. They lost to something they had agreed on earlier.

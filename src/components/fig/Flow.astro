@@ -1,0 +1,7 @@
+---
+import { inline } from '../../lib/rich';
+/** Boxes joined by arrows. Each item is [title, text]. `loop` names the way back to the start. */
+interface Props { caption: string; items: [string, string][]; loop?: string }
+const { caption, items, loop } = Astro.props;
+---
+<figure class="fig"><ol class="f-flow">{items.map(([t, d]) => <li><b>{t}</b><span set:html={inline(d)} /></li>)}</ol>{loop && <p class="f-loop">↺ {loop}</p>}<figcaption>{caption}</figcaption></figure>

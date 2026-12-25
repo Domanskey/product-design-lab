@@ -1,0 +1,267 @@
+---
+id: "1.4"
+title: Product sense
+module: 1
+order: 4
+minutes: 37
+topics:
+  - product-sense
+summary: "Train product sense on purpose: predict how people will react, look at what happened, and adjust."
+objectives:
+  - Critique an onboarding flow by naming the person, the goal and the cost of each step
+  - Predict where people will give up and say why
+  - Plan a weekly habit that improves your judgment
+situation: |-
+  Two designers look at the same sign-up flow for a running app. It has five screens: welcome, account, goals, permissions, subscription.
+
+  The first says: "Looks clean. I would make the button bigger."
+
+  The second is quiet for a moment. Then: "Someone downloads this on a Sunday evening, feeling motivated. By screen three they have typed a password, confirmed an email and answered questions about their weight. They have not run a single step. I think we lose most of them at the permissions screen, because we ask to track their location before they know what we do with it."
+
+  The team checks the numbers. The second designer was right about the screen and wrong about the reason. They write that down.
+
+  What did the second designer do that the first did not? And can it be learned?
+firstTry:
+  component: Write
+  title: Predict before you know
+  intro: Use an app opening you remember well.
+  data:
+    task: Think of an app you installed and deleted within a week. Do not look it up. Reconstruct what happened, as if you were its designer and had to explain the loss.
+    fields:
+      - id: what-i-hoped-it-would-do-for
+        label: What I hoped it would do for me
+        rows: 4
+      - id: the-moment-i-gave-up
+        label: The moment I gave up
+        rows: 4
+        hint: A specific screen or situation
+      - id: what-its-team-probably-belie
+        label: What its team probably believed about me
+        rows: 4
+        hint: And why they were wrong
+    rubric:
+      - Did you name a specific moment, not a general feeling?
+      - Did you separate what you hoped for from what the app offered?
+      - Does your guess about the team give them a sensible reason?
+    example: |-
+      **Hoped.** A language app would get me ready to order food on a trip in two weeks.
+
+      **Moment.** Day three, when it taught me "the horse drinks milk" and showed that ordering food was unit 14.
+
+      **The team believed** that people want to learn a language step by step, because their most loyal users do. I wanted ten sentences for a trip. We were both reasonable, but the product never asked which one I was.
+    exampleWhy: It explains the loss as a mismatch between a goal and a design decision, and not as "boring" or "bad UX". It also gives the team credit for a belief that is true for other users. That is the core of product sense.
+case:
+  company: Dropbox, before the public launch
+  story: |-
+    Dropbox had a difficult problem. Its value was that files simply appear on all your devices. That is hard to explain, and building it reliably meant solving serious technical problems. If people did not want it, years of work would be lost.
+
+    Drew Houston made a three-minute video. It showed his screen while he moved files around and explained what was happening. It was aimed at a community of early technology fans, and he filled it with about a dozen inside jokes that they would recognize.
+
+    According to Houston, the video brought hundreds of thousands of people to the website, and the waiting list for the test version went from 5,000 to 75,000 people overnight.
+  question: What did Houston predict about these particular people, and what did the waiting list prove? What did it not prove?
+  takeaway: |-
+    He predicted that people who already felt the pain of moving files would understand the product when they saw it working, and he spoke their language. Signing up is a small action, which makes it stronger evidence than a compliment.
+
+    It did not prove that people would pay, stay, or trust a company with their files. Good product sense picks the riskiest belief that can be tested now, tests it cheaply, and is clear about what is still open.
+  caveat: The numbers come from the founder, as told in a book excerpt by Eric Ries. The video reached a crowd of technology fans, so it says little about the general public.
+  sources:
+    - title: How Dropbox started as a minimal viable product, TechCrunch
+      url: https://techcrunch.com/2011/10/19/dropbox-minimal-viable-product/
+      checkedOn: 2026-12-26
+practice:
+  - component: SpotIssues
+    title: Tear down an onboarding flow
+    intro: Four screens of a fictional meditation app called Stillwater. Which parts will cost it new users?
+    data:
+      brief: |-
+        Rosa, 41, cannot sleep. It is 23:40. A friend recommended this app, and she has just installed it. She wants to feel calmer within a few minutes.
+
+        Mark the parts that will push her away. Think about her moment, not about style.
+      screen: '<div class="m-grid"><div class="m-frame"><div class="m-small">Screen 1</div><div class="m-h" data-spot="promise" data-label="Welcome headline">Welcome to the Stillwater ecosystem</div><p data-spot="signin" data-label="Create account first">Create an account to begin</p><span class="m-input" data-spot="fields" data-label="Email, password and repeat password">Email · Password · Repeat password</span><span class="m-btn" data-spot="cta" data-label="Create account button">Create account</span></div><div class="m-frame"><div class="m-small">Screen 2</div><p class="m-sub" data-spot="quiz" data-label="Step 1 of 14 questions">Question 1 of 14: What is your meditation style?</p><span class="m-btn2" data-spot="terms" data-label="Answers: Vipassana, Metta, Zazen">Vipassana · Metta · Zazen</span><div class="m-small" data-spot="back" data-label="Back link">Back</div></div><div class="m-frame"><div class="m-small">Screen 3</div><p class="m-sub" data-spot="notify" data-label="Notification request">Stillwater would like to send you notifications</p><p data-spot="why" data-label="Explanation for notifications">Stay engaged with our content!</p><span class="m-btn">Allow</span></div><div class="m-frame"><div class="m-small">Screen 4</div><p class="m-sub" data-spot="price" data-label="Price before trying anything">Start your journey: €69.99 a year</p><div class="m-small m-faint" data-spot="trial" data-label="Small grey text about the free session">or try one free session</div><span class="m-btn">Subscribe</span></div></div>'
+      issues:
+        - id: promise
+          severity: major
+          title: The headline does not repeat the promise
+          why: Rosa came to sleep. "Ecosystem" is about the company. She cannot tell if she is in the right place.
+          fix: 'Say what happens next for her: "Feel calmer in five minutes".'
+        - id: signin
+          severity: critical
+          title: An account comes before any value
+          why: At 23:40 she must invent a password before she knows if this helps. It is the first and largest cost, and nothing has been given back.
+          fix: Let her start a session now. Offer the account afterwards, to save her progress.
+        - id: quiz
+          severity: major
+          title: Fourteen questions, with no visible reason
+          why: Every question delays the thing she came for. Seeing "of 14" tells her how long the delay is.
+          fix: 'Ask one: "What do you need right now?" with sleep as an answer. Learn the rest over time.'
+        - id: terms
+          severity: critical
+          title: The answers assume she is an expert
+          why: She cannot answer, so she feels that the app is for other people. That feeling is hard to repair.
+          fix: "Use her words: sleep, stress, focus."
+        - id: notify
+          severity: major
+          title: Permission is requested too early
+          why: She has no reason to say yes yet. On most phones a refusal is hard to win back.
+          fix: 'Ask after a session she liked: "Remind you tomorrow at 23:00?"'
+        - id: why
+          severity: minor
+          title: The reason serves the company
+          why: '"Engagement" is a goal of the business. It gives her nothing to say yes to.'
+          fix: "Name her benefit and the frequency: one reminder in the evening."
+        - id: price
+          severity: critical
+          title: The price comes before the experience
+          why: She is asked to pay for a promise she has not tested. Showing a price is honest, but the order is wrong.
+          fix: Free session first, then the price, stated clearly.
+        - id: trial
+          severity: major
+          title: The best offer is hidden
+          why: The free session is what Rosa needs, and it is the smallest, palest text in the whole flow.
+          fix: Make it the main action on screen 1.
+      fine:
+        - id: fields
+          why: The fields are standard for an account. The problem is that the account comes first. Repeating a password is a small annoyance next to that.
+        - id: cta
+          why: The button says what it does. It is a clear label for the wrong moment.
+        - id: back
+          why: A way back is good. Leave it.
+      debrief: |-
+        If you mostly marked wording and layout, look at the order. The flow asks four times (account, answers, permission, money) before it gives anything. The one thing Rosa needs already exists, in pale grey, on the last screen.
+
+        The business needs are real: accounts, reminders and subscriptions keep Stillwater alive. A better version keeps all of them and moves them after the first good night.
+projectStep:
+  prompt: |-
+    Write the one-page plan for your project. It collects what you have so far and makes three predictions that later modules will prove or break.
+
+    Module 3 gives you interviews, and Module 12 gives you data. You will come back to these predictions, so be specific enough to be wrong.
+  artifact:
+    type: project-plan
+    title: One-page project plan
+  buildsOn:
+    - "1.1"
+    - "1.2"
+    - "1.3"
+  fields:
+    - id: the-situation-in-three-sente
+      label: The situation in three sentences
+      hint: Company, people, problem
+      rows: 4
+    - id: what-i-will-find-out-first
+      label: What I will find out first
+      hint: Taken from your learning plan
+      rows: 4
+    - id: prediction-1
+      label: Prediction 1
+      hint: I think [person] will [behavior] at [moment], because [reason]. We would see [sign].
+      rows: 4
+    - id: prediction-2
+      label: Prediction 2
+      hint: About a different moment
+      rows: 4
+    - id: prediction-3
+      label: Prediction 3
+      hint: About what the business will find hard
+      rows: 4
+    - id: what-this-project-is-not-abo
+      label: What this project is not about
+      hint: One or two things you decide to leave out
+      rows: 4
+  rubric:
+    - Could someone outside the project understand the situation in 20 seconds?
+    - Does each prediction name a person, a moment and a reason?
+    - Could the interviews or the data prove each prediction wrong?
+    - Did you rule something out?
+  example: |-
+    **Situation (Leftovers).** A small company makes an app that helps households waste less food. People install it with good intentions and stop within weeks. The company needs them to stay for a yearly plan.
+
+    **First.** Why food really gets thrown away at home, from the interviews.
+
+    **Prediction 1.** I think parents will stop adding food by hand in the second week, because shopping day is their busiest hour. We would see far fewer items added per household after day 10.
+
+    **Prediction 2.** I think people act on food at 17:30, when they decide on dinner, not when a reminder arrives at noon. We would see most opens in the early evening.
+
+    **Prediction 3.** The company will find it hard to drop the barcode scanner, because it was expensive. We would see it defended in meetings although few people use it.
+
+    **Not about.** Restaurants, and recipes as entertainment.
+  exampleWhy: All three predictions can fail, and each would send the project in another direction. The third one is about people inside the company, which beginners often forget. "Not about" protects the project from growing without a decision.
+fieldTask:
+  prompt: Install an app you have never used. Before each new screen, predict what it will ask and write down what it has given you so far. Mark where the balance tipped, even if you kept going.
+  minutes: 15
+videos:
+  - id: ZZkT6nF3i64
+    title: Where does Product Sense come from?
+    channel: Shreyas Doshi
+    minutes: 2.2
+    why: A short answer to whether product sense is inborn, from an experienced product leader.
+    watchFor: Which source of product sense could you work on this month?
+    checkedOn: 2026-12-26
+readings:
+  - title: Product sense demystified
+    url: https://www.svpg.com/product-sense-demystified/
+    publisher: Silicon Valley Product Group
+    why: Marty Cagan argues that it is learned knowledge. A good cure for thinking you lack talent.
+    checkedOn: 2026-12-26
+  - title: Product sense
+    url: https://www.productplan.com/glossary/product-sense
+    publisher: ProductPlan
+    why: A short overview with ways to improve it. Compare them with the training plan in this lesson.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: You feel sure that a screen will fail. How do you say it so the team can check it?
+    a: '"I think [person] will [behavior] at [moment], because [reason]. We would see [sign]."'
+  - q: A flow asks for an account, permissions and payment before the first benefit. What do you change first?
+    a: The order. Give something valuable early, then ask for each thing when the reason is clear.
+  - q: Your prediction came true, but for a different reason than you thought. Is that a success?
+    a: Only half. Write down the real reason, or you will apply the wrong rule next time.
+  - q: When should you trust your product sense least?
+    a: When users are very unlike you, the field is new to you, the decision is hard to undo, or you badly want a yes.
+  - q: A competitor has a screen that looks silly to you. What is the useful question?
+    a: What constraint or user would make this sensible? Assume the team was smart and look for the reason.
+---
+
+**Product sense** is the ability to make good product decisions before all the evidence is in. You look at an idea and can say who would want it, where it would fail and what matters most in it. People often call it a gift. It is closer to the judgment of an experienced doctor or cook: many cases, noticed carefully, with feedback.
+
+That last part matters. Years alone do not build it. If you never find out whether you were right, you only become more confident.
+
+## What it is made of
+
+<Stack caption="Four parts. Weakness in one explains most poor product decisions." items={[["Empathy", "You can picture a specific person in a specific moment, including one unlike you"], ["Domain knowledge", "You know how this field works: what is normal, what has been tried, what is regulated"], ["Causal thinking", "You can say why something would work, not only that it feels right"], ["Taste in trade-offs", "You know which part is the point and which part can be rough"]]} />
+
+Marty Cagan, who has written about product teams for many years, describes product sense as deep knowledge of customers, data, business and industry. In other words, a lot of what looks like instinct is homework.
+
+## Look at a product in the right order
+
+Beginners start with what they see: colors, spacing, buttons. Try this order instead.
+
+1. **Who is this for, and what brought them here today?** "A runner" is weak. "Someone who feels motivated on a Sunday evening" is useful.
+2. **What do they want to be true in five minutes?** This is the promise that made them install.
+3. **What does each step cost, and what does it give back?** Costs are effort, time, privacy, money and doubt.
+4. **Where does the balance tip?** People leave when they have paid several times in a row and received nothing.
+5. **What does the business need from this flow?** Perhaps permissions, accounts or payments. These are real needs. The question is when to ask.
+
+<Fig caption="The same five steps in two orders. The line shows what a new user has received minus what they have paid. People tend to leave while it is falling.">
+<svg viewBox="0 0 560 230" role="img" aria-label="Line chart. In the first order, account, questions, permissions and payment come before the first run, and the line falls below zero for a long time. In the second order the first run comes early and the line stays above zero."><line x1="40" y1="110" x2="540" y2="110" class="f-line"/><text x="44" y="102" class="f-soft">zero</text><polyline points="50,110 140,135 230,165 320,192 410,205 520,120" class="f-line" stroke-dasharray="6 5"/><polyline points="50,110 140,55 230,75 320,60 410,80 520,45" class="f-main"/><text x="150" y="215">Asks first, gives last</text><text x="180" y="40">Gives first, asks when it makes sense</text></svg>
+</Fig>
+
+Asking is not wrong. A map app that asks for your location the moment you press "Find a route near me" has earned the question. The same question on the first screen feels like a grab.
+
+## How to train it
+
+**Predict, then check.** Before a launch or a test, write down what you expect and why. "Most people will stop at permissions, because they do not know what we do with the location." Later, compare. The gap between prediction and result is the lesson, and being right for the wrong reason is worth noticing too.
+
+**Take apart one product a week.** Use the five questions above. Include products you dislike and products that were not made for you.
+
+**Ask why it is like this.** Assume the team was smart. A strange screen often hides a constraint, such as a law, an old system or a paying customer. Finding the constraint teaches more than mocking the screen.
+
+**Sit near reality.** Read support messages, watch sessions, join sales calls. Product sense for bank customers does not come from redesigning music apps.
+
+## When not to trust it
+
+Product sense is a way to choose what to test, not a reason to skip testing. Trust it more when the situation is familiar, the decision is easy to undo and you have been right about similar things before. Trust it less when users differ a lot from you, when the market is new to you, or when you really want the answer to be yes.
+
+Be careful with rank as well. "My product sense says so" is sometimes used by senior people to end a discussion. Ask the friendly question: "What would we expect to see if that is true?" Real product sense has an answer. It can name the person, the moment and the reason. Opinion usually cannot.
+
+## Say it so others can check it
+
+Turn a feeling into a claim with this sentence: **"I think [person] will [behavior] at [moment], because [reason]. We would see [sign]."** It is short enough for a meeting and specific enough to be wrong. Being wrong in this form is how you get better.

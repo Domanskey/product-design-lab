@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Library, { type Item } from '../islands/Library';
+import { getLessons, slugOf } from '../lib/lessons';
+import { lessonPath } from '../lib/base';
+import { modules } from '../data/curriculum';
+const items: Item[] = (await getLessons()).flatMap(({ data: d }) => {
+  const at = { module: d.module, lesson: d.id, lessonTitle: d.title, href: lessonPath(slugOf(d.id)) };
+  return [...d.videos.map((v) => ({ ...at, id: `v:${v.id}`, kind: 'video' as const, title: v.title, url: `https://www.youtube.com/watch?v=${v.id}`, by: v.channel, minutes: v.minutes, why: v.why })), ...d.readings.map((r) => ({ ...at, id: `r:${r.url}`, kind: 'article' as const, title: r.title, url: r.url, by: r.publisher, why: r.why }))];
+});
+---
+<Base title="Library" section="Library"><header class="page-head"><h1>Library</h1><p>Every video and article from the lessons, with a reason to spend time on it.</p></header><Library client:load {items} modules={modules.map((m) => ({ n: m.n, title: m.title })).filter((m) => items.some((i) => i.module === m.n))} /></Base>

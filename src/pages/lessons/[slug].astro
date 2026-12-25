@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Exercise from '../../components/Exercise.astro';
+import Fig from '../../components/fig/Fig.astro'; import Flow from '../../components/fig/Flow.astro'; import Pair from '../../components/fig/Pair.astro';
+import Quad from '../../components/fig/Quad.astro'; import Stack from '../../components/fig/Stack.astro'; import Table from '../../components/fig/Table.astro';
+import Ruler from '../../islands/Ruler'; import StepFoot from '../../islands/StepFoot'; import CaseReveal from '../../islands/CaseReveal';
+import Apply from '../../islands/Apply'; import Video, { DoneToggle } from '../../islands/Video';
+import { STEP_NAMES } from '../../islands/steps';
+import { getLessons, getMeta, slugOf } from '../../lib/lessons';
+import { withBase } from '../../lib/base';
+import { block, inline } from '../../lib/rich';
+import { modules, topicName, topicUrl } from '../../data/curriculum';
+
+export async function getStaticPaths() {
+  const lessons = await getLessons();
+  return lessons.map((entry, i) => ({ params: { slug: slugOf(entry.data.id) }, props: { entry, next: lessons[i + 1]?.data.id ?? null } }));
+}
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const metas = await getMeta();
+const nextMeta = metas.find((m) => m.id === next);
+const foot = { lesson: d.id, cards: d.reviewCards.length, next: nextMeta ? { href: nextMeta.href, title: nextMeta.title } : null, settings: withBase('/settings/'), home: withBase('/') };
+const before = d.projectStep.buildsOn.map((id) => metas.find((m) => m.id === id)).filter((m) => !!m).map((m) => ({ id: m.id, title: m.project, href: `${m.href}#apply` }));
+const steps = ['situation', 'first-try', 'theory', 'case', 'practice', 'apply'] as const;
+---
+<Base title={d.title} description={d.summary} section="Path">
+  <header class="lesson-head">
+    <p class="crumb"><a href={withBase('/path/')}>Module {d.module}: {modules[d.module - 1].title}</a></p>
+    <h1>{d.title}</h1>
+    <p class="meta">Lesson {d.id}, about {d.minutes} minutes. Covers {d.topics.map((t, i) => <>{i > 0 && ', '}<a href={topicUrl(t)}>{topicName(t)}</a></>)}.</p>
+  </header>
+  <Ruler client:load lesson={d.id} />
+  {steps.map((step) => (
+    <section class="step" data-step={step} id={step} aria-labelledby={`${step}-title`}>
+      <h2 id={`${step}-title`} tabindex="-1">{STEP_NAMES[step]}</h2>
+      {step === 'situation' && <div class="two"><div class="prose" set:html={block(d.situation)} /><div class="panel"><h3>After this lesson you can</h3><ul class="objectives">{d.objectives.map((o) => <li>{o}</li>)}</ul></div></div>}
+      {step === 'first-try' && <><p class="prose">Use what you know now. Being wrong here is useful.</p><Exercise ex={d.firstTry} k={`${d.id}:first`} /></>}
+      {step === 'theory' && <><div class="prose"><Content components={{ Fig, Flow, Pair, Quad, Stack, Table }} /></div>
+        <div class="panel" style="margin-top: var(--s7)"><h2>Watch and read</h2><div class="resources">
+          {d.videos.map((v) => <Video client:visible v={v} level={3} />)}
+          {d.readings.map((r) => <div class="resource"><h4 style="font-size:1.125rem"><a href={r.url}>{r.title}</a></h4><p class="hint">{r.publisher}</p><p set:html={inline(r.why)} /><DoneToggle client:visible id={`r:${r.url}`} label="Read" /></div>)}
+        </div></div></>}
+      {step === 'case' && <><div class="prose"><h3 style="margin-bottom:.5em">{d.case.company}</h3><Fragment set:html={block(d.case.story)} /></div><div style="margin-top:var(--s5)"><CaseReveal client:visible k={`${d.id}:case`} question={d.case.question} takeaway={d.case.takeaway} caveat={d.case.caveat} /></div><p class="sources">Sources: {d.case.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url}>{s.title}</a></>)}. Checked {d.case.sources[0].checkedOn}.</p></>}
+      {step === 'practice' && d.practice.map((ex, i) => <Exercise ex={ex} k={`${d.id}:practice${i ? i + 1 : ''}`} />)}
+      {step === 'apply' && <Apply client:visible lesson={d.id} step={d.projectStep} field={d.fieldTask} before={before} projectHref={withBase('/project/')} />}
+      <StepFoot client:visible step={step} {...foot} />
+    </section>
+  ))}
+  <script is:inline>
+    (() => { const h = location.hash.slice(1), all = [...document.querySelectorAll('section[data-step]')]; const at = all.some((s) => s.dataset.step === h) ? h : 'situation'; all.forEach((s) => { s.hidden = s.dataset.step !== at; }); })();
+  </script>
+</Base>

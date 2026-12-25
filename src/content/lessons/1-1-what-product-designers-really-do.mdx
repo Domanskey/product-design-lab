@@ -1,0 +1,280 @@
+---
+id: "1.1"
+title: What product designers really do
+module: 1
+order: 1
+minutes: 35
+topics:
+  - introduction
+  - product-design-vs-ux
+  - product-design-vs-ui
+summary: "See one feature request the way a product designer does: as a question about people, business and technology before it is a screen."
+objectives:
+  - Tell product, UX and UI questions apart in a real request
+  - Ask the question that would change the plan before drawing a screen
+  - Explain what a product designer is responsible for after launch
+situation: |-
+  It is your second week at a company that makes a shopping list app. A message arrives from the head of sales: "Customers keep asking for a dark mode. Can you design it by Friday? Our biggest competitor just shipped one."
+
+  You open your design tool. You could start now: pick a dark background, adjust the text, check a few screens. It would look good by Thursday.
+
+  Then you notice something. The message does not say how many customers asked, or what they were doing when they wished for it. It does not say what else the two engineers would drop to build it. Nobody has said what should be better in a month if this works.
+
+  You have a task, a deadline and a reason that sounds sensible. What is your job here?
+firstTry:
+  component: Sort
+  title: Whose question is it?
+  intro: Sort each question by the kind of thinking it needs. Go with your gut.
+  data:
+    groups:
+      - id: ui
+        label: Interface (UI)
+        hint: How it looks and responds
+      - id: ux
+        label: Experience (UX)
+        hint: How it works for the person, start to finish
+      - id: product
+        label: Product
+        hint: Whether and why it is worth doing
+    cards:
+      - id: contrast
+        text: Is the grey text readable on the new background?
+        answer:
+          - ui
+        why: This is about how one surface is drawn. It matters, but only after someone decides the feature should exist.
+      - id: when
+        text: When do people use the app in the dark, and what goes wrong?
+        answer:
+          - ux
+        why: This is about a person in a situation. The answer may point to something other than colors, such as a bright splash screen.
+      - id: drop
+        text: What will we not build if we build this?
+        answer:
+          - product
+        why: Every yes costs something. Naming the cost is product work, and designers take part in it.
+      - id: switch
+        text: Should the setting follow the phone or have its own switch?
+        answer:
+          - ux
+          - ui
+        why: It affects how people find and control it across the whole phone, so it starts as an experience question. The look of the switch is interface work.
+      - id: worth
+        text: What would be different in a month if this worked?
+        answer:
+          - product
+        why: Without an answer you cannot tell success from decoration.
+      - id: icons
+        text: Do the icons need a second version?
+        answer:
+          - ui
+        why: A craft question about visual parts. It has a clear answer once the direction is set.
+    debrief: Most people find the interface questions first, because they are the most visible. Notice that the product questions could cancel the work, and the experience questions could change it completely. That is why they come first.
+case:
+  company: Burbn, the app that became Instagram
+  story: |-
+    In 2009 and 2010, Kevin Systrom and Mike Krieger were building Burbn, a mobile app for checking in at places. Investors had already put 500,000 dollars into it.
+
+    The founders saw two things. Burbn was very similar to Foursquare, which already existed. And among the things people could do in Burbn, sharing photos had become popular.
+
+    So they did not polish the check-in app. They refocused on photo sharing and gave the result a new name: Instagram.
+  question: "They had funding and a working app. What kind of decision was this: interface, experience or product? What evidence did they use?"
+  takeaway: |-
+    It was a product decision, made from behavior. People were already showing which part they valued. No amount of better check-in screens would have answered the bigger question of whether check-ins were worth building.
+
+    Look for the part of a product that people use more than you planned. It is often a better guide than the feature list.
+  caveat: This is a success story told afterwards. Many teams have dropped features and still failed. Take the habit from it, not a promise.
+  sources:
+    - title: Instagram, history section, Wikipedia
+      url: https://en.wikipedia.org/wiki/Instagram
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: The request for gift cards
+    intro: You design for a small online plant shop. Each choice changes what happens next.
+    data:
+      meters:
+        - id: trust
+          label: Trust in the team
+          start: 3
+        - id: know
+          label: What you know
+          start: 1
+      scenes:
+        - id: ask
+          text: 'The owner, Dana, writes: "We need digital gift cards on the home page before the holidays. Big button. I saw it at a competitor." You have three weeks and one engineer, Femi.'
+          choices:
+            - text: Start on the button and the gift card artwork. Three weeks is short.
+              verdict: weak
+              feedback: "You are now working at the interface level on a question that is still open. In a week you will find out that the hard part is not the button: it is delivery, balances and refunds."
+              next: rush
+              effects:
+                trust: 1
+                know: -1
+            - text: Ask Dana what she hopes will be different in January if this works.
+              verdict: strong
+              feedback: 'This is quick, respectful and could change the plan. Dana answers: "People buy plants as gifts, but half of them write to us because the plant arrives when nobody is home."'
+              next: real
+              effects:
+                know: 2
+            - text: Tell Dana you first need four weeks of research into gift buying.
+              verdict: partial
+              feedback: The instinct to learn first is right. The size is wrong. A plan longer than the deadline reads as a no, and Dana stops inviting you to early conversations.
+              next: real
+              effects:
+                trust: -2
+                know: 1
+        - id: rush
+          text: 'Two days later Femi looks at your artwork and asks: "What happens when someone uses a 50 euro card for a 30 euro plant? And who do they write to when the email lands in spam?" You do not know.'
+          choices:
+            - text: Stop, tell Dana what you missed, and ask what problem the gift cards should solve.
+              verdict: strong
+              feedback: It costs a little pride and saves two weeks. Dana mentions that gift plants keep arriving when nobody is home.
+              next: real
+              effects:
+                trust: 1
+                know: 2
+            - text: Ask Femi to decide. Those are technical details.
+              verdict: weak
+              feedback: They are not technical. They decide what a buyer experiences when something goes wrong. Femi can tell you what each option costs, but the choice needs someone who speaks for the buyer.
+              next: real
+              effects:
+                trust: -1
+        - id: real
+          text: You now know that gift plants fail at the door. You read 40 support emails. In 26 of them the buyer did not know when the receiver would be home. Femi says full gift cards take five weeks. What do you propose?
+          choices:
+            - text: Let the receiver choose the delivery day from a link. The buyer pays as usual. It is small enough for three weeks.
+              verdict: strong
+              feedback: You solved the problem behind the request, inside the limits. It uses the existing checkout, so Femi can build it, and it can be measured by counting failed deliveries.
+              next: good
+              effects:
+                trust: 2
+            - text: Build gift cards anyway, but cut balances and refunds from the first version.
+              verdict: partial
+              feedback: It fits the calendar, but it cuts the parts that protect buyers, and it does not fix the failed deliveries. You would ship the request and keep the problem.
+              next: okay
+              effects:
+                trust: -1
+            - text: 'Add a sentence at checkout: "Please make sure someone is home."'
+              verdict: weak
+              feedback: Cheap to do, but it hands the problem back to the buyer, who said in the emails that they cannot know.
+              next: okay
+              effects:
+                trust: -1
+      ends:
+        - id: good
+          title: January
+          text: "Failed gift deliveries fall in this story, and Dana asks you to join the next planning meeting. You never drew the big button. You did interface work too: one page, one calendar, one clear message. It just came last."
+        - id: okay
+          title: January
+          text: Something shipped on time. The support inbox looks the same as before. Dana is not sure whether design helped. Go back and look for the moment when the problem was in your hands.
+      debrief: |-
+        The request moved through three levels. Dana spoke at the interface level: a big button. The emails moved it to the experience level: a plant at an empty home. The final choice was a product decision, because it weighed value, time and effort.
+
+        You did not need permission or a long study to get there. You needed one question, forty emails and an engineer in the conversation.
+projectStep:
+  prompt: |-
+    Pick the brief you will keep for the whole course. Read its company page in the practice pack first, then write down what you know and what you only assume.
+
+    Do not solve anything yet. A short honest list of unknowns is the best start a project can have.
+  artifact:
+    type: first-read
+    title: First read of the brief
+  fields:
+    - id: what-the-company-wants
+      label: What the company wants
+      hint: In your own words, one or two sentences
+      rows: 4
+    - id: who-it-is-for-and-what-they
+      label: Who it is for and what they struggle with
+      hint: Mark guesses with a question mark
+      rows: 4
+    - id: three-questions-that-could-c
+      label: Three questions that could change the plan
+      hint: One about people, one about the business, one about building it
+      rows: 4
+  rubric:
+    - Is the company goal in your own words, without copying the brief?
+    - Can a reader see which statements are facts and which are guesses?
+    - Would a surprising answer to one of your questions really change what gets built?
+    - Is it free of features and screens?
+  example: |-
+    **What the company wants (Leftovers brief).** More households that still use the app after the first month, because the company earns from yearly plans.
+
+    **Who and what.** Adults who cook at home several times a week. They seem to forget what is in the fridge (?). They may feel guilty about waste, but I do not know if guilt makes them act (?).
+
+    **Questions.** People: what happened the last time they threw food away? Business: why do people cancel, and when? Building: can we know what is in a fridge without anyone typing it in?
+  exampleWhy: Each question could turn the project around. If waste happens because plans change and not because people forget, a reminder app is the wrong product. The question marks keep guesses from quietly turning into facts.
+fieldTask:
+  prompt: Open an app you use every day. Find one feature you never touch. Write down who might have asked for it, what problem it could solve, and for whom.
+  minutes: 10
+videos:
+  - id: LckQ4VVjHDs
+    title: What EXACTLY is Product Design?
+    channel: Andres The Designer
+    minutes: 5.4
+    why: A quick, friendly overview of the role from a working designer. Good for hearing how the titles are used in job ads.
+    watchFor: Which responsibilities in this video go beyond drawing screens?
+    checkedOn: 2026-12-26
+readings:
+  - title: What is product design?
+    url: https://www.figma.com/resource-library/what-is-product-design/
+    publisher: Figma
+    why: Shows the whole process on one page. Compare its steps with the loop in this lesson.
+    checkedOn: 2026-12-26
+  - title: The definition of user experience
+    url: https://www.nngroup.com/articles/definition-user-experience/
+    publisher: Nielsen Norman Group
+    why: Two of the people who shaped the field explain in one page why UX is more than UI.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A manager asks for a redesigned settings page by Friday. What do you ask before you open your design tool?
+    a: What should be better afterwards, and for whom. If nobody can say, finding that out is the first task.
+  - q: Research says to remove a form field. Sales says the field brings in revenue. What does a product designer do?
+    a: Look for a version that respects both facts, such as asking later or making it optional, and test it. Choosing one side without looking is not enough.
+  - q: People use a side feature of your product far more than the main one. What do you do with that?
+    a: Treat it as evidence about what they value. Find out why before you add anything to the main feature.
+  - q: A typo in a button label is reported. Should you ask why it matters?
+    a: No. It is cheap and easy to reverse. Fix it. Save the big questions for costly or hard-to-undo work.
+---
+
+A **product designer** decides how a product should work for the people who use it, in a way the business can sustain and the team can build. Drawing screens is part of the job. Deciding which screens deserve to exist is the larger part.
+
+That sounds abstract, so look at what changes hands. A request comes in as a solution: "design a dark mode". The product designer turns it back into a problem, checks that the problem is real, explores ways to solve it, and stays until there is evidence that it worked.
+
+## Three circles, one decision
+
+Any product idea can fail in three ways. People may not want it. The business may not survive it. The team may not be able to build it. Designers speak mostly for the first circle, but a design that ignores the other two does not ship.
+
+<Fig caption="A good decision sits where all three circles overlap. The designer brings evidence about people and listens for the other two.">
+<svg viewBox="0 0 520 250" role="img" aria-label="Three overlapping circles: wanted by people, good for the business, possible to build. The overlap is highlighted."><circle cx="200" cy="95" r="85" class="f-fill" fill-opacity="0.7"/><circle cx="310" cy="95" r="85" class="f-fill" fill-opacity="0.7"/><circle cx="255" cy="165" r="80" class="f-fill" fill-opacity="0.7"/><circle cx="255" cy="118" r="20" class="f-hot"/><text x="130" y="70">Wanted</text><text x="130" y="88">by people</text><text x="312" y="66">Good for</text><text x="312" y="84">the business</text><text x="205" y="215">Possible to build</text></svg>
+</Fig>
+
+## Product design and UX
+
+**UX** stands for user experience: everything a person goes through with a product, including the parts without a screen, such as waiting for a delivery. A UX designer studies that experience and improves it.
+
+A product designer does the same, and also carries part of the business decision. Imagine that research shows people abandon a form because it asks for a phone number. A UX view says: remove the field. A product view adds: sales uses that number to call new customers, and those calls bring in a third of revenue. So the work becomes finding a version that respects both facts, for example asking after the first order.
+
+In many companies the two titles mean the same job. Do not judge by the title. Read what the role is responsible for.
+
+## Product design and UI
+
+**UI** stands for user interface: the screens, controls and text a person touches. UI design covers layout, type, color and how things respond.
+
+Good interface work can raise trust and prevent mistakes. But it can only express a decision, not repair a wrong one. A perfectly drawn button for a feature nobody needs is still waste.
+
+<Table caption="One request, three levels. The upper rows can cancel the lower ones, so ask them first." head={["Level", "Question it answers", "For dark mode"]} rows={[["Product", "Should we do this, and why now?", "Is this keeping people from using the app, or just nice to have?"], ["Experience", "How should it work for the person?", "Evening use, shared phones, what the system setting already does"], ["Interface", "How should it look and respond?", "Colors, contrast, icons, the switch"]]} />
+
+## What the work looks like over time
+
+A product designer's week is rarely one long drawing session. It moves through a loop:
+
+<Flow caption="You will walk this loop with your own project. Launch is a point on it, not the end." items={[["Understand", "Talk to people, read data, learn the business"], ["Frame", "Agree on the problem and what success means"], ["Explore", "Make several options, not one"], ["Test", "Show rough versions to real people"], ["Ship and learn", "Release, measure, decide what is next"]]} loop="What you learn starts the next round" />
+
+You are responsible for the outcome, not only the file. If a feature ships and nobody can find it, that is unfinished design work, even if the mockups were approved.
+
+## When to skip the big questions
+
+Not every request needs an investigation. If a label has a typo, fix it. If the decision is cheap and easy to reverse, make it and watch what happens. Save the deep questions for work that is expensive, hard to undo, or built on a guess that nobody has checked. Asking "but why?" about everything makes you slow and tiring to work with. The skill is knowing which requests hide a real question.
+
+A useful habit is to ask one thing before starting: **"What would have to be true for this to be worth doing?"** If the answer is obvious, begin. If the room goes quiet, you have found your first task.

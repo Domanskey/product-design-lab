@@ -1,0 +1,6 @@
+---
+import { inline } from '../../lib/rich';
+interface Props { caption: string; items: [string, string][] }
+const { caption, items } = Astro.props;
+---
+<figure class="fig"><ul class="f-stack">{items.map(([t, d]) => <li><b>{t}</b><span set:html={inline(d)} /></li>)}</ul><figcaption>{caption}</figcaption></figure>

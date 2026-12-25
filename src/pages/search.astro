@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../islands/Search';
+import { withBase } from '../lib/base';
+---
+<Base title="Search" section="Search"><header class="page-head"><h1>Search</h1></header><Search client:load index={withBase('/search.json')} /></Base>
