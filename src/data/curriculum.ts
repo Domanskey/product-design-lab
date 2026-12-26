@@ -161,7 +161,7 @@ export const modules: ModuleRef[] = [
 ];
 
 /** Modules whose lessons are written. The rest show as in production on the Path. */
-export const releasedModules = 9;
+export const releasedModules = 10;
 
 /** Roadmap node ids, used only to build links to the matching topic on roadmap.sh. */
 export const topicNodes: Record<string, string> = {

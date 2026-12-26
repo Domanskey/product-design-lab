@@ -1,0 +1,315 @@
+---
+id: "10.6"
+title: Turn findings into changes
+module: 10
+order: 6
+minutes: 36
+topics:
+  - improving-designs
+summary: Turn a pile of findings into a few changes that treat causes, and check that the repair did not break anything else.
+objectives:
+  - Group findings by their cause
+  - Rank fixes by severity, frequency and effort
+  - Design the smallest change that removes the cause
+  - Check a change before you move on
+situation: |-
+  The test for the city's bicycle rental is over. On the wall there are 63 notes. The team is standing in front of it.
+
+  "Let's start with number one," says Tilda, and reads: "Button text: 'Unlock' is unclear." Someone changes it to "Open lock". Number two: "Didn't know if bike was open." A green tick is added. Number seven: "Pressed twice." The button is locked for three seconds.
+
+  At the end of the week, 22 notes have been dealt with. The team is tired and content.
+
+  In the next test, everybody fails at the same place.
+
+  You put the notes on top of each other. Numbers one, two, seven, 15, 31 and 40 have the same cause: the lock needs eight seconds, and nobody says so. Six repairs, and the cause is still there. How do you begin next time?
+firstTry:
+  component: Sort
+  title: Same cause?
+  intro: Eight notes from the test. Which ones have to do with the waiting time of the lock, and which ones with something else?
+  data:
+    groups:
+      - id: wait
+        label: Eight seconds without a word
+      - id: price
+        label: The price is unclear
+      - id: one
+        label: Just one person, once
+    cards:
+      - id: a
+        text: Presses "Unlock" twice
+        answer:
+          - wait
+        why: Nothing happened, so once more.
+      - id: b
+        text: Pulls on the lock while it is still opening
+        answer:
+          - wait
+        why: Does not know that it needs time.
+      - id: c
+        text: '"Is this one broken?"'
+        answer:
+          - wait
+        why: Silence looks like a defect.
+      - id: d
+        text: Asks whether each minute is charged
+        answer:
+          - price
+        why: A question of money.
+      - id: e
+        text: Would like a child seat
+        answer:
+          - one
+        why: Interesting as an idea, but not a finding about this design. Note it down elsewhere.
+      - id: f
+        text: Goes to a different bike
+        answer:
+          - wait
+        why: "The most expensive consequence: they give up on a bike that works."
+      - id: g
+        text: Ends the ride too early, to be on the safe side
+        answer:
+          - price
+        why: Uncertainty about costs leads to behavior that suits nobody.
+      - id: h
+        text: Reads "from 1 euro" three times
+        answer:
+          - price
+        why: '"From" leaves open what it will really cost.'
+    debrief: Eight notes, two causes. If you treat them one by one, you will have eight tasks. If you look for the cause, you have two, and they will work better.
+case:
+  company: A bank, five versions and a step backward
+  story: |-
+    Around 1992 a home banking system was being developed in Denmark. Jakob Nielsen and his students tested it, improved it and tested it again, five times altogether.
+
+    The first version had serious problems. When somebody made a mistake, the computer only beeped. Many windows had no "Cancel". And two commands were called "Transfer money" and "Move an amount". What was the difference? Almost worst of all: people triggered transfers that they had not intended.
+
+    For version two there were written error messages, a help menu and a check before important steps, such as: "Each month we will transfer 2,000 kroner … to The LandLord Company." The dangerous mistakes decreased clearly. But most tasks now took *longer*, partly because people got lost in the new help.
+  question: Was version two an improvement? By what would you decide it?
+  takeaway: |-
+    Yes, because the team had decided beforehand what mattered most: that nobody sends money by mistake. For this goal they accepted slower tasks. Without this priority they would have had two contradictory numbers and an endless discussion.
+
+    And they did not leave it at that. The help was rebuilt completely, and later rebuilt again. This is the lesson for your planning: the repair of a serious problem often creates a small new one. Plan the next round before you begin with this one. In his four projects, Nielsen found a typical improvement of 38 percent per round, though not in every round and not for every value.
+  caveat: "The systems are more than 30 years old, and the number of participants was small. The 38 percent are a median from only four projects. What lasts is the pattern: large leaps at the beginning, and now and then a step back."
+  sources:
+    - title: Iterative Design of User Interfaces, Nielsen Norman Group
+      url: https://www.nngroup.com/articles/iterative-design/
+      checkedOn: 2026-12-26
+practice:
+  - component: Score
+    title: What do we repair first?
+    intro: The bicycle rental has grouped its findings into six causes. Rate them. You have one week with two people until the next test. (Fictional practice data)
+    data:
+      formula: sum
+      criteria:
+        - id: severity
+          label: Severity
+          hint: 1 stumbles briefly, 5 fails or pays wrongly
+          min: 1
+          max: 5
+        - id: frequency
+          label: Frequency
+          hint: 1 one person, 5 nearly everyone
+          min: 1
+          max: 5
+        - id: ease
+          label: Ease
+          hint: 1 takes a quarter, 5 takes hours
+          min: 1
+          max: 5
+      items:
+        - id: wait
+          text: The lock needs 8 seconds, and nothing says so
+          note: "5 of 6 pressed again or pulled at it. Two went to another bike. A sentence and a bar: about one day."
+          why: Serious, almost everybody, and quickly solved. There is nothing better.
+          expert:
+            severity: 5
+            frequency: 5
+            ease: 5
+        - id: price
+          text: '"From 1 euro" does not say what a ride costs'
+          note: 4 of 6 asked. One ended the ride too early. Needs a talk with the finance department, then two days.
+          why: It touches on money and trust. The talk with finance is the real work, so begin with it today.
+          expert:
+            severity: 4
+            frequency: 4
+            ease: 4
+        - id: return
+          text: The return is only complete when the lock is closed by hand
+          note: "2 of 6 walked away. The bill ran on for hours. A reminder: three days. An automatic lock: next year."
+          why: Rare in the test, but expensive for those affected. Take the reminder now, and plan the lock.
+          expert:
+            severity: 5
+            frequency: 2
+            ease: 3
+        - id: map
+          text: The map loads slowly in the old town
+          note: 3 of 6 waited about four seconds. The cause is not known.
+          why: Annoying, but nobody failed. First find out the cause before anyone repairs anything.
+          expert:
+            severity: 2
+            frequency: 3
+            ease: 2
+        - id: name
+          text: The bikes have numbers, and one person wanted names
+          note: 1 of 6 found "Bike 4471" impersonal.
+          why: A suggestion, not a problem. It may be nice, but it does not help anyone to ride.
+          expert:
+            severity: 1
+            frequency: 1
+            ease: 3
+        - id: photo
+          text: The registration demands a photo of the ID card
+          note: "3 of 6 hesitated, one broke off. The law department requires it. Changing it: a quarter."
+          why: "Serious, but not to be changed this week. What you can do now: explain why, and what happens to the photo. That turns a 1 into a 4 for ease."
+          expert:
+            severity: 4
+            frequency: 3
+            ease: 1
+      pick:
+        ask: Which three do you take on this week?
+        count: 3
+        best:
+          - wait
+          - price
+          - return
+        feedback: The waiting time, the price and a reminder for the return. The third one was seen with only two people. But a bill that runs for hours destroys more trust than all the slow maps put together.
+      debrief: |-
+        The sum is a help and not a judge. "Return" may have ended up behind "Price" or even close to "Photo" for you. If you still put it on the list because the harm is so great, you have decided correctly.
+
+        Look at "Photo" again. The large solution takes a quarter. A small one, a sentence with a reason, takes an hour. Before you put something off, always ask: is there a small version of it?
+projectStep:
+  prompt: |-
+    This completes Module 10. Bring together the findings from the test (10.1), the review (10.2), the critique (10.3), accessibility (10.4) and responsibility (10.5). Group them by cause, choose three to five, and change your prototype.
+
+    Record before and after. This page will be the strongest one in your portfolio.
+  artifact:
+    type: before-after
+    title: Before and after
+  buildsOn:
+    - "10.1"
+    - "10.2"
+    - "10.3"
+    - "10.4"
+    - "10.5"
+  fields:
+    - id: causes
+      label: Causes
+      hint: Each with the findings behind it
+      rows: 5
+    - id: what-i-chose-and-what-not
+      label: What I chose, and what not
+      hint: With reasons
+      rows: 3
+    - id: change-1
+      label: Change 1
+      hint: Before, after, hypothesis, evidence
+      rows: 4
+    - id: change-2
+      label: Change 2
+      rows: 4
+    - id: change-3
+      label: Change 3
+      rows: 4
+    - id: checked-again
+      label: Checked again
+      hint: With whom? Is the problem gone? Did something else break?
+      rows: 3
+  rubric:
+    - Do several findings lead to one cause?
+    - Can you see for each change what evidence it is based on?
+    - Did you leave something out and say why?
+    - Did you check it again, and also look for what is worse now?
+  example: |-
+    **Causes (Clinic Queue).** A: people are afraid of losing their appointment (3 of 3 hesitated, a comment in the critique). B: the code looks like a phone number (2 of 3, code on paper only). C: no way back after canceling (review, severity 4).
+
+    **Chosen.** A, B, C. *Not:* the wording "Reference" and "Queue number", done in passing. *Later:* languages, Leyla's subject. Too large for this week.
+
+    **1.** *Before:* "I can't come" → cancels at once. *After:* "Shall we look for a new time first? You keep your old one until then." *Hypothesis:* fewer will hesitate, because nothing can be lost.
+
+    **2.** *Before:* "Code: 0142 7718" at the top right. *After:* in a box, "Your code for changing the appointment: LIND-7718". *Hypothesis:* nobody will call it any more.
+
+    **3.** *Before:* the end. *After:* "Undo" for ten minutes.
+
+    **Checked.** With two new people. Nobody hesitated at A. At B both of them typed in the hyphen, and the field did not accept it. Fixed: now it accepts it. Without the second check, I would not have noticed.
+  exampleWhy: Change 1 turns the order around and does not merely alter a word, because the cause was fear. The new error with the hyphen is included. That is precisely what makes the page credible.
+fieldTask:
+  prompt: 'Think of something at home that you have "repaired" several times: the pile of shoes, the lost key. Ask "why?" three times. What would be a repair of the cause?'
+  minutes: 10
+videos:
+  - id: iyWWe_tZeEY
+    title: Prioritize UX Findings by Severity
+    channel: NNgroup
+    minutes: 3.1
+    why: How to rank findings by severity.
+    watchFor: Which questions do they ask in order to determine the severity?
+    checkedOn: 2026-12-26
+readings:
+  - title: Iterative design of user interfaces
+    url: https://www.nngroup.com/articles/iterative-design/
+    publisher: Nielsen Norman Group
+    why: The source of the case, with all the tables. Long, but you can jump right to the examples.
+    checkedOn: 2026-12-26
+  - title: Iterate. Then iterate again.
+    url: https://gds.blog.gov.uk/2012/07/18/iterate-then-iterate-again/
+    publisher: Government Digital Service
+    why: How a team shows what it changed from version to version.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: 63 findings are on the wall. What do you do first?
+    a: Group them by cause. Ask "why?" two or three times for each one, until different findings end up at the same place.
+  - q: A participant suggests a green tick. Do you build it?
+    a: First look for the problem behind it. The suggestion is a clue, not a task.
+  - q: A word was changed, and the problem is back in the next test. What do you suspect?
+    a: "The cause lies deeper: in the arrangement, the flow or the idea itself."
+  - q: What do you check after a repair, apart from whether the problem is gone?
+    a: Whether something that used to work is now worse. Every change can create new problems.
+  - q: A serious problem needs a quarter to be solved. What do you ask before putting it off?
+    a: Is there a small version that already helps this week, such as an explanation or a warning?
+---
+
+A test does not improve anything. Only what you change does. **Improving designs** consists of four steps: group, choose, change, check. Most teams do the third one too early.
+
+## 1. Group by cause
+
+Put the findings next to each other and ask for each one: **why did that happen?** Then ask again. "Pressed twice" → nothing happened → the lock needs eight seconds → nobody says so. After two or three times "why?", different notes end up at the same place.
+
+Separate three things: **observation** (pressed twice), **interpretation** (thought it was broken) and **suggestion** (green tick). Suggestions from participants are valuable as clues. But they are not a task list.
+
+## 2. Choose
+
+You will not manage to do everything. Consider for each *cause*:
+
+- **How serious?** Does somebody fail, or do they only stumble?
+- **How often?** Almost everyone, or one person?
+- **How much work?** An hour, a week, a quarter?
+
+<Quad caption="Causes from the test. Begin at the top left. What is at the top right needs a plan." x={["Little work", "A lot of work"]} y={["Serious", "Minor"]} cells={[["At once", "Say that the lock needs 8 seconds"], ["Plan it", "Faster lock"], ["In passing", "Correct 'from 1 euro'"], ["Leave it", "New map design"]]} hot={0} />
+
+Serious and quick comes first. But be careful not to do *only* quick things. If the serious ones always remain at the top right, you will be polishing something that does not work.
+
+## 3. Change: as small as possible, as large as necessary
+
+Ask what level the cause lies on:
+
+1. **Word.** Is an explanation enough?
+2. **Arrangement.** Is it there but not seen?
+3. **Flow.** Does it come at the wrong time?
+4. **Idea.** Do people not want it like this at all?
+
+If you treat a problem of level 3 with a word, it comes back. If you treat one of level 1 with a new flow, you waste weeks and produce new errors. With the lock, a word at the right moment is enough: "The lock is opening. This takes about 8 seconds." With a bar that shows how it goes on.
+
+Write each change as a **hypothesis**: "If we say how long it takes, fewer people will press twice, because they know that it is working." Then you know what to look for next time.
+
+## 4. Check, in particular what worked before
+
+Every repair can break something. So the next test needs two questions: **is the problem gone?** And **do the other things still work?** Two or three people are enough for this.
+
+Plan several small rounds rather than one large one. After three rounds with five people, a design is usually much better than after one round with fifteen.
+
+Keep a simple list: finding, cause, change, result. In three months somebody will ask, "Why don't we just write 'Unlock'?" Then you have an answer. This list is also the heart of your case study.
+
+## When to stop, and when not to begin
+
+Improvement has no natural end. Stop when the most important tasks are completed by nearly everybody, and new tests only bring small things. Then the time is better spent on a different problem.
+
+And do not improve what you should throw away. If three rounds do not help, the cause is probably at level 4. Go back to the opportunities from lesson 5.3. That is not a failure. It is the cheapest moment to find out.

@@ -1,0 +1,249 @@
+---
+id: "10.4"
+title: Accessible and inclusive
+module: 10
+order: 4
+minutes: 42
+topics:
+  - inclusive-design
+  - accessibility-testing
+summary: Design so that people with different abilities can take part, and check it yourself in twenty minutes.
+objectives:
+  - Recognize who is excluded by a design
+  - Test a page with the keyboard, zoom and a screen reader
+  - Fix a form so that everyone can use it
+  - Explain accessibility without appealing to pity
+situation: |-
+  You have broken your right wrist. Six weeks in a cast. It is not a tragedy, just a nuisance.
+
+  You want to book a train. The date is chosen by dragging. With your left hand you keep landing on August. The session runs out after five minutes: "For your security". You start again. On the phone, the "Next" button is at the bottom right, unreachable for your left thumb.
+
+  Then you have to prove that you are not a robot: "Drag the puzzle piece into the gap."
+
+  After forty minutes you give up and call your neighbor Orhan. He is blind. "Oh, this website," he says. "I stopped even trying two years ago. I go to the counter."
+
+  In six weeks the cast will come off. What happens to Orhan?
+firstTry:
+  component: Sort
+  title: Who else is that?
+  intro: Each obstacle affects someone permanently, someone for a while, and someone only at this moment. Sort these people by what makes booking hard for them.
+  data:
+    groups:
+      - id: hand
+        label: One hand, or an unsteady one
+      - id: see
+        label: Seeing little or nothing
+      - id: hear
+        label: Not hearing
+    cards:
+      - id: a
+        text: A man with one arm
+        answer:
+          - hand
+        why: Permanent.
+      - id: b
+        text: You, with your cast
+        answer:
+          - hand
+        why: Six weeks.
+      - id: c
+        text: A mother with a baby on her arm
+        answer:
+          - hand
+        why: Ten minutes. The same solution helps all three.
+      - id: d
+        text: Orhan, blind since birth
+        answer:
+          - see
+        why: He has the screen read aloud.
+      - id: e
+        text: A woman after an eye operation
+        answer:
+          - see
+        why: Two weeks with drops, everything is blurred.
+      - id: f
+        text: Someone with the sun shining on their screen
+        answer:
+          - see
+        why: Until the next cloud. This is why contrast helps everyone.
+      - id: g
+        text: A deaf student
+        answer:
+          - hear
+        why: She needs subtitles, always.
+      - id: h
+        text: Someone on a night train without headphones
+        answer:
+          - hear
+        why: He needs them today.
+    debrief: If you design for Orhan, you help the woman after the operation and the person in the sun along the way. This is not charity for a few. It concerns all of us, at different times.
+case:
+  company: Microsoft and a box without teeth
+  story: |-
+    In 2018 Microsoft released a game controller for people who cannot hold an ordinary one. It has two very large buttons and many sockets for connecting your own switches, for the foot, the elbow or the chin.
+
+    The idea goes back to a photo. A Microsoft engineer had seen a home-made controller by the organization Warfighter Engaged, which builds gaming devices for wounded veterans. Players with disabilities and organizations like AbleGamers worked on it over the years.
+
+    Then came the packaging. The players had one main condition: no teeth. They were used to having to open everything with their teeth. So the box got a lid with a hinge and space underneath, so that a hand could slide in and lift the device out.
+  question: The designers had tested the device for years. Why did the box need to be pointed out by the players?
+  takeaway: |-
+    Because the team was thinking about the product and the players about their day. Their day begins with a parcel on the doorstep. If you cannot open it, the most accessible device in the world is a sealed box.
+
+    This is what involvement brings: not better answers to your questions, but questions that you did not have. Look at your own project. What comes before the first screen? A letter, a code, a stairway?
+  caveat: The story comes from Microsoft itself and is told accordingly. The controller cost about 100 dollars, not counting the additional switches, which some people need and which can be expensive.
+  sources:
+    - title: "Plugged In: the Xbox Adaptive Controller, Microsoft"
+      url: https://news.microsoft.com/stories/xbox-adaptive-controller/
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: Repair a form for Orhan
+    intro: A fictional newsletter form. It looks neat and is unusable for many people. Each setting that you change opens it for someone.
+    data:
+      variant: form
+      brief: "Think of three people while you do it: Orhan with his screen reader, you with your cast and the keyboard, and the woman after the eye operation. The numbers in brackets lead to the rule in the WCAG guidelines."
+      debrief: Look at the preview before and after. Did it get uglier? Most of the repairs are invisible or make it clearer for everybody. The only thing that "disappeared" was the pale gray look, and nobody will miss it, apart from the person who chose it.
+projectStep:
+  prompt: |-
+    Check your prototype with the twenty-minute test. If it is made of linked pictures, a screen reader will not work. Then check contrast, size, order and words, and write down what must be announced.
+
+    Look also at what lies before and after the screen.
+  artifact:
+    type: accessibility
+    title: Accessibility check
+  buildsOn:
+    - "7.4"
+    - "9.3"
+  fields:
+    - id: who-could-be-excluded
+      label: Who could be excluded?
+      hint: "Three people: permanently, for a while, at this moment"
+      rows: 3
+    - id: keyboard-and-order
+      label: Keyboard and order
+      hint: What did I find?
+      rows: 3
+    - id: zoom-contrast-size
+      label: Zoom, contrast, size
+      hint: With numbers
+      rows: 3
+    - id: what-a-screen-reader-should
+      label: What a screen reader should say
+      hint: For the most important screen, in the right order
+      rows: 5
+    - id: before-and-after-the-screen
+      label: Before and after the screen
+      hint: Letter, code, counter, telephone
+      rows: 2
+    - id: fixed-now-fixed-later
+      label: Fixed now, fixed later
+      rows: 3
+  rubric:
+    - Did you really check it, and not only think about it?
+    - Are there numbers for contrast and size?
+    - Does the order for the screen reader make sense without seeing anything?
+    - Did you look beyond the screen?
+  example: |-
+    **Who (Clinic Queue).** Orhan-like patients who are blind, for them the letter is already the problem. Patients with an eye infection, today. Someone holding a crying child.
+
+    **Keyboard.** The two times could be reached, but the marked one could not be recognized. Now 3-pixel frame.
+
+    **Zoom, contrast, size.** At 200 percent the code field broke into two lines. Shortened. "As of 10:05" had 3.6:1, now 7:1. All buttons at least 48.
+
+    **Screen reader.** "Your appointment today, heading. Waiting time: about 25 minutes. Your number: B 14. As of 10:05. Button: I'll be late. Link: call 555 0142." The waiting time comes first. When it changes, it is announced, but at most every five minutes.
+
+    **Before and after.** The code is only on paper. New: the letter also says that you can get it by phone, and by text message on request.
+
+    **Later.** Test with a blind person. I have written to the local association.
+  exampleWhy: 'The most important finding is not on any screen: the code on paper. "At most every five minutes" shows that somebody has thought about what constant announcements are like.'
+fieldTask:
+  prompt: Switch on the screen reader of your phone (VoiceOver or TalkBack). Learn the two basic gestures first. Then write a message to a friend with your eyes closed. What did you miss most?
+  minutes: 15
+videos:
+  - id: zhdHP9beK1U
+    title: Test Keyboard Accessibility On Your Website
+    channel: NNgroup
+    minutes: 5
+    why: How to test a website with the keyboard alone.
+    watchFor: Which problem did you find when you tried it yourself?
+    checkedOn: 2026-12-26
+  - id: hE83Qn-PTGA
+    title: Accessibility vs. Inclusive Design
+    channel: NNgroup
+    minutes: 4.7
+    why: The difference between accessibility and inclusive design.
+    watchFor: Why does one not replace the other?
+    checkedOn: 2026-12-26
+readings:
+  - title: Learn accessibility
+    url: https://web.dev/learn/accessibility
+    publisher: web.dev
+    why: A free course. Start with the chapters on focus and on forms.
+    checkedOn: 2026-12-26
+  - title: The WebAIM Million
+    url: https://webaim.org/projects/million/
+    publisher: WebAIM
+    why: What goes wrong on a million home pages, every year anew. The list of the most frequent errors is short.
+    checkedOn: 2026-12-26
+  - title: Dos and don'ts on designing for accessibility
+    url: https://accessibility.blog.gov.uk/2016/09/02/dos-and-donts-on-designing-for-accessibility/
+    publisher: Accessibility in government
+    why: Six posters for six groups of people. Good to print out.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: You have five minutes to check a page. What do you do?
+    a: Put the mouse away and go through the most important task with Tab, Enter and the arrow keys. Is it visible where you are?
+  - q: The automatic check shows 0 errors. Is the page accessible?
+    a: Not necessarily. Tools find only part of it. They cannot judge whether a description or an order makes sense.
+  - q: A colleague wants to remove the focus frame, because it is ugly. What do you say?
+    a: Without it, people who use the keyboard are lost. Design a beautiful one, but keep it clearly visible.
+  - q: Why is a placeholder in the field not enough as a label?
+    a: It disappears when you type, is often too pale, and is not read out reliably.
+  - q: Someone suggests testing blind for five minutes to understand blind people. Good idea?
+    a: It mainly shows how helpless beginners are. Invite people who use a screen reader every day, and pay them.
+---
+
+**Accessibility** means that people with disabilities can use a product. This can be checked, and in many countries it is required by law. **Inclusive design** is the way there: you involve people who are otherwise forgotten, and learn from them for everyone.
+
+A disability often does not arise in the person but in the encounter. Someone in a wheelchair is not disabled by a ramp. By a step, they are. You decide where the steps are.
+
+## Four questions
+
+The international guidelines (WCAG) are long. They follow four principles that you can remember as questions:
+
+<Table caption="The four principles, with what you can do about them as a designer." head={["Principle", "Question", "For example"]} rows={[["Perceivable", "Can everyone take it in?", "Text for pictures, subtitles, contrast"], ["Operable", "Can everyone use it?", "With the keyboard, without dragging, with enough time"], ["Understandable", "Can everyone follow it?", "Plain words, clear errors, no surprises"], ["Robust", "Does it work with aids?", "Real buttons, real labels"]]} />
+
+Most of it is decided in the design and not in the code: contrast, size, order, words, states. If you wait until the end, it becomes expensive and ugly.
+
+## Checking in twenty minutes
+
+You do not need to be an expert to find the serious problems.
+
+1. **Put the mouse away (5 minutes).** Use only Tab, Enter, the space bar and the arrow keys. Do you always see where you are? Can you get everywhere, and out again? Is the order sensible?
+2. **Zoom to 200 percent (3 minutes).** Is anything cut off or on top of something else?
+3. **Switch on the screen reader (7 minutes).** Every phone and computer has one. Close your eyes. Do you hear "Button, Pay" or only "Button"? Are the headings announced?
+4. **Contrast and color (3 minutes).** As in lesson 7.4. Also in gray.
+5. **Automatic check (2 minutes).** Free tools find missing labels and weak contrast.
+
+The automatic check only finds part of the problems. It can see whether a picture has a description. It cannot see that the description says "IMG_4471". So "0 errors" does not mean "accessible".
+
+## Forms: where most people fail
+
+- **The label stands visibly above the field** and remains there. Placeholder text disappears as soon as you type.
+- **Errors in words, at the field**, and not only in red.
+- **Visible focus.** The frame that shows where you are. Never remove it because it "looks ugly".
+- **Real buttons.** What only looks like one is invisible to a screen reader.
+- **Large enough:** at least 24 pixels, better 44.
+- **Time.** If something expires, warn people and let them extend it.
+
+## Involve people
+
+Guidelines prevent many errors, but they do not tell you what it is like. So invite people with disabilities, and pay them like any other expert. Ask at the beginning, "What do you use, and what annoys you most?" Do not simulate it. Five minutes with a blindfold only show how helpless *beginners* are. Orhan is not a beginner. He is faster with his screen reader than you are with your mouse.
+
+## When it is not enough
+
+A separate "accessible version" is hardly ever a good idea. It becomes outdated, and it sends people to the back entrance. Beware also of products that promise to make a page accessible with one line of code. They cannot repair missing meaning.
+
+And do not wait for perfection. One corrected form this week is worth more than a plan for next year. Say openly what does not work yet, and how people can reach you.
+
+If someone asks what it is good for, do not talk about pity. Talk about customers who cannot pay, about the law, and about the fact that you will be old one day.

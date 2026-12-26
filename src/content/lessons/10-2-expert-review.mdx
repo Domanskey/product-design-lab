@@ -1,0 +1,283 @@
+---
+id: "10.2"
+title: Expert review
+module: 10
+order: 2
+minutes: 37
+topics:
+  - expert-review
+summary: Check a design against proven principles, rate what you find, and know what only users can tell you.
+objectives:
+  - Use the ten heuristics to find problems
+  - Judge the severity with reasons
+  - Separate a problem from your own taste
+  - Decide between an expert review and a test
+situation: |-
+  "Can you have a quick look at it?" asks your boss. A travel company would like an opinion on its booking page. You have two hours.
+
+  You start scrolling and write down what you notice. Ugly picture. Too much text. The orange is awful. The font is outdated. After one hour you have 41 points.
+
+  You present them. The managing director nods for a while. Then she asks about number 17, "Font is outdated": "Why is that a problem?"
+
+  "Well … it looks old."
+
+  "To whom?"
+
+  You look for an answer. Later, in the elevator, you remember that you were not able to go back after paying, and that you did not know if you had been charged. It was not on the list. You had not written it down, because you thought you had done something wrong.
+firstTry:
+  component: Sort
+  title: Problem or taste?
+  intro: Seven of the 41 points. Which one would you defend in front of the managing director?
+  data:
+    groups:
+      - id: prob
+        label: A usability problem
+      - id: taste
+        label: My taste
+    cards:
+      - id: a
+        text: After paying there is no confirmation
+        answer:
+          - prob
+        why: People do not know if they have paid. Some of them will pay twice.
+      - id: b
+        text: The orange is awful
+        answer:
+          - taste
+        why: To you. If the text on it is hard to read, that would be a problem, and you can measure it.
+      - id: c
+        text: '"PAX" and "DEP" in the form'
+        answer:
+          - prob
+        why: Technical language of the industry. Customers have to guess.
+      - id: d
+        text: The font looks outdated
+        answer:
+          - taste
+        why: It might matter for the brand, but you would have to ask customers.
+      - id: e
+        text: The date can only be changed by starting all over
+        answer:
+          - prob
+        why: A small mistake costs a lot of work. That is a real obstacle.
+      - id: f
+        text: There is a lot of text
+        answer:
+          - taste
+        why: Not a problem as long as you cannot say whom it hinders in doing what. If the price is buried in it, say *that*.
+      - id: g
+        text: You choose a trip for 2, and the summary says 1
+        answer:
+          - prob
+        why: It contradicts itself. The most serious point in this list.
+    debrief: 'The test: can you finish the sentence "Someone who wants to … cannot … because …"? If not, it is probably taste. Or you have not looked closely enough yet.'
+case:
+  company: Nineteen reviewers and sixteen problems
+  story: |-
+    In the early 1990s Jakob Nielsen wanted to know how reliable expert reviews are. In one of his studies, 19 people examined the same system: a telephone service with which bank customers could ask about their accounts by voice menu. It had 16 known usability problems.
+
+    He recorded who had found which problem. The result was a colorful patchwork. Some problems were found by nearly everybody, others by very few.
+
+    And there was no perfect reviewer. Even the best one missed some of the problems. In return, some of the most difficult ones were found by people who otherwise found little.
+  question: If you may invite only one person, whom do you take? And what do you do with the answer?
+  takeaway: |-
+    Nobody. Take three, even if each of them is less experienced. From the pattern you can see that their findings complement each other. One person, however good, gives you *their* view.
+
+    In a further evaluation of six studies, a single person found a certain serious problem with a probability of about 42 percent, and a minor one with 32 percent. In other words: whatever is on your list is probably right. What is not on it says almost nothing. So never write "no problems found". Write "these are the ones that I found".
+  caveat: The studies are more than 30 years old and used simple systems by today's standards. The exact percentages will be different today. That reviewers find different things has been confirmed many times since then.
+  sources:
+    - title: The Theory Behind Heuristic Evaluations, Nielsen Norman Group
+      url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/
+      checkedOn: 2026-12-26
+    - title: Usability Problems Found by Heuristic Evaluation, Nielsen Norman Group
+      url: https://www.nngroup.com/articles/usability-problems-found-by-heuristic-evaluation/
+      checkedOn: 2026-12-26
+practice:
+  - component: SpotIssues
+    title: Review the booking page
+    intro: "The page of the fictional travel company Fernweh. Task: a mother books a trip for four people on her phone. Mark problems, rate their severity, and leave alone what works."
+    data:
+      brief: |-
+        Go through it once as the mother. Then again with the ten questions.
+
+        For each point, finish the sentence: "Someone who wants to … cannot … because …"
+      screen: '<div class="m-grid"><div class="m-frame"><div class="m-small" data-spot="steps" data-label="Progress: Step 2 of 4, Travelers">Step 2 of 4: Travelers</div><div class="m-h">Trip to Lisbon</div><div class="m-row" data-spot="pax" data-label="Field labels: PAX ADT and PAX CHD"><span class="m-input">PAX ADT: 2</span><span class="m-input">PAX CHD: 2</span></div><p class="m-small" data-spot="childage" data-label="Note: children up to 11 years">Children: up to 11 years on the day of departure</p><span class="m-input" data-spot="date" data-label="Return date before the departure date">Out: 14 July · Back: 7 July</span><span class="m-btn">Continue</span></div><div class="m-frame"><div class="m-small">Step 3 of 4: Overview</div><div class="m-h" data-spot="mismatch" data-label="Summary: 3 travelers">3 travelers, Lisbon</div><p class="m-small" data-spot="change" data-label="Note: To change your details, start again">To change your details, please start again.</p><p class="m-sub" data-spot="price" data-label="Price: 1,480 euros, taxes included">1,480 euros, taxes included</p><div class="m-row" data-spot="insurance" data-label="Insurance, already ticked, 89 euros"><span>☑ Travel insurance, 89 euros</span></div></div><div class="m-frame"><div class="m-small">Step 4 of 4: Payment</div><span class="m-input" data-spot="card" data-label="Field: card number, with an example below">Card number</span><span class="m-btn">Pay 1,569 euros</span><p class="m-faint" data-spot="blank" data-label="Empty area after pressing Pay">&nbsp;</p><p class="m-small" data-spot="help" data-label="Telephone number: Questions? Call us, daily 8 to 20">Questions? 555 0119, daily 8:00 to 20:00</p></div></div>'
+      issues:
+        - id: mismatch
+          severity: critical
+          title: Four people chosen, three displayed
+          why: Someone who books for four does not know if one child has been forgotten. She cannot pay like this, or she pays for the wrong thing. (Question 1 and 4)
+          fix: 'Show names: "2 adults, 2 children". Look for the cause, because it may be a calculation error.'
+        - id: blank
+          severity: critical
+          title: Nothing happens after paying
+          why: She does not know whether 1,569 euros are gone. Many people press again. (Question 1)
+          fix: At once "Payment is being processed, please do not close", then a confirmation with a booking number.
+        - id: date
+          severity: major
+          title: The return can be before the departure
+          why: A slip is not noticed until much later. (Question 5)
+          fix: When choosing the return date, only offer days after the departure.
+        - id: change
+          severity: major
+          title: One mistake costs everything
+          why: Whoever discovers a typing error has to start all over again. (Question 3)
+          fix: '"Change" next to each entry.'
+        - id: insurance
+          severity: critical
+          title: 89 euros have been added without asking
+          why: The price rises from 1,480 to 1,569. Whoever overlooks the tick pays for something that they did not choose. In many places this is not allowed. (Question 5, and honesty)
+          fix: Not ticked, with one sentence about what it covers.
+        - id: pax
+          severity: minor
+          title: Industry language
+          why: '"PAX CHD" can be guessed with some thought. It costs a moment and looks unfriendly. (Question 2)'
+          fix: '"Adults" and "Children".'
+      fine:
+        - id: steps
+          why: Says where you are and how much is left. Good.
+        - id: childage
+          why: The rule is where the question comes up. Good, and an example of question 10.
+        - id: price
+          why: Clear and with taxes. The problem is the insurance, not this line.
+        - id: card
+          why: An example helps. No objection.
+        - id: help
+          why: A telephone number with times, on the page where people get nervous. Keep it.
+      rate: true
+      debrief: |-
+        Compare your severity ratings with those of the experts. Differences are normal, and this is why you rate separately and then talk about it.
+
+        Did you list the insurance? It breaks almost none of the ten questions in a narrow sense. The heuristics ask if something is *usable*. Whether it is *fair* is a question you have to add yourself. That is the subject of lesson 10.5.
+projectStep:
+  prompt: |-
+    Review your own prototype with the ten questions. Do it on a different day than the test, and if possible get a second person to do it independently.
+
+    Then compare: what did the test find, what did the review find? The difference shows you what each method can do.
+  artifact:
+    type: heuristics
+    title: Expert review
+  buildsOn:
+    - "9.3"
+    - "10.1"
+  fields:
+    - id: the-task-that-i-went-through
+      label: The task that I went through
+      rows: 1
+    - id: findings
+      label: Findings
+      hint: Where, what, which question, consequence, severity 0 to 4
+      rows: 9
+    - id: good-please-keep
+      label: Good, please keep
+      rows: 2
+    - id: only-the-review-found
+      label: Only the review found
+      rows: 2
+    - id: only-the-test-found
+      label: Only the test found
+      rows: 2
+  rubric:
+    - Can you say for each finding who cannot do what?
+    - Did you use 4 sparingly?
+    - Is there something that you want to keep?
+    - Did the comparison teach you something about the methods?
+  example: |-
+    **Task (Clinic Queue).** Be 20 minutes late, on a phone, at the bus stop.
+
+    **Findings.** *Code field:* no indication of how long the code is. Question 5. Someone cannot see whether anything is missing. 2. *New time:* "10:45", but the old one is no longer displayed. Question 6. You have to remember 10:20. 2. *After "I can't come":* no way back. Question 3. Whoever slips loses the appointment. 4. *"Queue number" on screen 3, "Reference" on screen 7:* question 4. 2.
+
+    **Keep.** The summary before the change. The telephone number on every page.
+
+    **Only the review.** The missing way back. In the test, nobody slipped.
+
+    **Only the test.** The fear of not getting a new appointment. No heuristic asks about fear.
+  exampleWhy: The most serious point came from the review, the most human one from the test. This is the best argument for using both.
+fieldTask:
+  prompt: "Take the website of your dentist or your town. Go through it with only three of the ten questions: 1, 2 and 3. Write down the most serious finding, with its consequence."
+  minutes: 15
+videos:
+  - id: sqi0-Lz_ZTY
+    title: How to Conduct a Heuristic Evaluation
+    channel: NNgroup
+    minutes: 4.8
+    why: How to carry out a heuristic evaluation step by step.
+    watchFor: How do they put together the findings of several reviewers?
+    checkedOn: 2026-12-26
+readings:
+  - title: 10 usability heuristics
+    url: https://www.nngroup.com/articles/ten-usability-heuristics/
+    publisher: Nielsen Norman Group
+    why: The original list with examples. Keep it within reach.
+    checkedOn: 2026-12-26
+  - title: How to conduct a heuristic evaluation
+    url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+    publisher: Nielsen Norman Group
+    why: A guide with a template.
+    checkedOn: 2026-12-26
+  - title: Severity ratings
+    url: https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+    publisher: Nielsen Norman Group
+    why: The scale from 0 to 4 and what goes into it.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: How do you tell a usability problem from your taste?
+    a: Finish the sentence "Someone who wants to … cannot … because …". If you can't, it is probably taste.
+  - q: Why should three people review separately, and not one very good one?
+    a: Each finds different problems. Together they cover much more than the best person alone.
+  - q: What goes into the severity?
+    a: How often it occurs, how badly it hits people, and whether it bothers them again and again.
+  - q: You have two weeks. Review or test first?
+    a: First a review, then repair the obvious problems, then a test. That way the participants find what only they can find.
+  - q: Your review found nothing serious. What do you write?
+    a: '"These are the ones I found." Never "there are no problems". A single reviewer overlooks more than half.'
+---
+
+An **expert review** means that people with experience examine a design without users. The best-known type is the **heuristic evaluation**: you go through the design and compare it with a list of general principles, the heuristics. It is quick and inexpensive, and it finds many things that would otherwise annoy the test participants.
+
+## The ten heuristics
+
+They are by Jakob Nielsen, from the 1990s, and are still in use everywhere. Here they are in my words, as questions:
+
+<Table caption="Ten questions for every screen. The right column shows what to look for." head={["Question", "Look for"]} rows={[["1. Do I know what is going on?", "Loading, saved, sent?"], ["2. Does it speak my language?", "PAX, DEP, error 422"], ["3. Can I get out and undo?", "Back, cancel, undo"], ["4. Is the same thing the same everywhere?", "Words, positions, colors"], ["5. Does it prevent mistakes?", "Impossible dates can be chosen"], ["6. Do I have to remember anything?", "A number from the last page"], ["7. Is it fast for those who come often?", "Shortcuts, saved details"], ["8. Is there only what is needed?", "Competition for attention"], ["9. Do errors help me?", "Reason and way out"], ["10. Do I find help where I need it?", "Next to the field, not in a PDF"]]} />
+
+## How to do it
+
+1. **Choose tasks and people.** "A mother books a trip for four, on her phone." Never review "the page".
+2. **Go through it twice.** The first time as a user, from beginning to end. The second time with the list, screen by screen.
+3. **Work alone first.** Three to five reviewers, separately. Each person finds different things. Only then do you put them together.
+4. **Write down where, what, which principle, consequence.** With a picture.
+5. **Rate the severity.** Also separately, then compare.
+6. **Say what is good.** Otherwise it will be rebuilt too.
+
+If you are alone, do it on two different days. You will be a different person.
+
+## A report that people act on
+
+Nobody reads 41 points. Put the three most serious ones on the first page, each with a picture and one sentence about the consequence. The rest goes in a table behind it. If something happens in several places, such as three different words for the same thing, it is *one* finding with three examples.
+
+Suggest a direction for each point, but do not design the solution in the report. "Show the number of travelers with names" is a direction. A finished screen starts a discussion about the screen.
+
+## Severity
+
+Three things go into it: **how often** does it occur, **how badly** does it hit people, and **does it keep coming back** or do you learn it once?
+
+- **4, catastrophe:** must be fixed before launch. Pays twice.
+- **3, serious:** fix it soon. Has to start all over.
+- **2, minor:** if there is time. "PAX" is understood after a moment.
+- **1, cosmetic:** a crooked edge.
+- **0:** not a problem after all.
+
+Be sparing with 4. If half the list is a catastrophe, nobody will know where to start.
+
+## What reviewers do not see
+
+You are not a user. You know patterns, you know where to look, and you are not in a hurry, with a tired child beside you. A review therefore finds *violations of principles*, but it often misses what depends on knowledge and situation: that "stacked cubic meter" is unknown to Mr. Quist. And it reports things that bother nobody in real life.
+
+<Pair caption="They find different things. Best in this order: review, repair, then test." weak="Expert review" strong="Test with users" a={["Hours", "Finds breaches of principles", "Also finds rare errors and gaps", "Can raise false alarms"]} b={["Days", "Finds what really stops people", "Shows why", "Misses what nobody happened to do"]} />
+
+## When not to rely on it
+
+If two reviewers argue about whether something is a problem, stop arguing. This is what users are for. Write it down as a question for the test.
+
+And do not use the list as a weapon. "This violates number 4" does not convince anyone. "Whoever chooses 2 people here will see 1 there, and will call you" does.

@@ -1,0 +1,240 @@
+---
+id: "10.3"
+title: Critique
+module: 10
+order: 3
+minutes: 35
+topics:
+  - critiques--reviews
+summary: Give feedback that helps, ask for the feedback that you need, and hear criticism without defending yourself.
+objectives:
+  - Turn "I don't like it" into useful feedback
+  - Lead a critique with a clear goal
+  - Ask for the kind of feedback that you need
+  - Decide what to do with contradictory comments
+situation: |-
+  Tuesday, 14:00, critique. Amira shows her design for the first time: a calendar with which parents in a daycare center swap pick-up times.
+
+  Six people look at it.
+
+  "Hm," says one.
+
+  "I'd put the button on the right."
+
+  "Have you thought about making it dark?"
+
+  "I like it!"
+
+  "At my last company we had a completely different solution for this."
+
+  Then silence. Amira writes down: *button right, dark?, completely different??* She has turned red. Nobody asked what she was unsure about. She was unsure about whether parents who do not read German well would understand it.
+
+  Afterwards she says, "I'm not showing anything any more until it's finished." What did that hour cost the team?
+firstTry:
+  component: Write
+  title: Save one comment
+  intro: Choose the comment "I'd put the button on the right". Behind it there may be a real observation.
+  data:
+    task: Rewrite the comment so that Amira can do something with it. You may invent the reason that the colleague could have had.
+    fields:
+      - id: the-better-comment
+        label: The better comment
+        rows: 3
+    rubric:
+      - Is there an observation and not an instruction?
+      - Do you name a person and what is difficult for them?
+      - Is the decision still Amira's?
+    example: "\"I looked for the button for a while, because the names of the children are on the right and my eye went there. I'm thinking of a parent holding the phone in one hand at the door. Could it be that they don't see it? Why did you put it on the left?\""
+    exampleWhy: The colleague describes what happened to them, imagines a real person and asks. Perhaps there is a good reason for the left side. Amira now has a problem to think about and not an order to carry out.
+case:
+  company: Figma criticizes its own critiques
+  story: |-
+    The design team at Figma had been holding regular critiques for a year when they noticed that something was wrong. So they did what designers do: they collected the problems.
+
+    The list was long. The rooms were too full. The feedback was shallow and could not be acted on. There was a lot of agreement and group thinking. And people were too "nice" rather than honest.
+
+    They then agreed on what critiques are for: getting somebody unstuck, raising the quality, keeping things consistent, sharing knowledge. And what they are *not* for: big product decisions. Out of this came six different formats, from the usual presentation to working in pairs to a silent critique with written comments.
+  question: Why do they need six formats? Would one good one not be enough?
+  takeaway: |-
+    Because "I need feedback" can mean very different things. Someone who is stuck needs ideas, so a working session is best. Someone who is almost finished needs sharp eyes for details, and the silent format is better for that. Someone who only wants to inform the others needs no discussion.
+
+    The simple principle behind it: the person who is showing something chooses. In the article it says that critiques exist to help the person who is looking for support. If you remember only one thing: at the beginning, ask "What do you need from us?".
+  caveat: The team is describing itself, and the company sells the tool that is used in the examples. That the work got better as a result is a feeling reported by the author and not a measurement.
+  sources:
+    - title: How we do design critiques at Figma, Figma Blog
+      url: https://www.figma.com/blog/design-critiques-at-figma/
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Rescue five comments
+    intro: 'Amira shows her calendar again. She said beforehand: "It is for parents who need to swap at short notice, many with little German. I want to know if you can understand it without reading much."'
+    data:
+      context: |-
+        **The screen (Fictional practice data).** At the top "Tuesday". Below it four lines, each with the name of a child, a time and the name of an adult. Two children are called Noah. On the right of each line there is a small gray icon with two arrows. At the bottom there is a sentence: "To initiate an exchange request, select the corresponding icon."
+
+        **The comments**
+
+        1. "I don't like the icons."
+        2. "The text at the bottom is somehow strange."
+        3. "Make the names bigger."
+        4. "Super! I wouldn't change a thing."
+        5. "Why don't you just do it like WhatsApp?"
+      task: Rewrite each comment with observation, person, consequence and question. Look at the screen for what the comment could have meant. You may drop one of them, if there is nothing behind it for her question. Then say why.
+      fields:
+        - id: 1-icons
+          label: 1. Icons
+          rows: 3
+        - id: 2-text-at-the-bottom
+          label: 2. Text at the bottom
+          rows: 3
+        - id: 3-names
+          label: 3. Names
+          rows: 3
+        - id: 4-super
+          label: 4. "Super"
+          rows: 3
+        - id: 5-like-whatsapp
+          label: 5. "Like WhatsApp"
+          rows: 3
+      rubric:
+        - Is every comment related to Amira's question?
+        - Can you see an observation from the screen in each of them?
+        - Is there a real person in it?
+        - Did you make the praise just as concrete as the criticism?
+        - Does Amira keep the decision?
+      example: |-
+        **1.** I didn't see that I could press the gray arrows. I took them for decoration. A mother who doesn't read much German wouldn't be helped by the sentence below either. How could she tell that this is where the swap begins?
+
+        **2.** "Initiate an exchange request" is hard to understand even for me. Someone with little German will probably skip it and then not know what to do. Is the sentence needed if the button says "Swap"?
+
+        **3.** There are two Noahs. At the door and in a hurry, I would confirm the wrong one. What do the parents use to tell them apart: surname, photo, group?
+
+        **4.** I understood in two seconds who is picking up when. It's because the time and the name are next to each other. Please keep that.
+
+        **5.** Many parents already arrange this in a chat. What works well there that is missing here? Maybe that you can simply ask "Can anyone do Tuesday?", without choosing a person.
+      exampleWhy: Comment 3 contained the most serious problem, two children with the same name, hidden in a request for size. Comment 5 sounded lazy and turned out to be a real question about the behavior of the parents.
+projectStep:
+  prompt: |-
+    Get a critique of your key screen. Show it to one person or several, with the two-minute introduction from the theory. An online community for designers also works, as long as you do not share anything confidential.
+
+    If you have nobody: put your work away for a day, and then write yourself five comments with the four parts.
+  artifact:
+    type: critique
+    title: Critique and response
+  buildsOn:
+    - "7.7"
+    - "10.1"
+  fields:
+    - id: my-introduction
+      label: My introduction
+      hint: For whom, where am I, what have I rejected, what do I need?
+      rows: 4
+    - id: comments
+      label: Comments
+      hint: At least five, in the words of the others
+      rows: 5
+    - id: what-is-behind-them
+      label: What is behind them
+      hint: Observation, person, consequence
+      rows: 5
+    - id: do-check-leave
+      label: Do, check, leave
+      hint: With reasons
+      rows: 4
+    - id: what-i-found-hard
+      label: What I found hard
+      hint: To hear, or not to say
+      rows: 2
+  rubric:
+    - Did you ask for a certain kind of feedback?
+    - Did you look for the problem behind the solutions?
+    - Is there something that you deliberately leave, with a reason?
+    - Did you say how you felt about it?
+  example: |-
+    **Introduction (Paid).** For freelancers who are embarrassed to ask for money. It is quite far along, colors are fixed. I rejected fully automatic sending. I want to know: does the text on this screen sound like something you would send yourself?
+
+    **Comments.** "I'd never write 'I hope you are well'." "The preview is too small." "Where's the invoice?" "Nice and calm." "Why isn't there a phone call?"
+
+    **Behind them.** *Preview:* she wanted to check every word before sending. It's about control, not size. *Invoice:* without an attachment, the client has to look for it, and that is a new excuse for paying later.
+
+    **Do.** Attach the invoice and show it. "Hope you are well" goes out. **Check.** Is a larger preview enough, or do people want to edit right there? **Leave.** Phone call: another product. My interviews say that calling is even harder.
+
+    **Hard.** Not to explain why the preview is small. I bit my tongue, and then the real reason came.
+  exampleWhy: The answer to "too small" was not a larger preview but the question about control. The last line shows how silence brought the actual finding.
+fieldTask:
+  prompt: 'The next time someone shows you something (a text, a photo, a plan), ask first: "What do you need from me?" Then answer only that. What was different from usual?'
+  minutes: 10
+videos:
+  - id: CBm9gdwshf8
+    title: "UX Design Critiques: 3 Tips for Effective Feedback"
+    channel: NNgroup
+    minutes: 3.7
+    why: Three tips for useful feedback in critiques.
+    watchFor: Which tip would have helped Amira's colleagues most?
+    checkedOn: 2026-12-26
+readings:
+  - title: Design critiques
+    url: https://www.nngroup.com/articles/design-critiques/
+    publisher: Nielsen Norman Group
+    why: Roles, schedule and rules, with typical mistakes.
+    checkedOn: 2026-12-26
+  - title: How we do design critiques at Figma
+    url: https://www.figma.com/blog/design-critiques-at-figma/
+    publisher: Figma Blog
+    why: The six formats in detail. Choose one and try it.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Someone says "Put the button on the right". What do you answer?
+    a: '"What made you think of that?" Look for the observation behind the solution.'
+  - q: What four parts does a useful comment have?
+    a: Observation, person with a goal, possible consequence, question.
+  - q: You are showing an early draft. What do you say in the first two minutes?
+    a: For whom it is, how far along it is, what you have rejected already, and what kind of feedback you need.
+  - q: "Two comments contradict each other: \"too much text\", \"I don't understand it\". What do you do?"
+    a: Do not take the average. Look for the common worry. Perhaps the text is there, but it does not answer the question.
+  - q: Why does a critique begin with five minutes of silent writing?
+    a: Otherwise all follow the first loud opinion, and the quiet ones do not say anything.
+---
+
+A **critique** is a conversation in which a team compares a design with its goals, in order to improve it. It is not an approval, not a vote, and not an exam. A **review** often is an approval: someone decides if it goes on. Say beforehand which of the two it is. Mixing them up produces fear.
+
+## Good feedback has four parts
+
+<Flow caption="From gut feeling to useful comment. The third step is the one most people skip." items={[["Observation", "What do I see? 'The two names look the same'"], ["Person and goal", "For whom is this difficult? 'A father at the door, in a hurry'"], ["Consequence", "What could happen? 'He confirms the wrong child'"], ["Question", "'Did you try it with surnames?'"]]} />
+
+You can also say what works, with the same precision. "I like it" helps nobody. "I knew immediately who is picking up today, because the name is so large" tells her what she should not change.
+
+**Solutions are allowed**, but later and as an offer. "Put it on the right" takes the work away from the designer and hides the problem. If you have an idea, name the problem first. Perhaps there is a better one.
+
+## Presenting so that you get help
+
+You control the quality of the feedback more than you think. Two minutes at the beginning:
+
+1. **Whom is it for, and what do they want to achieve?** "Parents who have to swap at short notice, many with little German."
+2. **Where am I?** "Early. The layout is still open, colors do not matter."
+3. **What have I tried and rejected?** This saves you ten suggestions.
+4. **What do I need from you?** "Is it understandable without reading the text?"
+
+Then show it, and **be silent**. If you explain everything, you will never hear what is unclear. Do not defend yourself. Ask: "What made you think of that?" And write everything down, including what is wrong. You do not have to decide in the room.
+
+## Leading one
+
+Three to six people are enough. More only makes it slower. One person leads: watches the time, brings people back to the goal, and makes sure that the quiet ones are heard.
+
+A schedule that works for 30 minutes: 5 minutes of context, 3 of questions to understand it, 5 of silent writing, 12 of conversation, 5 for "What are you taking with you?". The silent part is the most important one. Without it, everybody follows the first loud opinion.
+
+## What do you do with it afterwards?
+
+Sort the comments the same day: **I'll do it. I'll check it** (with users). **I'll leave it, because …** Then tell the others. People who see that their feedback has had an effect will give better feedback next time.
+
+If two comments contradict each other, do not look for the middle. Look for what both of them worry about. "Too much text" and "I don't understand it" often mean the same thing.
+
+And if five people suggest five solutions for the same place, all the solutions may be wrong. But the place is really a problem.
+
+## When a critique is the wrong tool
+
+If you want to know whether people understand it, ask people and not colleagues. Six designers cannot replace one father at the door.
+
+Do not hold one if the decision has been made. And not in front of an audience whose judgment the person fears. For a first draft, one colleague and a cup of coffee are better.
+
+In your self-study you are often alone. Then be your own critic, with a gap of one day, and use the four parts in writing.

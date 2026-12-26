@@ -1,0 +1,320 @@
+---
+id: "10.1"
+title: Usability testing
+module: 10
+order: 1
+minutes: 39
+topics:
+  - testing-designs
+  - usability-testing
+summary: Watch people do real tasks, stay out of the way, and learn what the design does without you.
+objectives:
+  - Write tasks that do not give away the answer
+  - Moderate a session without leading
+  - Tell a finding from a single opinion
+  - Plan a test with five people in one week
+situation: |-
+  You are testing the new page of a pharmacy with Mrs. Novak. The task: order a medicine on prescription.
+
+  She looks at the screen. Four seconds. Five. You know that the button is right there, a little further down. Your foot is tapping.
+
+  "Maybe you'd like to scroll down?" you say.
+
+  She scrolls, finds the button and presses it. "Oh, there it is! That's very clear."
+
+  You note: *Task completed. Finds it clear.*
+
+  In the evening you listen to the recording. Between her silence and her success, you hear one voice. It is yours. On Monday the page goes online, and 4,000 people will sit in front of it. Which of them will hear you?
+firstTry:
+  component: Decide
+  title: Four seconds of silence
+  intro: Go back to the moment before you spoke. What do you do?
+  data:
+    scenes:
+      - id: a
+        text: Mrs. Novak looks at the screen and says nothing.
+        choices:
+          - text: "\"Maybe you'd like to scroll down?\""
+            verdict: weak
+            feedback: The task is saved, and the finding is lost. You have just tested yourself.
+          - text: 'Wait. After ten or fifteen seconds: "What are you thinking right now?"'
+            verdict: strong
+            feedback: "She says: \"I'm looking for where I can upload the prescription. I thought it was at the top.\" That is the sentence for which you came."
+          - text: Wait and say nothing at all, for as long as it takes.
+            verdict: partial
+            feedback: Better than helping. But without her thoughts you only know *that* she is stuck, and not why. And a long silence is unpleasant for her.
+          - text: '"Is that button hard to find?"'
+            verdict: weak
+            feedback: Now she knows that there is a button, and that you think it is hard to find. She will be polite and agree.
+    debrief: Silence is the sound of a finding on its way. If you endure it for ten seconds, you will learn more than from any question.
+case:
+  company: GOV.UK and the logo that nobody clicked
+  story: |-
+    Shortly before its launch in 2012, the team of GOV.UK watched people using the new site. One thing stood out. Anyone who wanted to get back to the home page had only one way: a click on the logo at the top.
+
+    For people who build websites, this is a matter of course. In the tests, very few participants realized that it was possible.
+
+    The repair was a single word. At the top of every page there was now a link, "Home". In the last two months before the launch the team tested four more rounds, in London, Manchester, Birmingham and Glasgow, with twelve people each time. They compared what they saw with the data.
+  question: The logo as a way home was a widespread convention. Why should you not simply wait until people have learned it?
+  takeaway: |-
+    Because "everybody knows that" was a statement about the team, not about the public. A page for all citizens cannot choose who uses it.
+
+    Look at the ratio as well. The observation cost a few sessions, and the solution cost one word. Without the test, people would hardly have complained. They would have thought that they were too clumsy. This is what makes usability problems so quiet: those affected look for the fault in themselves.
+  caveat: The team reports that "very few" realized it, without giving a number. Twelve people per round is more than the five from the theory. They tested different areas and wanted to be on the safe side before a large launch.
+  sources:
+    - title: Learning from user testing, Government Digital Service
+      url: https://gds.blog.gov.uk/2012/08/24/learning-from-user-testing/
+      checkedOn: 2026-12-26
+    - title: Testing GOV.UK with real users, Government Digital Service
+      url: https://gds.blog.gov.uk/2012/10/05/testing-gov-uk-with-real-users/
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Moderate a session
+    intro: "Fictional practice data. You are testing the prototype of an app for ordering firewood. Your participant is Mr. Quist, 63. Two values are running along: how much he trusts you, and how much you learn."
+    data:
+      meters:
+        - id: trust
+          label: Trust
+          start: 50
+        - id: insight
+          label: Insight
+          start: 0
+      scenes:
+        - id: s1
+          text: Mr. Quist sits down. "I'm no good with computers," he says. "I hope I won't break anything."
+          choices:
+            - text: "\"You can't break anything. We are testing the app, not you. If something is difficult, we did it badly.\""
+              verdict: strong
+              feedback: His shoulders drop. He will now also say what he does not understand.
+              next: s2
+              effects:
+                trust: 25
+                insight: 5
+            - text: "\"Don't worry, it's really easy!\""
+              verdict: partial
+              feedback: Meant kindly. But if it is easy and he does not manage it, it must be his fault.
+              next: s2
+              effects:
+                trust: -10
+            - text: '"I designed it myself, so just be honest."'
+              verdict: weak
+              feedback: Now honesty would hurt you. He will be polite.
+              next: s2
+              effects:
+                trust: 0
+                insight: -5
+        - id: s2
+          text: The first task. How do you put it?
+          choices:
+            - text: '"Please order two cubic meters of beech using the quantity calculator."'
+              verdict: weak
+              feedback: He looks for the word "calculator", finds it and presses it. Whether he would ever have thought of it, you will not find out.
+              next: s3
+              effects:
+                insight: 3
+            - text: '"Winter is coming. You heat your living room with a stove, mostly in the evening. Get yourself wood for it."'
+              verdict: strong
+              feedback: 'He asks: "How much do I need for that?" and looks for an answer. This is exactly the question that people have.'
+              next: s3
+              effects:
+                insight: 20
+            - text: '"Have a look around and tell me what you think."'
+              verdict: partial
+              feedback: He praises the pictures. You will get opinions, and hardly any behavior.
+              next: s3
+              effects:
+                insight: 5
+        - id: s3
+          text: 'He stops at the word "stacked cubic meter". He goes back, forward, back. Then he looks at you: "Is that the same as a cubic meter?"'
+          choices:
+            - text: "\"Almost. Stacked wood has gaps in between, so it's about 0.7.\""
+              verdict: weak
+              feedback: A correct answer that no customer will get. The finding is over before it has begun.
+              next: s4
+              effects:
+                trust: 5
+                insight: 3
+            - text: "\"What would you do now if I weren't here?\""
+              verdict: strong
+              feedback: '"Call them," he says at once. "Or get it at the hardware store. They have bags." You have just seen how the company loses orders.'
+              next: s4
+              effects:
+                insight: 25
+            - text: '"What do you think?"'
+              verdict: partial
+              feedback: "\"No idea, that's why I'm asking.\" You have learned that he does not know the word, but not what follows from it."
+              next: s4
+              effects:
+                trust: -5
+                insight: 10
+        - id: s4
+          text: 'He orders. In doing so he overlooks the fact that the wood will be dumped on the street and not carried to the house. At the end he says: "Great app. Very clear."'
+          choices:
+            - text: '"What will happen on the day of delivery, in your view?"'
+              verdict: strong
+              feedback: "\"They'll bring it to the shed.\" You say nothing. You write it down: *expects delivery to the shed, did not see the note*. A serious finding, hidden behind praise."
+              next: end
+              effects:
+                insight: 30
+            - text: '"Thank you! Would you recommend the app?"'
+              verdict: partial
+              feedback: '"Yes, sure." Friendly, and worth nothing. The mistake remains undiscovered.'
+              next: end
+              effects:
+                trust: 5
+            - text: '"Did you see the note about the street?"'
+              verdict: weak
+              feedback: '"Oh! No. I should have read it more carefully." Now he feels stupid. You have the finding, but at his expense.'
+              next: end
+              effects:
+                trust: -20
+                insight: 15
+      ends:
+        - id: end
+          title: After 25 minutes
+          text: "You say goodbye to Mr. Quist. If your insight is above 60, you have three findings that no survey would have brought: people need help with the quantity, they do not know the unit, and they overlook the place of delivery. Did he leave with the feeling that he had helped?"
+      debrief: "Three sentences got you almost everything: a situation instead of an instruction, \"if I weren't here\", and \"what will happen next?\". You can use all of them tomorrow. Write them on a card and put it next to your laptop."
+projectStep:
+  prompt: |-
+    Test your prototype from lesson 9.3. Five people are ideal, two are infinitely better than none. Friends are fine if they are in the situation or can imagine it well.
+
+    If you really cannot find anyone, use the test session in your practice pack, and mark it as fictional.
+  artifact:
+    type: test-report
+    title: Usability test
+  buildsOn:
+    - "9.3"
+  fields:
+    - id: what-i-wanted-to-know
+      label: What I wanted to know
+      rows: 2
+    - id: tasks
+      label: Tasks
+      hint: As situations, without words from the screen
+      rows: 4
+    - id: who
+      label: Who
+      hint: How many, and how close are they to the real situation?
+      rows: 2
+    - id: findings
+      label: Findings
+      hint: What happened, how many, why probably, how serious
+      rows: 8
+    - id: where-i-led-or-helped
+      label: Where I led or helped
+      hint: Be honest
+      rows: 2
+  rubric:
+    - Do the tasks describe situations, without solution words?
+    - Do the findings describe behavior, not opinions?
+    - Is there a probable reason for each one?
+    - Did you say how reliable this is with so few people?
+  example: |-
+    **Wanted to know (Clinic Queue).** Do people change their appointment themselves if they are late?
+
+    **Tasks.** 1. "Your bus has broken down. You will be about 20 minutes late. Here is the letter that you got." 2. "Your father has an appointment on Tuesday. He is ill and has asked you to take care of it."
+
+    **Who.** Three: my neighbor (68), a colleague, my aunt (59). All know hospital appointments. None was really late.
+
+    **Findings.** *Reads the code as a telephone number:* 2 of 3, it is at the top right, where phone numbers usually are. High. *Hesitates before "I can't come":* 3 of 3, they are afraid of not getting a new one. High. *Overlooks "for someone else":* 1 of 3. Medium. *Praises the large type:* 3 of 3.
+
+    **Led.** With my aunt I said, "Look at the letter." After that I cannot count the first task for her.
+
+    **Reliability.** Three people from my circle. The first two findings are clear enough to act on. How often they occur, I don't know.
+  exampleWhy: The finding about the fear is worth the most, and it only came from observing a hesitation. The admission about the aunt makes the rest more credible.
+fieldTask:
+  prompt: Ask someone to do something on a website that you know well. A situation, no hints. Do not say anything for five minutes except "What are you thinking right now?". How often did you want to help?
+  minutes: 20
+videos:
+  - id: LKaCtvvhbcg
+    title: "Usability Test Facilitation: 6 Mistakes to Avoid"
+    channel: NNgroup
+    minutes: 6.1
+    why: Six mistakes in moderating that nearly everyone makes.
+    watchFor: Which one of the six is most likely to happen to you?
+    checkedOn: 2026-12-26
+  - id: RhgUirqki50
+    title: "Usability Testing w. 5 Users: Design Process (video 1 of 3)"
+    channel: NNgroup
+    minutes: 3.6
+    why: The first of three parts about testing with five people.
+    watchFor: When does the speaker recommend more than five?
+    checkedOn: 2026-12-26
+readings:
+  - title: Usability testing 101
+    url: https://www.nngroup.com/articles/usability-testing-101/
+    publisher: Nielsen Norman Group
+    why: "The basics: roles, tasks and types of tests."
+    checkedOn: 2026-12-26
+  - title: Why you only need to test with 5 users
+    url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+    publisher: Nielsen Norman Group
+    why: The famous reasoning, including the exceptions that are often left out.
+    checkedOn: 2026-12-26
+  - title: Talking with users in a usability test
+    url: https://www.nngroup.com/articles/talking-to-users/
+    publisher: Nielsen Norman Group
+    why: What to say when participants ask you something.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A participant is silent and stuck. What do you do?
+    a: 'Wait about ten seconds, then ask neutrally: "What are you thinking right now?" Do not help.'
+  - q: 'She asks you: "Is this the same as …?" How do you react?'
+    a: "\"What would you do if I weren't here?\" This shows you what would really happen."
+  - q: 'Your task says: "Use the filter to …". What is wrong?'
+    a: It gives away the solution. Describe a situation with a goal, without words that are on the screen.
+  - q: 3 of 5 people fail at a step. Can you say "60 percent of our users fail"?
+    a: No. Five people show which problems exist and why, but not how frequent they are.
+  - q: Somebody makes a serious mistake and then says "Great app". What do you write down?
+    a: The mistake. Behavior counts more than politeness.
+---
+
+In a **usability test**, people try to do real tasks with your design while you watch. You are not testing the people. You are testing the design. And you do not ask whether they like it, but see **whether they manage**.
+
+## Preparing: three things and a trial run
+
+**1. What do you want to know?** "Is it good?" cannot be tested. "Do people find out what to do without a prescription?" can.
+
+**2. The right people.** They should be in the situation. For the pharmacy: people who take medicine regularly. Not your colleagues.
+
+**3. Tasks as situations.** A task describes *why* and not *how*. And it does not use any word that is on the screen.
+
+<Pair caption="The same task. On the left it already contains the solution." weak="Gives it away" strong="Describes a situation" a={["'Click on Upload prescription'", "'Use the filter to find ibuprofen'", "'Is the order form clear?'"]} b={["'Your doctor has given you this piece of paper. You want to pick up the medicine tonight.'", "'You have a headache and a sensitive stomach.'", "Watch if she manages the order"]} />
+
+Then try the whole session out with one person the day before. You will notice that a task is too long, that a link leads nowhere, or that you have forgotten the consent for the recording. Allow 45 minutes per person and 15 in between, so that you can write down what you have just seen.
+
+## During the session
+
+Begin like this: "We are testing the page, not you. If something doesn't work, that's our fault, and it helps us. Please say aloud what you are thinking." Then an easy task to warm up.
+
+After that you have three jobs: watch, be quiet, take notes. If you have to say something, then something neutral:
+
+- "What are you thinking right now?"
+- "What did you expect?"
+- If they ask you: "What would you do if I weren't here?"
+- At the end: "How was that for you?"
+
+Avoid praise ("Exactly!"), help, explanations and defense. If somebody really cannot go on, end the task kindly, and note: *not completed*.
+
+Write down what they **do** and **say**, not what you think about it. "Scrolls up three times, says: where is it?" and not "confused by the navigation".
+
+## Why five people are enough, and when they are not
+
+Large problems hit almost everybody. After five people you have usually seen the most frequent ones, and the sixth repeats what the fifth said. So it is better to test three times with five people and improve in between than once with fifteen.
+
+But five people cannot tell you *how many* percent have a problem. "Three of five" does not mean 60 percent. And if you have very different groups, such as patients and doctors, you need about five of each.
+
+## From observing to a finding
+
+After each session, talk for ten minutes with whoever was watching. Collect everything at the end:
+
+<Table caption="A finding needs all four columns. If the third is missing, you will repair the wrong thing." head={["What happened", "How many", "Why, probably", "Severity"]} rows={[["Looks for the upload at the top, does not scroll", "4 of 5", "The picture looks like the end of the page", "High"], ["Reads 'co-payment' twice", "3 of 5", "Does not know the word", "Medium"], ["Would prefer blue", "1 of 5", "Taste", "None"]]} />
+
+What people *do* counts more than what they *say*. Someone who looks for the button for three minutes and then says "very nice page" has given you a finding and a compliment. Take the finding.
+
+## When not to test this way
+
+If you want to know whether anybody needs the thing, a usability test is the wrong method. People manage tasks with things that they would never use.
+
+And if the design has obvious mistakes, repair them first. An expert review (next lesson) costs less than five people discovering together that the contrast is too low.

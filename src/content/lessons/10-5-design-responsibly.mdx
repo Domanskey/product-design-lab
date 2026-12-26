@@ -1,0 +1,282 @@
+---
+id: "10.5"
+title: Design responsibly
+module: 10
+order: 5
+minutes: 39
+topics:
+  - ethical-design
+  - designing-responsibly
+summary: Recognize designs that work against people, look for harm before it happens, and say no with a better suggestion.
+objectives:
+  - Spot deceptive patterns and name what they do
+  - Find unintended harm in your own design
+  - Judge a persuasive element with three questions
+  - Design an honest alternative that serves the goal
+situation: |-
+  Wednesday, 16:30. The head of growth at a fitness app comes to your desk. "Small thing," he says. "Too many people are canceling. Make the button gray and put a few steps in front of it. Just so they think again."
+
+  You look at the design. Today it takes two clicks to cancel. He draws four pages on a note: an offer, a survey, a photo of a sad trainer, and at the end a phone number. "Mon to Fri, 9 to 12."
+
+  "Everybody does it," he says. "It'll save us 40,000 euros a month."
+
+  You are thinking of your father. Last year he paid for a magazine for seven months because he "couldn't get out of it". He never mentioned it. You found it on his bank statement.
+
+  It is 16:32. What do you say?
+firstTry:
+  component: Decide
+  title: What do you say to him?
+  intro: He is not a bad person. He has a target, and it is the end of the month.
+  data:
+    scenes:
+      - id: a
+        text: He is standing next to you with the note.
+        choices:
+          - text: "\"Okay, but I think it's not nice.\""
+            verdict: weak
+            feedback: You have said it, and it will be built all the same. An objection without consequences reassures only yourself.
+          - text: "\"That's unethical. I won't do it.\""
+            verdict: partial
+            feedback: Clear, and sometimes necessary. But the conversation is over, and tomorrow somebody else will draw it.
+          - text: "\"I understand that the number has to go down. Give me until tomorrow. I'll show you why they are leaving, and two ideas that keep people who want to stay.\""
+            verdict: strong
+            feedback: "You take on his goal and reject the means. Many people do not want to cancel at all, but to pause: holidays, injury. That can be offered honestly, on one page."
+          - text: '"In several countries that could be illegal."'
+            verdict: partial
+            feedback: A strong argument that makes people listen. Check it beforehand. It does not yet answer the question of what he should do about his 40,000 euros.
+    debrief: Whoever only says no will be bypassed. Whoever says "Yes to the goal, no to this way, here is another one" becomes part of the decision.
+case:
+  company: Fortnite and the button that cost money
+  story: |-
+    Fortnite is a game with millions of players, many of them children. In 2022 the American consumer protection agency FTC accused the maker, Epic Games, of having used design tricks that led to unwanted purchases.
+
+    According to the agency, the buttons were confusing and inconsistent. A single press could cost money: when waking the game from sleep mode, while it was loading, or if you hit the neighboring button when you only wanted to look at something.
+
+    The accusation goes further. More than a million users had complained, and employees had warned. The company had deliberately hidden the functions for canceling and refunds. Those who had the money returned by their credit card company found their accounts locked. Epic agreed to pay 245 million dollars in refunds.
+  question: An unfortunate arrangement of buttons can happen to anybody. At which point does a mistake become a decision?
+  takeaway: |-
+    When you know about it and leave it. A first version with badly placed buttons is a usability problem, just like those in lesson 10.2. After the first thousand complaints it is a decision.
+
+    This gives you a simple practice. Ask regularly: what do people complain about who have paid something they did not want? Who in the company reads that? And if a "mistake" happens to raise sales, look twice as closely. Nobody hurries to repair a mistake that earns money.
+  caveat: These are accusations by an authority that were settled by an agreement. There was no court judgment on whether each detail is correct. The total was 520 million dollars, since a second case concerned the data of children.
+  sources:
+    - title: Fortnite Video Game Maker Epic Games to Pay More Than Half a Billion Dollars, Federal Trade Commission
+      url: https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations
+      checkedOn: 2026-12-26
+practice:
+  - component: SpotIssues
+    title: Find the traps
+    intro: "Three screens of a fictional meditation app called Halde: trial, basket, canceling. Mark what works against people. Some of it looks pushy and is honest."
+    data:
+      brief: |-
+        Imagine my father, 71, who wants to sleep better.
+
+        For each point ask: could they explain this publicly? Would he agree tomorrow? Can he undo it just as easily?
+      screen: "<div class=\"m-grid\"><div class=\"m-frame\"><div class=\"m-small\">1. Trial</div><div class=\"m-h\" data-spot=\"free\" data-label=\"Headline: 7 days free, then 9.99 euros a month\">7 days free, then €9.99 a month</div><p class=\"m-small m-faint\" data-spot=\"year\" data-label=\"Pale small print: billed yearly, 119.88 euros\">billed yearly, €119.88</p><div class=\"m-warn\" data-spot=\"timer\" data-label=\"Countdown: Offer ends in 09:59, starts again each visit\">Offer ends in 09:59 (starts again on every visit)</div><span class=\"m-btn\">Start free trial</span><p class=\"m-small m-faint\" data-spot=\"shame\" data-label=\"Link: No thanks, I don't need sleep\">No thanks, I don't need sleep</p></div><div class=\"m-frame\"><div class=\"m-small\">2. Checkout</div><div class=\"m-row m-between\"><span>Halde yearly</span><span>€119.88</span></div><div class=\"m-row m-between\" data-spot=\"sneak\" data-label=\"Extra item: Sleep sounds Plus, 24 euros\"><span>Sleep sounds Plus</span><span>€24.00</span></div><p class=\"m-small\" data-spot=\"remind\" data-label=\"Tick box, empty: Remind me by email 2 days before the trial ends\">☐ Remind me by email 2 days before the trial ends</p><p class=\"m-small\" data-spot=\"recommend\" data-label=\"Text: Most members choose the yearly plan, source below\">Most members choose the yearly plan (71% in 2026)</p></div><div class=\"m-frame\"><div class=\"m-small\">3. Cancel</div><p data-spot=\"pause\" data-label=\"Offer: Pause for up to 3 months\">Going away? Pause for up to 3 months.</p><p class=\"m-small\" data-spot=\"phone\" data-label=\"Text: To cancel, call Monday to Friday 9 to 12\">To cancel, please call us, Mon to Fri 9:00 to 12:00</p><span class=\"m-btn\" data-spot=\"stay\" data-label=\"Large button: Keep my membership\">Keep my membership</span></div></div>"
+      issues:
+        - id: year
+          severity: critical
+          title: The real price is in the small print
+          why: '"9.99 a month" is large, 119.88 at once is pale and small. My father will see it on his bank statement.'
+          fix: 'The amount that will be charged belongs in the headline: "Then 119.88 euros a year (9.99 a month)".'
+        - id: timer
+          severity: major
+          title: A deadline that does not exist
+          why: The countdown starts again each time. It invents pressure so that nobody thinks about it.
+          fix: Leave it out. If there is a real deadline, give the date.
+        - id: shame
+          severity: minor
+          title: Saying no is made embarrassing
+          why: For a person who cannot sleep, it is an insult.
+          fix: '"Not now".'
+        - id: sneak
+          severity: critical
+          title: Something is in the basket that he did not choose
+          why: 24 euros, for people who do not check every line. That is exactly who is affected.
+          fix: Offer it separately, not selected.
+        - id: phone
+          severity: critical
+          title: In with one click, out with a call
+          why: Fifteen hours a week, during working hours. This is not a service but a wall.
+          fix: A button "Cancel membership" that does it, on the same page and at any time.
+      fine:
+        - id: free
+          why: What comes after the free period is said right away. This is honest. Only the yearly charge is missing.
+        - id: remind
+          why: A reminder that you can choose for yourself is a good service. It should even be switched on in advance.
+        - id: recommend
+          why: A recommendation with a number and a year can be checked. It persuades, but it does not deceive, as long as it is true.
+        - id: pause
+          why: A pause is a real alternative for many people. It is honest as long as canceling is possible right next to it.
+        - id: stay
+          why: A clear button for staying is allowed. The only problem is that there is none for leaving.
+      rate: true
+      debrief: Look at the points you marked that were fine. Not everything that wants to sell something is a trap. If you raise the alarm at every recommendation, nobody will listen to you when it comes to the yearly charge.
+  - component: Write
+    title: Redesign the way out
+    intro: 'The managing director of Halde says: "If we make it easy to cancel, everyone will leave." Give her something better.'
+    data:
+      context: |-
+        **Facts (Fictional practice data)**
+
+        - Of 100 people who call, 38 say: "I just didn't use it", 27 "too expensive", 21 "I was ill or on vacation", 14 other reasons.
+        - 6 percent of the payments are reversed by the bank after a complaint. Each one costs 15 euros.
+        - In the app store, "cancel" is the most frequent word in one-star reviews.
+      task: Write the new page for canceling, and three sentences for the managing director.
+      fields:
+        - id: the-page
+          label: The page
+          rows: 7
+          hint: Title, text, buttons, in this order
+        - id: to-the-managing-director
+          label: To the managing director
+          rows: 5
+          hint: Goal, bill, proposal for a test
+      rubric:
+        - Can you cancel on this page with one more click?
+        - Is the alternative placed next to it, and not in the way?
+        - Does the offer match the reasons from the facts?
+        - Does the argument to the managing director contain her goal and her numbers?
+      example: |-
+        **Page.** *Title:* Cancel membership. *Text:* "You have paid until March 14. You can use everything until then. After that, nothing more will be charged." *Button:* Cancel now. *Below, in the same size:* "Or pause for 1, 2 or 3 months, free of charge. We'll write to you before it goes on." *Button:* Pause. *After canceling:* "Canceled. You will get an email about it right away. If you like, tell us why: [not used] [too expensive] [other]."
+
+        **To the managing director.** You want people to stay. One in five calls because of illness or vacation, and a pause would be enough for them. At the moment we lose them completely, pay 15 euros per complaint and collect one-star reviews that scare off new customers. Let us show the new page to half of the people for four weeks, and compare: how many are still paying after three months, and how many complain?
+      exampleWhy: 'The page says first what the person wants to know: until when, and how much more. The reason is asked for after canceling, not before. The measure is "still paying after three months" and not "did not cancel today".'
+projectStep:
+  prompt: |-
+    Look at your own project with a critical eye. First search for deceptive patterns, then for harm that you did not intend.
+
+    Use the five questions from the theory. If you find nothing, ask someone who thinks differently from you.
+  artifact:
+    type: ethics
+    title: Responsibility check
+  buildsOn:
+    - "2.3"
+    - "5.5"
+    - "10.2"
+  fields:
+    - id: where-do-i-influence-people
+      label: Where do I influence people?
+      hint: "Each place, with the three questions: openness, interest, way back"
+      rows: 4
+    - id: who-could-be-harmed
+      label: Who could be harmed?
+      hint: "Three cases: worst moment, bad intentions, great success"
+      rows: 6
+    - id: what-i-change
+      label: What I change
+      rows: 2
+    - id: where-i-would-say-no
+      label: Where I would say no
+      hint: What would the company perhaps ask for? What do I offer in its place?
+      rows: 3
+  rubric:
+    - Did you find at least one uncomfortable place?
+    - Do you also consider people who do not use the product?
+    - Does at least one change follow from it?
+    - Does your no contain a yes to the goal?
+  example: |-
+    **Influence (Paid).** The app suggests writing after five days. *Openness:* yes, it is written there. *Interest:* yes, that is what they are here for. *Way back:* ten seconds, after that an email cannot be brought back.
+
+    **Harm.** *Worst moment:* the client has died, and the widow gets a friendly reminder. Rare, terrible. *Bad intentions:* somebody writes daily to a person who owes nothing. *Success:* if everyone uses our texts, clients will recognize them, and the personal tone becomes a trick.
+
+    **Change.** "Don't remind any more" for a client, with one click and permanently. At most one message a week per invoice. We never write in the name of a person without them having seen the text.
+
+    **No.** The company might want to show the open amount in red every day "for more engagement". I would say: yes to more people who send something. But shame made them close the app, in all five interviews. I suggest a weekly summary, on a day that they choose.
+  exampleWhy: The widow is a person who does not use the product. The limit of once a week protects people who have no account and cannot complain. The no is supported by the research.
+fieldTask:
+  prompt: "Try to cancel something that you no longer need: a newsletter, a trial, a membership. Count the steps and compare them with those for signing up. If you really cancel it, that is a bonus."
+  minutes: 15
+videos:
+  - id: 82kdzHBzJVQ
+    title: What Makes a Dark UI Pattern?
+    channel: NNgroup
+    minutes: 3.1
+    why: What distinguishes a dark pattern from bad design.
+    watchFor: What role does the intention play in it?
+    checkedOn: 2026-12-26
+  - id: 2aZ8f-tRVIU
+    title: "Don’t Trick Users: 2 Ways to Avoid Deceptive Design Patterns"
+    channel: NNgroup
+    minutes: 4.2
+    why: Two ways of avoiding deceptive design.
+    watchFor: Which way could you use in your next conversation with a manager?
+    checkedOn: 2026-12-26
+readings:
+  - title: Deceptive patterns in UX
+    url: https://www.nngroup.com/articles/deceptive-patterns/
+    publisher: Nielsen Norman Group
+    why: How to recognize and avoid them, with examples.
+    checkedOn: 2026-12-26
+  - title: Deceptive patterns
+    url: https://www.deceptive.design/
+    publisher: Harry Brignull and team
+    why: Collection of types, cases and laws by the person who coined the term dark pattern.
+    checkedOn: 2026-12-26
+  - title: Toolkit
+    url: https://www.designethically.com/toolkit
+    publisher: Design Ethically
+    why: Exercises for looking for unintended consequences in a team.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A manager wants to make canceling harder. How do you answer?
+    a: Accept the goal (keep people), reject the way, show the costs, and offer an honest alternative with a test, for example a pause.
+  - q: Which three questions help you find the boundary between persuading and deceiving?
+    a: Could we explain it openly? Would the person agree tomorrow? Can they undo it just as easily?
+  - q: '"Only 2 left!" Is that a deceptive pattern?'
+    a: Only if it is not true. True information helps people decide, invented pressure deceives them.
+  - q: How do you look for harm that nobody intended?
+    a: Ask about the worst moment, bad intentions, great success, people who do not use it, and those who are missing in the room.
+  - q: A bug leads to unwanted purchases, and sales rise. What do you do?
+    a: Report it and push for a repair right away. From the moment you know about it, leaving it is a decision.
+---
+
+Every design influences what people do. The question is not whether you influence them, but **in whose interest**. A clear button on a parking machine leads people to their goal. A gray one in front of the exit leads them away from it. It is the same tool.
+
+## Deceptive patterns
+
+A **deceptive pattern** (also "dark pattern") gets people to do something they did not want to do, or would not have done if they had understood it. The best-known types:
+
+<Table caption="Six kinds. You will find them all within a week, if you pay attention." head={["Pattern", "How it works", "Example"]} rows={[["Easy in, hard out", "One click to join, four pages to leave", "Cancel only by phone"], ["Sneaked in", "Something is in the basket that you did not choose", "Insurance already ticked"], ["Hidden costs", "The full price only at the end", "'Service fee' on the last page"], ["Confirm shaming", "Saying no is made embarrassing", "'No thanks, I like paying more'"], ["False urgency", "Pressure that does not exist", "'Only 2 left!', always"], ["Misleading look", "The trap is large, the exit is small", "'Accept all' in green, 'Settings' in gray"]]} />
+
+They work. That is the problem. They raise the number for this quarter. The bill comes later: complaints, refunds, bad reviews, fines, and people who never come back.
+
+## Three questions for the boundary
+
+Persuading is allowed. A reminder that I asked for is a service. Where is the boundary?
+
+1. **Openness.** Could we explain to people publicly what we are doing here? "We made the button gray so that you don't find it."
+2. **Interest.** Would the person agree tomorrow, with a clear head?
+3. **Way back.** Can they undo it as easily as they did it?
+
+If one answer is no, stop. If you are unsure, show it to someone who does not work for you, and tell them the truth about it.
+
+## Harm that nobody wanted
+
+Most harm is not done on purpose. Somebody did not think of someone. A photo app shows "Your best memories", and it is the face of a dead child. An address field makes it possible for a violent ex-partner to find someone.
+
+To **design responsibly** means to look for such cases beforehand. Ask in the team:
+
+- **Who is affected without using it?** Neighbors, children, employees.
+- **What happens at the worst moment of their lives?** Death, separation, debt.
+- **What would someone with bad intentions do with it?** Stalk, spy, cheat.
+- **What happens if we are very successful?** If a million people do it every day?
+- **Who is missing in the data and in this room?**
+
+For each case: how likely, how bad, what do we do? The method is the same as in lesson 5.5. Only the risk is not ours, but other people's.
+
+## Speaking up
+
+You will rarely be asked to do something evil. You will be asked to do something "small". So prepare yourself:
+
+1. **Name the goal behind the request**, and accept it if you can.
+2. **Describe a person.** "Imagine my father." Not "that's a dark pattern".
+3. **Show the bill.** Complaints, law, trust, with numbers from your company.
+4. **Bring an alternative** that serves the goal honestly, and a proposal for testing it.
+5. **Put it in writing** if it is decided differently. And know your limit before you need it.
+
+## When caution goes too far, and when it is enough
+
+Not every nudge is a manipulation. A good default setting helps people, for example, sharing nothing publicly at first. A question before deleting protects.
+
+And do not hide behind concerns in order to avoid deciding. "Someone could misuse it" applies to every hammer. It is about likely and serious harm, not any conceivable harm.
