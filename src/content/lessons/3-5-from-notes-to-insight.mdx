@@ -1,0 +1,257 @@
+---
+id: "3.5"
+title: From notes to insight
+module: 3
+order: 5
+minutes: 42
+topics:
+  - synthesizing-research
+summary: Turn pages of interviews into a few themes and insights that somebody can act on.
+objectives:
+  - Tag quotes by meaning and not by topic
+  - Group tags into themes and write each one as a statement
+  - Separate an insight from a summary
+  - Judge how much weight one participant deserves
+situation: |-
+  Five interviews are done. You have 34 pages of notes and a meeting tomorrow at ten. Everybody who listened in has a favorite already.
+
+  The product manager remembers the man who asked for an export. The developer remembers the woman who said the app was slow. The founder remembers the one who said she loved it. You remember a sentence that somebody said while looking out of the window, and you cannot say why.
+
+  You could make a slide with the five best quotes. It would take an hour, and everyone would nod and find their own opinion confirmed.
+
+  There is an evening between you and the meeting. What do you do with 34 pages?
+firstTry:
+  component: Sort
+  title: What belongs together?
+  intro: Seven quotes from people who use a fictional app for shared gardens. Group them in the way that would help the team most.
+  data:
+    groups:
+      - id: fair
+        label: Is the work shared fairly?
+      - id: trust
+        label: Can I rely on the others?
+      - id: talk
+        label: I do not want to be the one who complains
+    cards:
+      - id: q1
+        text: '"I water on Mondays. On Tuesday it is dry, and I know why."'
+        answer:
+          - trust
+        why: She describes someone who did not do their part. The word "water" is only the occasion.
+      - id: q2
+        text: '"I stopped writing in the chat. I sounded like a teacher."'
+        answer:
+          - talk
+        why: It is about her role in the group. It would be easy to file it under "chat".
+      - id: q3
+        text: '"Four people do everything, eight people harvest."'
+        answer:
+          - fair
+        why: A clear picture of an unfair share.
+      - id: q4
+        text: '"If I go on holiday, I ask my sister. Not the group."'
+        answer:
+          - trust
+        why: He has a group and does not count on it. That says more than a complaint.
+      - id: q5
+        text: '"I once wrote a list with names. Never again."'
+        answer:
+          - talk
+          - fair
+        why: The list was about fairness. "Never again" is about what it cost her. Both groups can be defended.
+      - id: q6
+        text: '"The app says the bed is watered. I go and look anyway."'
+        answer:
+          - trust
+        why: Even the information in the app is not trusted. This is not a problem with the screen.
+      - id: q7
+        text: '"I just do it myself. It is quicker than asking."'
+        answer:
+          - talk
+          - fair
+        why: Avoiding the conversation makes the unfair share worse. Themes can touch each other.
+    debrief: You could have sorted the quotes into "watering", "chat" and "holiday". This would be tidy and useless, because it repeats what people talked about. The three groups here say what it *means*, and they lead to different designs.
+case:
+  company: The UK government sorts 150 interviews
+  story: |-
+    In 2017 a team at the UK's Government Digital Service had a luxury problem. They had interviewed the people behind 150 government services about their work. How do you make sense of so many transcripts?
+
+    They held four sessions of three hours, with twelve colleagues in each. Product managers and designers took part, not only researchers. At the start everyone saw what should exist at the end: a ranked list of the problems that teams have with their suppliers.
+
+    In groups of three, each person took one research question and one color of marker. Then they wrote the most important points on notes, ten for each question. After that the groups joined, ignored the original questions and sorted the notes by what they had in common.
+  question: They put the research questions aside in the middle of the work. Why would you drop the structure that you planned the study around?
+  takeaway: |-
+    The questions say what the team wanted to know. The groups should show what people actually told them. If you sort by your own questions, you only find answers to those.
+
+    Two more details are worth copying. They labeled the groups with statements and not with single nouns, and they aimed for six to ten. And they said at the beginning what the result should look like, so that twelve people with little practice could do it in three hours.
+  caveat: The article describes the method, not the results. We do not learn which findings came out or what was changed because of them.
+  sources:
+    - title: How we did a large-scale group analysis of user research data, User research in government blog
+      url: https://userresearch.blog.gov.uk/2017/12/20/how-we-did-a-large-scale-group-analysis-of-user-research-data/
+      checkedOn: 2026-12-26
+practice:
+  - component: CodeTranscript
+    title: Code your five interviews
+    intro: "These are the interviews from your own project brief. Work through them like a researcher: tag, group, explain."
+    data:
+      task: |-
+        1. Read one interview completely. Then go back, choose the passages that matter and give each a tag.
+        2. Continue with the others. Reuse your tags and add new ones when nothing fits.
+        3. Group the tags into at least two themes and write an insight for each.
+
+        One of the five people is misleading. They do not lie. But a team that follows them would build the wrong thing. Try to find out who it is.
+      starterTags:
+        - did something themselves to solve it
+        - says one thing, does another
+        - feels guilty or ashamed
+        - does not trust the information
+        - plan changed
+      minQuotes: 10
+      rubric:
+        - Do your tags say what a passage means, and not only its topic?
+        - Is each theme supported by at least two different people?
+        - Does each insight explain why, not only what?
+        - Did you find something that contradicts one of your themes?
+        - Can you say who was misleading, and what you still learned from them?
+      debrief: |-
+        Compare the themes, not the words. If yours are cut differently but lead to the same insights, that is fine. Two researchers rarely make the same groups.
+
+        If a theme of the researcher is completely missing in yours, look for its quotes and ask why you passed over them. Often they were spoken casually, in half a sentence, between two louder statements.
+projectStep:
+  prompt: |-
+    Write down the results of your coding so that someone who was not there can use them. This page is the foundation for Module 4.
+
+    Go back to the guess in your strategy and to your three predictions from lesson 1.4. What happened to them?
+  artifact:
+    type: insights
+    title: Research insights
+  buildsOn:
+    - "1.4"
+    - "2.2"
+    - "3.1"
+    - "3.4"
+  fields:
+    - id: insight-1
+      label: Insight 1
+      hint: What happens, why, how many people, one quote
+      rows: 5
+    - id: insight-2
+      label: Insight 2
+      hint: What happens, why, how many people, one quote
+      rows: 5
+    - id: insight-3
+      label: Insight 3
+      hint: What happens, why, how many people, one quote
+      rows: 5
+    - id: whom-i-trusted-less-and-why
+      label: Whom I trusted less, and why
+      hint: "3"
+      rows: 4
+    - id: what-happened-to-my-guess-an
+      label: What happened to my guess and my predictions
+      hint: Confirmed, wrong, or still open?
+      rows: 4
+  rubric:
+    - Does each insight contain a "because"?
+    - Is every insight tied to people and a quote?
+    - Would at least one insight change what the team planned to build?
+    - Did you report honestly on a prediction that was wrong?
+  example: |-
+    **Insight 1 (Leftovers).** People do not forget food. It loses its purpose, because it was bought for a plan and the plan changed. (4 of 5) *"I know very well what is in there. It just doesn't fit the day any more."*
+
+    **Insight 2.** Dinner is decided in a few minutes around six, tired and hungry, because that is when the day becomes clear. A reminder at noon arrives when nobody can act. (4 of 5)
+
+    **Insight 3.** Messages about waste make people look away, because they feel guilty already. They hide food and delete the app. (4 of 5)
+
+    **Trusted less.** Gregor. He enjoys keeping lists and speaks for everyone. Useful by accident: his wife called the week without the list relaxed.
+
+    **My guess.** "They lack an idea at the moment of cooking" holds. My prediction that people forget things in the freezer was wrong.
+  exampleWhy: "All three insights work against the current product: the list, the reminder at noon and the messages about waste. That is uncomfortable, and it is the reason for doing research. The wrong prediction is named without excuses."
+fieldTask:
+  prompt: Take ten reviews of an app from an app store. Give each a tag for what it means and not for what it mentions. Write one insight with a "because".
+  minutes: 20
+videos:
+  - id: KUZ6iGvJlGI
+    title: Thematic Analysis of Qualitative User Research Data
+    channel: NNgroup
+    minutes: 3
+    why: A short overview of thematic analysis, the formal name for what you did.
+    watchFor: How does the speaker define a theme?
+    checkedOn: 2026-12-26
+  - id: C4nYxZxteJY
+    title: "Affinity Diagramming: Collaborate, Sort and Prioritize UX Ideas"
+    channel: NNgroup
+    minutes: 4.7
+    why: Shows how a group sorts notes on a wall together.
+    watchFor: What would you prepare so that colleagues without practice can join?
+    checkedOn: 2026-12-26
+readings:
+  - title: "Analyze qualitative data: thematic analysis"
+    url: https://www.nngroup.com/articles/thematic-analysis/
+    publisher: Nielsen Norman Group
+    why: The full method with common mistakes, for your next study.
+    checkedOn: 2026-12-26
+  - title: Analyse a research session
+    url: https://www.gov.uk/service-manual/user-research/analyse-a-research-session
+    publisher: GOV.UK Service Manual
+    why: A light version that a whole team can do on the same day.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: You tag a quote with "chat", because the person talks about the chat. What is the problem?
+    a: That is a topic. Tag the meaning, for example "avoids asking because it feels like blaming". Topics repeat your product, meanings show the need.
+  - q: How do you turn a theme into an insight?
+    a: Add why it happens and what follows from it. If nobody in the room could disagree, it is still a summary.
+  - q: One participant has the best quotes and clear requests. What do you check?
+    a: Whether their situation resembles that of the others, and whether they speak about their own actions or about "everybody".
+  - q: Four of five people did the same thing. How do you report it?
+    a: As "four of five", with who they are. Not as 80 percent of users.
+  - q: Every quote fits perfectly into your themes. Good news?
+    a: Suspicious. Look for the ones you left out. A contradiction often shows when the theme is true and when it is not.
+---
+
+**Synthesis** means putting pieces together so that they say something none of them says alone. It is the step between "we talked to people" and "so we should". Many teams skip it, and pick the quotes they like.
+
+## From notes to insight
+
+<Flow caption="Go up one step at a time. Going back down to the quotes is allowed at any point." items={[["Quotes", "What was said or done"], ["Tags", "What is this about, really?"], ["Themes", "Which tags describe the same thing?"], ["Insights", "Why is it like that, and why does it matter?"]]} loop="If an insight has no quotes under it, it is your opinion" />
+
+**1. Read everything once.** Do not mark anything. You will be surprised by what you forgot, especially from the quiet people.
+
+**2. Tag quotes.** Take one sentence or a short passage and give it a short label. The label should say what it means, not which subject it mentions. For "I go and look anyway", the tag "app" helps nobody. "Does not trust the status" does. Stay close to the words. Forty to sixty tagged passages from five interviews is normal.
+
+**3. Group the tags into themes.** Move them around until each group has something in common. This is easier with other people and with paper on a wall. The best groups are uncomfortable at first, because they do not match the parts of your product.
+
+**4. Name each theme with a statement.** Not "Trust", but "People do not rely on the group, even if the app says that everything is done". If you can disagree with it, it is a statement.
+
+**5. Write the insight.** A theme says *what* you saw. An insight adds *why*, and what follows from it.
+
+<Pair caption="A summary repeats. An insight explains, and it narrows down what to try." weak="Summary" strong="Insight" a={["Users talked about watering", "Four of five mentioned the chat", "People would like better notifications", "Correct, and nobody will change anything"]} b={["People do the work alone because asking for help feels like blaming", "So a feature that shows who did nothing will make it worse", "Look for ways in which nobody has to ask", "Someone in the room says: wait, then our plan is wrong"]} />
+
+## Counting, weight and contradictions
+
+Say how many people a theme comes from, but do not turn it into a percentage. "Four of five" is honest. "80 percent of users" is not.
+
+Number is not the only thing that counts. Ask four questions about each theme:
+
+- Did it come from **different kinds** of people?
+- Is it about something they **did**, or something they wished for?
+- Did they bring it up **themselves**, or did I ask?
+- What did it **cost** them?
+
+Look actively for quotes that do not fit. One person who trusts the group completely may show under which conditions trust works. If everything fits perfectly, you have probably left something out.
+
+Watch out for the **convincing participant**: detailed, friendly, with clear requests and an opinion on what "everybody" wants. Their page has the best quotes. Ask whether their situation resembles that of the others. Sometimes they are the most useful person, but for a reason they did not intend.
+
+## Not alone
+
+Do this with at least one colleague. Let each person tag the same interview separately, then compare. Where you differ, one of you has seen something. It also solves the problem of the meeting: people who have found an insight themselves do not need to be persuaded.
+
+## When to stop, and when not to start
+
+Stop when new quotes keep falling into existing groups. Three to five insights are plenty. Nobody can act on twelve.
+
+You do not need all this for every study. If five people tested a form and all five got stuck at the same field, fix the field. Synthesis is for open questions, not for a list of bugs.
+
+And do not wait too long. Notes go cold. Two half days soon after the last interview are better than a perfect week next month.
+
+A last warning about software that sorts notes for you, including AI. It is good at finding topics and quick with summaries. It has not been in the room. It will not notice that someone paused before answering, and it will happily invent order. Use it as a second reader, and check each quote against the source.

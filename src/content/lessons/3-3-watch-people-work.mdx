@@ -1,0 +1,330 @@
+---
+id: "3.3"
+title: Watch people work
+module: 3
+order: 3
+minutes: 38
+topics:
+  - contextual-inquiry
+  - task-analysis
+summary: Visit people where the work happens, then break what you saw into steps, decisions and pain points.
+objectives:
+  - Plan a visit that shows real work and not a demonstration
+  - Break an observed task into steps, decisions and pain points
+  - Find the workaround that explains what is missing
+situation: |-
+  A hospital kitchen uses your company's software to plan special meals. In interviews the kitchen staff told you that it works fine. "You enter the diet, you print the label, done. Three steps."
+
+  Yet every week a few patients get the wrong meal. Management suspects that people are careless, and has asked you for a warning message that nobody can miss.
+
+  You get permission to spend a morning in the kitchen. At 6:40 Farida, who prints the labels, takes a roll of yellow tape from her pocket. She sticks a small piece on eleven of the labels. Nobody mentioned any tape.
+
+  "What is the yellow for?" you ask. She looks surprised. "Oh. That's just how we do it."
+firstTry:
+  component: Decide
+  title: The yellow tape
+  intro: It is 6:41, the kitchen is loud, and Farida has 140 meals to go. What do you do?
+  data:
+    scenes:
+      - id: a
+        text: She is already reaching for the next label.
+        choices:
+          - text: Keep watching where the yellow labels go. Ask her about it in the next quiet minute.
+            verdict: strong
+            feedback: "The yellow meals go to a separate cart. Later she explains: the diet was changed during the night, and the system does not show changes. The tape is the feature that your software is missing."
+          - text: Ask her right away to explain the tape from beginning to end.
+            verdict: partial
+            feedback: She stops to explain and falls behind. You get an answer, but you have changed the morning you came to see.
+          - text: Write down "staff do not follow the official process".
+            verdict: weak
+            feedback: They do more than the official process. The tape is not a mistake. It catches the mistakes that the process creates.
+          - text: Show her where to enter a note in the software.
+            verdict: weak
+            feedback: She knows it. Nobody on the ward reads it. You came to learn, and now you are giving a training.
+    debrief: Nobody lied to you in the interviews. The tape was so normal to them that it did not seem worth mentioning. That is why you have to go there.
+case:
+  company: Intuit and "Follow Me Home"
+  story: |-
+    Intuit makes software for household budgets, taxes and small businesses. Its founder, Scott Cook, started a method that is still used there. Someone from the company goes to the home or office of a customer and watches them work.
+
+    Brad Smith, who was then the head of the company, described it in 2014. They stay for about a day and pay attention to what surprises them: a face that a person makes, or a sticky note they write to themselves. Only afterwards do they ask: what puzzled you there? He said that the company spends 10,000 hours a year on this, and that he does 60 of them himself.
+
+    Another manager explained what a lab cannot show them. At home, people get interrupted while they do their taxes.
+  question: Why do they wait until afterwards to ask about the sticky note? And why does the head of the company go along?
+  takeaway: |-
+    If you ask at once, the person stops working and starts explaining, and the next surprise never happens. Watch first, note the moment, and return to it.
+
+    And 60 hours are not needed to collect facts for a report. They change what the person in charge finds believable. A leader who has seen someone lose their place in a tax form three times will not ask for proof that "resume later" matters.
+  caveat: The company tells this story about itself, and we do not know how many decisions really came from these visits.
+  sources:
+    - title: "Brad Smith: Getting rid of friction, Fortune"
+      url: https://fortune.com/2014/07/07/intuit-brad-smith/
+      checkedOn: 2026-12-26
+    - title: Intuit's CFO explains how to build cloud-based software customers actually want to use, Yahoo News
+      url: https://sg.news.yahoo.com/intuits-cfo-explains-build-cloud-132526062.html
+      checkedOn: 2026-12-26
+practice:
+  - component: FlowBuilder
+    title: Break down a morning at the shoe repair
+    intro: You watched Emil in his small shop. Turn your notes into steps, decisions and pain points.
+    data:
+      task: |-
+        Your team is designing a tool for small repair shops. Build the task **"take in a pair of shoes and return the right pair"** from what Emil really does.
+
+        Use what belongs to this task and leave the rest out. Put pain points right after the step where they happen.
+      source: |-
+        **Notes, Saturday 10:10 to 11:00 (Fictional practice data)**
+
+        A woman puts brown boots on the counter. Emil turns them over and presses the heel. "The heel or the whole sole?" she asks. He bends the sole, thinks, says: "Heel. 18 euros, Wednesday."
+
+        He tears a paper ticket in half. One half goes to her, the other goes into the left boot. He writes her name on it. He asks twice how to spell it. The phone rings while he writes. He answers, and afterwards he does not remember if he wrote down the day.
+
+        He puts the boots on the shelf. I ask how he finds them again. "By the shoes. I know them." Then he adds: "On Saturdays my nephew helps. He does not know them."
+
+        A man comes to collect. He has lost his ticket. Emil asks: "What did they look like?" It takes four minutes and he opens three bags.
+
+        Between customers he drinks tea and complains about parking. He also shows me the machine he bought in 1998.
+      bank:
+        - id: look
+          text: Look at the shoes and bend the sole
+          kind: step
+          need: keep
+          why: The price and the day depend on what he sees. No form can replace this step.
+        - id: decide
+          text: Heel or whole sole?
+          kind: decision
+          need: keep
+          why: This is the expert judgment in the task. It needs the shoe, the price and an idea of the workload.
+        - id: quote
+          text: Say the price and the day
+          kind: step
+          need: keep
+          why: It is a promise to the customer. Everything later is measured against it.
+        - id: ticket
+          text: Write name and day on the ticket
+          kind: step
+          need: keep
+          why: This is the only link between the person and the shoes.
+        - id: phone
+          text: The phone interrupts him, and the day may be missing
+          kind: pain
+          need: keep
+          why: You saw it happen. An unfinished ticket looks the same as a finished one.
+        - id: half
+          text: Give one half to the customer, put one in the shoe
+          kind: step
+          need: keep
+          why: A physical handover. A digital tool still has to connect a shoe with a person.
+        - id: shelf
+          text: Put the shoes on the shelf, without a fixed place
+          kind: step
+          need: keep
+          why: It seems trivial, but it decides how long the search will take.
+        - id: ask
+          text: Does the customer have the ticket?
+          kind: decision
+          need: keep
+          why: The path splits here. Without a ticket, a completely different task begins.
+        - id: search
+          text: Without a ticket, he searches by memory and opens three bags
+          kind: pain
+          need: keep
+          why: Four minutes with a queue. On Saturdays the nephew cannot do it at all.
+        - id: return
+          text: Hand over the shoes and take the money
+          kind: step
+          need: keep
+          why: The goal is reached here, not when the ticket is written.
+        - id: tea
+          text: Drink tea and talk about parking
+          kind: step
+          need: cut
+          why: True, and not part of this task. Notes contain more than an analysis needs.
+        - id: machine
+          text: Show the machine from 1998
+          kind: step
+          need: cut
+          why: Interesting for the repair itself, but it does not change how shoes are taken in and returned.
+        - id: app
+          text: Enter the order in the app
+          kind: step
+          need: cut
+          why: There is no app. You have slipped a solution into the description of today.
+        - id: sms
+          text: Send a message when the shoes are ready
+          kind: step
+          need: cut
+          why: A good idea perhaps. But a task analysis shows what is, not what could be.
+      order:
+        - before: look
+          after: decide
+          why: He bends the sole first. Without that, there is nothing to decide.
+        - before: decide
+          after: quote
+          why: The price follows from the decision.
+        - before: quote
+          after: ticket
+          why: He writes down what he has promised.
+        - before: ticket
+          after: shelf
+          why: A pair without a ticket on the shelf is already lost.
+        - before: shelf
+          after: ask
+          why: The question comes days later, when the customer returns.
+        - before: ask
+          after: search
+          why: He only searches when the ticket is missing.
+      example:
+        - look
+        - decide
+        - quote
+        - ticket
+        - phone
+        - half
+        - shelf
+        - ask
+        - search
+        - return
+      debrief: |-
+        Look at the two pain points. Both come from the same gap: the connection between a person and a pair of shoes lives in Emil's head. It works until the phone rings or until the nephew is there.
+
+        If you put "send a message" or "enter it in the app" into your flow, you mixed today with tomorrow. It is a common mistake, because designers think in solutions. Keep the two apart. The honest picture of today is what makes a later idea convincing.
+projectStep:
+  prompt: |-
+    You cannot visit the people in your practice pack, but the interviews describe real moments in detail. Choose one interview and one moment. Break it into a task as if you had been there.
+
+    Look for workarounds, and for steps outside the product.
+  artifact:
+    type: task-analysis
+    title: Task analysis
+  buildsOn:
+    - "3.1"
+  fields:
+    - id: goal-in-the-words-of-the-per
+      label: Goal, in the words of the person
+      hint: "2"
+      rows: 4
+    - id: steps-decisions-and-pain-in
+      label: Steps, decisions and pain, in order
+      hint: One per line. Mark decisions with ? and pain with !
+      rows: 9
+    - id: a-workaround-and-what-it-is
+      label: A workaround, and what it is for
+      hint: "3"
+      rows: 4
+    - id: a-step-that-exists-only-beca
+      label: A step that exists only because something is missing
+      hint: "3"
+      rows: 4
+    - id: what-i-would-still-need-to-s
+      label: What I would still need to see for myself
+      hint: Where should I stand, and when?
+      rows: 2
+  rubric:
+    - Is the goal about their life and not about the product?
+    - Did you include steps that happen away from the screen?
+    - Does every pain point belong to a specific step?
+    - Did you keep your own solutions out of the description?
+  example: |-
+    **Goal (Clinic Queue, Hanne).** Get the little one to the doctor without losing half a working day.
+
+    **Steps.** Wakes up, the child has a fever. ? Is it serious enough? Calls at 8:00. ! Busy, again and again. Packs snacks and toys. Leaves early to be safe. ! Waits without knowing how long. ? Can we quickly go outside? Asks at the desk.
+
+    **Workaround.** Snacks and toys for an hour. They are for the uncertainty, not for the waiting itself.
+
+    **Only because something is missing.** Leaving early. If she trusted the time, she would not do it.
+
+    **To see.** The desk on a Monday, 7:50 to 9:30.
+  exampleWhy: "More than half of the steps happen before anyone touches a screen. The snacks look like a detail, but they show what is missing: knowing how long it will take."
+fieldTask:
+  prompt: Watch someone cook, repair or pack something they have done many times. Ask only two questions during the whole time. Afterwards, write down three things they did that they would never have mentioned.
+  minutes: 30
+videos:
+  - id: DRv9MpPj9Mo
+    title: What are Contextual Inquiries?
+    channel: NNgroup
+    minutes: 3
+    why: A short explanation of what makes a contextual inquiry different from an interview.
+    watchFor: What is the difference between watching and asking for a demonstration?
+    checkedOn: 2026-12-26
+  - id: 6dTXfuOVOpw
+    title: Task Analysis in UX Design [For Beginners]
+    channel: UXtweak
+    minutes: 5.4
+    why: Walks through a task analysis for beginners, step by step.
+    watchFor: Where would you stop breaking down the task in the example?
+    checkedOn: 2026-12-26
+readings:
+  - title: Contextual inquiry
+    url: https://www.nngroup.com/articles/contextual-inquiry/
+    publisher: Nielsen Norman Group
+    why: A thorough guide to preparing and running a visit.
+    checkedOn: 2026-12-26
+  - title: Task analysis
+    url: https://www.nngroup.com/articles/task-analysis/
+    publisher: Nielsen Norman Group
+    why: How to collect the information and draw it as a diagram.
+    checkedOn: 2026-12-26
+  - title: Contextual research and observation
+    url: https://www.gov.uk/service-manual/user-research/contextual-research-and-observation
+    publisher: GOV.UK Service Manual
+    why: Clear rules for visits, including how to behave there.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: In interviews everybody says the process works fine, but errors keep happening. What do you do?
+    a: Go there and watch the real work. People leave out what has become normal to them.
+  - q: During a visit you see sticky notes all over a screen. What do they tell you?
+    a: They are workarounds. Find out which question each one answers. That is what the product is missing.
+  - q: Something surprising happens in a busy moment. Do you ask at once?
+    a: No. Write it down, keep watching and ask in the next quiet minute, so that you do not change the work.
+  - q: Your task analysis contains "sends a message through our app", but the app does not exist yet. What is wrong?
+    a: You mixed today with an idea. Describe only what happens now.
+  - q: How do you check your understanding at the end of a visit?
+    a: Say what you think you saw and let the person correct you.
+---
+
+People leave things out when they describe their work. Not on purpose. After the hundredth time, their hands do things their head has stopped noticing. To see these things, you have to be there.
+
+## Contextual inquiry
+
+**Contextual inquiry** is a visit during which you watch someone do their real work, in the real place, and ask about it as it happens. It is a mix of watching and talking, and the watching comes first.
+
+Think of yourself as an **apprentice** who wants to learn the job. An apprentice does not judge or give advice, and is not embarrassed to ask simple questions.
+
+<Flow caption="A visit of two hours. The middle takes most of the time." items={[["Arrive", "Explain why you are here. Ask what must not be disturbed."], ["Watch", "Real tasks, not a tour. Stay quiet in busy moments."], ["Ask", "What are you looking for now? What was that for?"], ["Check", "Say what you think you saw. Let them correct you."], ["Write up", "The same day, with small drawings"]]} />
+
+The most useful sentence is the check: "So the yellow ones changed overnight, and otherwise nobody would know. Is that right?" People enjoy correcting an apprentice. That is when you learn the most.
+
+## What to look for
+
+- **Workarounds.** Tape, sticky notes, a second spreadsheet, a photo of a screen. Each of them is a feature that somebody had to build for themselves.
+- **Interruptions.** How often are they pulled away, and how do they find their place again?
+- **Handovers.** Where does something go from one person to the next? Information gets lost there.
+- **The place.** Gloves, noise, bad light, one free hand, a shared computer.
+- **The gap** between what they told you and what they do. Do not point it out as an error. Be curious about it.
+
+## Task analysis
+
+After the visit you have pages of notes. **Task analysis** turns them into something you can work with: you break one goal into the steps a person takes to reach it.
+
+1. **Name the goal in their words.** "Every patient gets a meal that is safe for them", not "print labels".
+2. **List every step you saw**, including the ones outside your product. Walking to the ward is a step.
+3. **Mark the decisions.** Where do they have to judge or choose? What do they need to know for it?
+4. **Mark the pain.** Waiting, repeating, remembering, guessing, correcting.
+5. **Mark the frequency.** Every time, or once a month?
+
+<Table caption="A small part of the kitchen's task. Three official steps became seven." head={["What Farida does", "Type", "What we notice"]} rows={[["Prints 140 labels", "Step", "All look the same"], ["Compares them with yesterday's list on paper", "Step", "Nobody told us about a list"], ["Is this diet new?", "Decision", "She needs to know what changed. The system does not say."], ["Puts tape on changed diets", "Workaround", "This is the missing feature"], ["Calls the ward about unclear ones", "Pain", "Nobody answers before 7:00"]]} />
+
+Now look for the steps that exist only because something else is missing. If the system showed what had changed, the list, the tape and most of the calls would disappear. A warning message would have been one more thing to click away.
+
+You can go deeper and split each step into smaller ones. Stop as soon as more detail would no longer change what you design.
+
+## When not to do it
+
+A visit takes time, and you will see only a few people. Do not use it to find out how common something is. Do not use it for a task that people do once a year, unless you can be there on that day.
+
+Some places are private or dangerous, or people cannot freely say no because their boss agreed for them. Ask the person themselves, tell them that you are studying the work and not grading it, and never report who did what. If they feel inspected, they will show you the official version, and you can go home.
+
+For a very simple task on a screen, you do not need a visit. Ask someone to share the screen and do it while you watch.
+
+Be careful not to build the workaround exactly as it is. "Digital yellow tape" may be fine. But first ask what the tape is *for*. Here it answers one question: what has changed since last night?

@@ -1,0 +1,286 @@
+---
+id: "3.4"
+title: Keep research findable
+module: 3
+order: 4
+minutes: 33
+topics:
+  - organizing-research
+  - research-repository
+summary: Store research so that a colleague can find an answer in two minutes, a year from now.
+objectives:
+  - Break a study into findings that make sense on their own
+  - Tag notes so that a stranger can find them
+  - Decide how much repository a team can keep alive
+situation: |-
+  A new product manager writes to you: "Quick question. Do we know why people do not finish the registration?"
+
+  You do know. You did five interviews about it last spring. The report was good, everyone said so. You look for it. In the shared drive there is a folder "Research_final", next to "Research_final2". In it are recordings named "Audio 14" and a presentation with 64 slides. Slide 41 contains the answer, but no source.
+
+  After fifty minutes you send the slide. The product manager answers: "Thanks! But we are planning five interviews about that for next week. Do we still need them?"
+
+  You look at the clock. The interviews were paid for a year ago. The knowledge was lost anyway.
+firstTry:
+  component: Write
+  title: Name one finding
+  intro: You have two minutes. Write the finding so that the product manager would have found it without you.
+  data:
+    task: |-
+      From your notes: "P3 stopped at the tax number. She did not have it with her. Said she would do it later, never did. P1 and P5 the same. P2 had it saved in her phone. April, five freelancers."
+
+      Write one title and three search words.
+    fields:
+      - id: title
+        label: Title
+        rows: 2
+        hint: Should make sense to someone who was not there
+      - id: three-search-words
+        label: Three search words
+        rows: 1
+        hint: What would the product manager type?
+    rubric:
+      - Is the title a full sentence that says what happens?
+      - Can you see how many people and when, without opening it?
+      - Do the search words include the word that a colleague would use?
+    example: |-
+      **Title.** People stop registering when we ask for a tax number that they do not have with them (3 of 5 freelancers, April).
+
+      **Search words.** registration, drop-off, tax number
+    exampleWhy: A title like "Registration interviews" says where the knowledge is. This one *is* the knowledge. "Drop-off" was never said in an interview, but it is what a product manager would search for.
+case:
+  company: Ofsted builds a library without a budget
+  story: |-
+    Ofsted inspects schools and children's services in England. When Salma Patel joined as head of user research, she had to prepare a service for a review and could not find the research documents. Other teams had the same trouble. People and agencies had left, and their files had left with them.
+
+    Bigger departments employ a librarian for this. Ofsted could not. So she chose the plainest option: SharePoint, which everybody in the organization already had. She collected the files, over several weekends, and wrote a catalog, sorted by service and by phase of the project. It explains how to name files, how to remove personal details and how to add new work.
+
+    It was published as a PDF, so that nobody could change it by accident.
+  question: SharePoint is not a research tool, and it had limits that annoyed them. Why was it still a good choice?
+  takeaway: |-
+    Because the hard part was never storage. Nobody had to buy, learn or approve anything, everyone could open it, and the files stayed when people left.
+
+    The post is also honest about what stays difficult. Researchers need time to add their work, and leaders have to allow that time. People need to feel safe to show unfinished or uncomfortable findings. It helped new researchers most, along with product managers who order research. Choose the tool that your team will still be using in a year.
+  caveat: The article was written by the person who built the library, soon after the start. It does not say how often people used it later.
+  sources:
+    - title: How we developed a simple user research library at Ofsted, User research in government blog
+      url: https://userresearch.blog.gov.uk/2020/04/30/how-we-developed-a-simple-user-research-library-at-ofsted/
+      checkedOn: 2026-12-26
+practice:
+  - component: Sort
+    title: Tag the messy notes
+    intro: A colleague has left the company. These are the notes she left behind about a fictional app for school meals. Sort each one by what it is, so that others know what they may do with it.
+    data:
+      groups:
+        - id: finding
+          label: Finding
+          hint: Learned from evidence, can be reused
+        - id: raw
+          label: Raw evidence
+          hint: A quote or observation from one person
+        - id: opinion
+          label: Opinion or idea
+          hint: From us, without evidence
+        - id: private
+          label: Must not be stored like this
+          hint: Identifies a person
+      cards:
+        - id: a
+          text: Parents order meals on Sunday evening for the whole week (5 of 6 interviews, March)
+          answer:
+            - finding
+          why: A full sentence with a number and a date. It still makes sense in a year.
+        - id: b
+          text: '"I do it in the bath, that is my only quiet moment." P4'
+          answer:
+            - raw
+          why: A lovely quote from one person. Link it to a finding. Do not turn it into one.
+        - id: c
+          text: We should add a repeat button
+          answer:
+            - opinion
+          why: A solution. Perhaps a good one, but nobody can check it. Store it as an idea, linked to the need behind it.
+        - id: d
+          text: Ms. Kowalski from Maple Street, whose son Leon has a nut allergy, forgot to order
+          answer:
+            - private
+          why: 'Name, street, child and a health detail. Remove all of it and keep: "A parent forgot to order for a child with an allergy".'
+        - id: e
+          text: P2 scrolls past the allergy information twice, then asks where it is
+          answer:
+            - raw
+          why: An observation of one person. With two or three more it becomes a finding.
+        - id: f
+          text: Users are confused by the menu
+          answer:
+            - opinion
+          why: It sounds like a finding, but who, how many and confused by what? Without evidence it is a claim.
+        - id: g
+          text: Parents of children with allergies check the ingredients every time, even for meals they have ordered before (4 of 4, March)
+          answer:
+            - finding
+          why: Specific, countable and surprising. This is the kind of sentence others will search for.
+        - id: h
+          text: Recording 7, the mother mentions that she lost her job
+          answer:
+            - private
+          why: Sensitive and not needed. If it matters for the study, write "changes in income" without connecting it to a recording.
+        - id: i
+          text: Orders drop in weeks with a public holiday (order data, January to June)
+          answer:
+            - finding
+          why: Data is evidence too. The period and the source are there.
+        - id: j
+          text: Everybody hates the new calendar
+          answer:
+            - opinion
+          why: '"Everybody" is a warning sign. Ask for the names of the studies, and you will probably find one loud person.'
+      debrief: |-
+        The dangerous cards are f and j. They look like knowledge. In a year someone will build on "users are confused by the menu", and nobody will be able to say where it came from.
+
+        A simple rule for your own notes: a finding says who, what, how many and when. If one of these is missing, it is not finished yet.
+projectStep:
+  prompt: |-
+    Set up a small research library for your project. You will fill it in the next lesson, when you code the interviews, so decide on the order now.
+
+    Then enter two findings that you already have, from the tickets, the survey or the task analysis.
+  artifact:
+    type: research-library
+    title: Research library
+  buildsOn:
+    - "3.1"
+    - "3.2"
+    - "3.3"
+  fields:
+    - id: my-tags
+      label: My tags
+      hint: Three or four groups, with a few words in each
+      rows: 6
+    - id: finding-1
+      label: Finding 1
+      hint: What, evidence, context, so what
+      rows: 4
+    - id: finding-2
+      label: Finding 2
+      hint: What, evidence, context, so what
+      rows: 4
+    - id: privacy
+      label: Privacy
+      hint: What will I leave out or delete?
+      rows: 2
+  rubric:
+    - Does each finding start with a full sentence that somebody could disagree with?
+    - Can you see the source, the number of people and the date?
+    - Would a product manager use at least one of your tags to search?
+    - Did you separate what one person said from what you concluded?
+  example: |-
+    **Tags (Paid).** *Where:* writing, sending, waiting, reminding, paid. *Who:* freelancer, client, accountant. *What:* problem, behavior, feeling, wish. *How sure:* once, several, confirmed by data.
+
+    **Finding 1.** Only about one in five late invoices ever gets a reminder. *Evidence:* product data in the brief. *Context:* all active accounts. *So what:* the button exists and is not used, so making it nicer will not be enough.
+
+    **Finding 2.** Some invoices are late because a detail was wrong. *Evidence:* support tickets, and Elin's experience. *Context:* seen in single cases, not counted yet. *So what:* count them before we design reminders.
+
+    **Privacy.** No client names and no amounts together with a person.
+  exampleWhy: The second finding admits that it rests on a few cases and says what to do about it. "How sure" is the most useful tag in this list, because it prevents a single story from becoming a fact.
+fieldTask:
+  prompt: Search your own files or your team's drive for something you learned six months ago. Stop the time. Then rename that one document so that the next search takes ten seconds.
+  minutes: 15
+videos:
+  - id: QQgm4VPJCdU
+    title: Research Repositories 101
+    channel: NNgroup
+    minutes: 3.6
+    why: What belongs in a repository and what it is good for.
+    watchFor: Which part would be hardest to keep alive in your team?
+    checkedOn: 2026-12-26
+  - id: 5kOW237B6Gc
+    title: ResearchOps 101
+    channel: NNgroup
+    minutes: 3.9
+    why: "Places the repository in a bigger picture: everything that makes research run smoothly."
+    watchFor: Which of these tasks could you do without any budget?
+    checkedOn: 2026-12-26
+readings:
+  - title: Research repositories
+    url: https://www.nngroup.com/articles/research-repositories/
+    publisher: Nielsen Norman Group
+    why: What to include and how to begin, in four steps.
+    checkedOn: 2026-12-26
+  - title: Why research repositories fail
+    url: https://www.nngroup.com/articles/why-repositories-fail/
+    publisher: Nielsen Norman Group
+    why: Results of a survey about adoption. Read it before you buy a tool.
+    checkedOn: 2026-12-26
+  - title: Why we built a UX research insights repository
+    url: https://about.gitlab.com/blog/building-a-ux-research-insights-repository/
+    publisher: GitLab
+    why: A team that moved from long reports to small findings, using the tool it already had.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A colleague asks something that a study answered a year ago. What should happen first in every new project?
+    a: A search in the one shared place for research. New studies start only where knowledge is missing or too old.
+  - q: 'A note says: "Users are confused by the menu." What is missing before you can store it as a finding?'
+    a: Who, how many, when, and what exactly they did. Without this it is an opinion.
+  - q: Your team of three wants to buy a repository tool. What do you suggest?
+    a: Start with a shared table and the next study. Choose a tool later, when the habit exists and the table hurts.
+  - q: Why should findings be tagged with words that participants never used?
+    a: Because colleagues search with their own words, such as "drop-off". Tags are for the searcher.
+  - q: You find a useful insight from eight years ago. May you use it?
+    a: Use it as a question. Check the date and ask what has changed since then before you design with it.
+---
+
+Research is only useful to people who know that it exists. Most teams have two problems: they cannot find what they learned, and they do not trust what they find. Both can be solved with a little order, long before you need special software.
+
+## Organize one study
+
+Start small, with a single study. Use the same structure each time:
+
+- **Plan.** The question, the date, who took part and how they were found.
+- **Raw material.** Recordings, notes and photos. With limited access and a date for deletion.
+- **Findings.** What you learned, each in one sentence.
+- **What happened next.** The decision that was made, or not made.
+
+The last point is often forgotten. It is what turns an archive into a memory.
+
+Give files names that sort themselves: `2026-04_registration_interviews_P3_notes`. The date comes first, then the topic, then the person as a number. Never use a real name.
+
+## Make findings that can stand alone
+
+A report is hard to reuse, because its knowledge is glued together. So break it into small pieces. A useful piece has four parts:
+
+<Stack caption="One finding, four layers. If one of them is missing, trust or usefulness is missing too." items={[["What we learned", "People stop registering when we ask for a tax number they do not have with them."], ["Evidence", "3 of 5 people. Quotes and minutes linked."], ["Context", "Freelancers, April 2026, on their phones."], ["So what", "Ask for it later. We moved it behind the first invoice in May."]]} />
+
+Write the first line as a **full sentence**, not as a topic. "Tax number" is a topic. Nobody can agree or disagree with a topic.
+
+## Tag for the person who searches
+
+Tags are only useful if everyone uses the same ones. Agree on a few groups and a short list in each:
+
+- **Where** in the product or journey: registration, first invoice, payment
+- **Who:** freelancer, accountant, client
+- **What kind:** problem, need, behavior, wish
+- **How sure:** seen once, seen in several studies, confirmed by data
+
+Fifteen to thirty tags are enough. When everybody can invent new ones, you will have "sign-up", "signup", "registration" and "onboarding" within a month, and each finds a quarter of the truth. Add the words that others would search for, even if no participant ever used them.
+
+## A research repository
+
+A **research repository** is the one place where all studies and findings of a company live together. It can be a special tool. It can also be a table with links. What makes it work is not the software:
+
+- **One place.** If there are two, there is none.
+- **A small entrance.** Adding a finding takes five minutes. If it takes an hour, it will not happen.
+- **Somebody who looks after it.** They merge tags, ask for missing pieces and remove old ones.
+- **A habit.** Every new project starts with a search. Every study ends with an entry.
+
+The value also grows sideways. One study says that people do not have their tax number with them. Another says that they do not know their customer number. Together they say something bigger: people register on their phones, away from their papers.
+
+## Personal data
+
+Recordings of people are personal. Ask for permission, tell them how long you will keep it, and then really delete it. Keep names apart from notes. A quote like "since my divorce I do the accounts at night" may identify someone, even without a name. When in doubt, leave the detail out.
+
+## When not to build one
+
+A team of three with two studies does not need a repository. A page with dated findings and links is enough. Start with a system when somebody asks a question that you have already answered.
+
+Do not move all old reports at once either. It takes weeks, and nobody will read them. Begin with the next study, and add old findings when someone asks for them.
+
+And stay careful with age. A finding about phones from 2016 can be worse than no finding. Show the date clearly, and ask: is there a reason to think that this has changed?

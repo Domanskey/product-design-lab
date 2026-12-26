@@ -1,0 +1,322 @@
+---
+id: "3.1"
+title: Interviews that reveal behavior
+module: 3
+order: 1
+minutes: 38
+topics:
+  - gathering-information
+  - interviews
+summary: Choose the right way to learn something, then run interviews that bring out what people did and not what they think you want to hear.
+objectives:
+  - Choose between existing data, watching and asking for a given question
+  - Ask about a past event and follow it to the detail
+  - Spot answers that sound useful but prove nothing
+situation: |-
+  You design for an app that helps people learn an instrument. Users stop after about three weeks. On Thursday you have your first interview, with Tomas, who stopped playing the cello.
+
+  You are well prepared. You have nineteen questions. After twenty minutes you have asked all of them. Tomas was friendly. He says that he would love to practice more. He thinks a reminder would help. Yes, he would use a feature with small goals. Yes, he would pay for it.
+
+  Your product manager is delighted. "So we build goals and reminders."
+
+  You read your notes again. There is no single sentence in them about a day on which Tomas did not practice. What did he do that evening? You have no idea. You never asked.
+firstTry:
+  component: Decide
+  title: Another chance with Tomas
+  intro: Tomas has ten more minutes. Which question do you ask first?
+  data:
+    scenes:
+      - id: a
+        text: He is still on the call and drinks his coffee.
+        choices:
+          - text: '"Would a weekly goal motivate you to practice?"'
+            verdict: weak
+            feedback: He will say yes, because it is polite and costs nothing. You learn that he is nice.
+          - text: '"Why did you stop practicing?"'
+            verdict: partial
+            feedback: Closer. But "why" asks him for a theory about himself, and people make up tidy reasons. You will probably hear "no time".
+          - text: '"Tell me about the last time you took the cello out of its case."'
+            verdict: strong
+            feedback: He has to remember a real evening. Perhaps the neighbor knocked on the wall, or the strings were out of tune and he did not know what to do. None of this was on your list of nineteen.
+          - text: '"How many times a week do you normally practice?"'
+            verdict: weak
+            feedback: '"Normally" invites the ideal version. He will describe the week he would like to have.'
+    debrief: A question about a real event gives you facts that you did not know to ask for. A question about the future gives you politeness.
+case:
+  company: Airbnb and a trip to New York
+  story: |-
+    In 2009 Airbnb earned about 200 dollars a week, and the number did not move. The three founders sat with their adviser Paul Graham and looked at about 40 listings in New York. Joe Gebbia noticed what they had in common: the photos were bad. People had used phone cameras or copied old pictures. A guest could not see what they were paying for.
+
+    Nothing in their software could fix this. Graham suggested something that would never work for thousands of homes: go to New York, rent a camera, spend time with the hosts and take better pictures.
+
+    They flew there and did it. There was no data that said it would work.
+  question: A better upload form would have reached far more hosts. What did the trip give them that a form could not?
+  takeaway: |-
+    A week later, weekly income had doubled to about 400 dollars. That is a small number, but it was the first sign of growth in months.
+
+    The visit also showed them things they were not looking for, because they stood in the homes and talked with the people. A form collects the answers you ask for. A visit gives you the ones you did not ask for. When you are stuck, go to where the problem lives, even if it does not scale. You are not there to fix every listing. You are there to understand one.
+  caveat: The story is told by a founder years later. The company did many things at once at that time, so the photos were probably not the only reason for what followed.
+  sources:
+    - title: How Design Thinking Transformed Airbnb, First Round Review
+      url: https://review.firstround.com/how-design-thinking-transformed-airbnb-from-failing-startup-to-billion-dollar-business/
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Interview with Renate
+    intro: Renate, 52, cares for her mother and used a fictional app called Kinly to share tasks with her two brothers. She stopped after a month. You have 25 minutes.
+    data:
+      meters:
+        - id: facts
+          label: Facts you can use
+          start: 0
+        - id: trust
+          label: Her openness
+          start: 3
+      scenes:
+        - id: open
+          text: "Renate says: \"I am not very good with apps, so I don't know if I can help you.\" How do you begin?"
+          choices:
+            - text: '"You can. I am not testing you. Tell me about yesterday with your mother, from the morning on."'
+              verdict: strong
+              feedback: She relaxes and starts with breakfast. Within two minutes she has mentioned four people and a paper calendar on the fridge.
+              next: calendar
+              effects:
+                facts: 2
+                trust: 1
+            - text: '"No problem, it is very easy! What did you like about Kinly?"'
+              verdict: partial
+              feedback: She looks for something nice to say. "The colors were pretty." You have made it harder to hear what was not nice.
+              next: calendar
+              effects:
+                trust: -1
+            - text: '"Let me first explain what we want to improve in the next version."'
+              verdict: weak
+              feedback: For five minutes you talk. After that, she answers as a kind reviewer of your plans.
+              next: calendar
+              effects:
+                trust: -1
+        - id: calendar
+          text: '"…and then I write it on the calendar on the fridge, because the woman from the nursing service looks there." What do you ask?'
+          choices:
+            - text: '"She looks there? Tell me about that."'
+              verdict: strong
+              feedback: It turns out that three people who are not in the family depend on this calendar. None of them could ever see the app.
+              next: brothers
+              effects:
+                facts: 2
+            - text: '"Did you try to enter it in Kinly too?"'
+              verdict: partial
+              feedback: '"At first, yes. Then I had to write it twice." Useful. But you steered her back to your app and lost the nurse.'
+              next: brothers
+              effects:
+                facts: 1
+            - text: '"Would it help if the app could print a calendar?"'
+              verdict: weak
+              feedback: '"Oh yes, that would be nice." You now have a feature request that you wrote yourself.'
+              next: brothers
+              effects:
+                facts: 0
+        - id: brothers
+          text: '"My brothers never look at it. Well, one of them does." She laughs, but not happily. What now?'
+          choices:
+            - text: Wait. Say nothing for a few seconds.
+              verdict: strong
+              feedback: '"You know, when I write something down, they think that it is done. So I stopped writing things down." This is probably the most important sentence of the day.'
+              next: pay
+              effects:
+                facts: 3
+                trust: 1
+            - text: '"How often do they look at it? Once a week?"'
+              verdict: partial
+              feedback: She thinks. "Maybe." You got a number that she made up to be helpful.
+              next: pay
+              effects:
+                facts: 0
+            - text: '"Families are difficult. My brother is the same."'
+              verdict: weak
+              feedback: A kind sentence. But now you are talking about your family, and hers is gone.
+              next: pay
+              effects:
+                trust: 1
+        - id: pay
+          text: 'At the end your product manager, who is listening, writes in the chat: "Ask if she would pay 4 euros a month!"'
+          choices:
+            - text: '"What have you already tried or paid for, to make this easier?"'
+              verdict: strong
+              feedback: '"A cleaning lady, every second Thursday. 60 euros. So that I can sit down with my mother and not clean." You learn what she pays for: time together, not organization.'
+              next: end
+              effects:
+                facts: 2
+            - text: Ask exactly that. The product manager needs the number.
+              verdict: partial
+              feedback: '"Yes, sure." It means very little. Now the number will appear on a slide.'
+              next: end
+              effects:
+                facts: 0
+            - text: '"If the app got your brothers to help more, would you pay 4 euros?"'
+              verdict: weak
+              feedback: Who would say no? You have asked whether she would like her problem to be solved.
+              next: end
+              effects:
+                facts: -1
+      ends:
+        - id: end
+          title: Your notes
+          text: "With good follow-up questions you now know: the plan lives on a fridge, outsiders depend on it, and writing a task down makes it look finished to her brothers. None of this was on your list."
+      debrief: |-
+        The two best moments came from doing less: "tell me about that" and silence.
+
+        Did you notice how often the weak options sounded helpful? Explaining, comforting and suggesting are what good colleagues do. In an interview they close the door that was just opening.
+projectStep:
+  prompt: |-
+    Write a research plan for your project. Your strategy contains a guess (the insight). Now decide what you need to learn to keep it or drop it.
+
+    First look at what exists: read the support tickets in your practice pack. Then write the guide for five interviews.
+  artifact:
+    type: research-plan
+    title: Research plan
+  buildsOn:
+    - "1.2"
+    - "2.2"
+  fields:
+    - id: the-decision-this-research-w
+      label: The decision this research will change
+      hint: If no answer could change it, choose another question
+      rows: 4
+    - id: what-the-tickets-already-tel
+      label: What the tickets already tell me
+      hint: Two or three things, with ticket numbers
+      rows: 4
+    - id: who-i-would-talk-to-and-how
+      label: Who I would talk to, and how I would find them
+      hint: Recent experience, not friends
+      rows: 4
+    - id: my-opening-question
+      label: My opening question
+      hint: Start with "Tell me about the last time …"
+      rows: 2
+    - id: four-topics-to-cover
+      label: Four topics to cover
+      hint: Topics, not a list of questions
+      rows: 4
+    - id: a-sign-that-i-am-wrong
+      label: A sign that I am wrong
+      hint: What would I have to hear?
+      rows: 2
+  rubric:
+    - Is there a real decision that depends on the answer?
+    - Did you use existing information before asking new people?
+    - Does the opening question ask for one past event?
+    - Could an answer prove your guess wrong?
+  example: |-
+    **Decision (Leftovers).** Do we improve the food list, or the moment of cooking?
+
+    **Tickets.** L-101 and L-108: the list is wrong or too much work. L-119: someone wants the reminder at 5 pm. L-158: "It made me feel like a bad mother."
+
+    **Who.** Five people who threw food away this week: two with children, one in a shared flat, one who stopped using the app. I will ask at the supermarket exit, not in our user group, because fans answer first.
+
+    **Opening.** Tell me about the last food you threw away.
+
+    **Topics.** What it was bought for. When they noticed it. How they decided on dinner that day. How they judged if it was still good.
+
+    **Wrong if.** People say that they had no idea it was there.
+  exampleWhy: Two outcomes lead to two different products, so the research is worth doing. Recruiting away from the fan group avoids hearing only from people who already like the app.
+fieldTask:
+  prompt: Ask someone about the last time they looked for a place to eat. Allow yourself only one prepared question. Everything else must follow from what they say. Count how often you wanted to give your own opinion.
+  minutes: 20
+videos:
+  - id: yBYd5USasXg
+    title: Five User Interview Mistakes to Avoid (in 5 Minutes)
+    channel: NNgroup
+    minutes: 5.9
+    why: Five mistakes that almost every beginner makes, each with a repair.
+    watchFor: Which of the five did you make in the exercise with Renate?
+    checkedOn: 2026-12-26
+  - id: pk3VOO9WT8o
+    title: "TOP 3 TIPS from THE MOM TEST by Rob Fitzpatrick - Book Summary #12"
+    channel: Rick Kettner
+    minutes: 17.3
+    why: A summary of The Mom Test, a well-known book about asking questions that even your mother cannot answer with a polite lie.
+    watchFor: Which question from your own plan would fail the test?
+    checkedOn: 2026-12-26
+readings:
+  - title: User interviews 101
+    url: https://www.nngroup.com/articles/user-interviews/
+    publisher: Nielsen Norman Group
+    why: A complete overview of preparing and running interviews.
+    checkedOn: 2026-12-26
+  - title: Story-based customer interviews
+    url: https://www.producttalk.org/story-based-customer-interviews/
+    publisher: Product Talk
+    why: Goes deeper into collecting stories about past events.
+    checkedOn: 2026-12-26
+  - title: Using in-depth interviews
+    url: https://www.gov.uk/service-manual/user-research/using-in-depth-interviews
+    publisher: GOV.UK Service Manual
+    why: Short and practical, including consent and practical preparation.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: 'Someone says: "I would definitely use that." What do you ask next?'
+    a: "Ask about the past: when did you last need it, what did you do, and what have you already tried or paid for?"
+  - q: A participant answers briefly and looks thoughtful. What do you do?
+    a: Wait. Count to five in silence. Then repeat their last words if needed.
+  - q: The team wants to know how many users have a problem. Do you plan interviews?
+    a: No. Interviews explain why. Use usage data or a well-made survey for "how many".
+  - q: 'A participant says: "Everybody wants statistics." How do you react?'
+    a: Thank them and ask what they did themselves last week. They can only report on their own life.
+  - q: You have two days for research and no participants yet. Where do you start?
+    a: "With what exists: support messages, reviews, search terms, older studies and the people who talk to customers."
+---
+
+Research starts before the first interview. Ask what you need to know, and which decision depends on it. If no answer could change what you do next, do not ask.
+
+## Gather what already exists
+
+A lot of information is already lying around. An hour with support messages, reviews, search terms, older studies and usage data will save you from asking ten people what the company has known for a year. Colleagues count too. Someone in support has heard the same complaint two hundred times.
+
+Then choose a method that fits what is missing.
+
+<Table caption="Choose by the question, not by habit." head={["You want to know", "Go to", "It cannot tell you"]} rows={[["How many, how often", "Usage data, or a survey", "Why"], ["What people really do", "Watching them", "What they have tried before"], ["Why, and what happened before", "Interviews", "How common it is"], ["Whether a design works", "A test with a task", "Whether they need it at all"]]} />
+
+An **interview** is good at stories, reasons and surprises. It is bad at counting, and very bad at predicting the future.
+
+## Ask for the last time
+
+People are not good at describing their habits, and worse at describing what they will do. They are quite good at one thing: telling you what happened last Tuesday.
+
+So your main question is always a version of: **"Tell me about the last time you …"** Then walk along the story.
+
+- What happened just before that?
+- Where were you? Who else was there?
+- What did you do then?
+- You said it was "annoying". What did that look like?
+
+Notice that none of these mentions your product. The more you talk about your idea, the more they talk about your idea.
+
+<Pair caption="The left side collects opinions about you. The right side collects their life." weak="Questions that get politeness" strong="Questions that get facts" a={["Would you use this?", "Do you think goals are helpful?", "How much would you pay?", "Don't you find that confusing?"]} b={["When did you last need this? What did you do?", "Have you ever set a goal? What happened to it?", "What have you paid for already to solve it?", "What went through your head here?"]} />
+
+## Follow, do not march
+
+Nineteen questions are a questionnaire with a face. Prepare four or five topics and spend your attention on the answers. When you hear a feeling, a contradiction or an unusual word, stop there. The simplest tools are the best:
+
+- **Silence.** Count to five. People fill the gap with the thing they were not sure they should say.
+- **Repeat their last words.** "It just sat there?"
+- **Ask for an example** as soon as you hear "always", "never", "usually" or "people".
+
+Good interviews feel a little slow. If you talk more than a fifth of the time, talk less.
+
+## Listen for weight
+
+Not every sentence counts the same. "I would definitely pay" weighs almost nothing. "I pay a teacher forty euros and cancel half the lessons" weighs a lot. What people have done, paid for or worked around is evidence. Compliments, wishes and promises are not.
+
+Be careful with the person who has an answer to everything and speaks for others: "Everybody wants statistics." Thank them, and ask what *they* did last week.
+
+## Before and after
+
+Invite people who had the experience recently, not friends who like you. Five or six people with something in common are enough for a first picture. Tell them what the talk is for, ask if you may record, and say that they can stop at any time. Write down your first impressions within an hour, before the next talk overwrites them.
+
+## When not to interview
+
+Do not interview to find out how many people have a problem. Do not do it to find out whether a button works: give them the button. And do not do it to win an argument in the office. If you already know which answer you need, people will notice and give it to you.
+
+Take special care with painful subjects such as illness, debt or loss. If a talk could harm someone, get help from a person with experience, or learn it in another way.

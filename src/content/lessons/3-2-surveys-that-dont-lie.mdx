@@ -1,0 +1,253 @@
+---
+id: "3.2"
+title: Surveys that don't lie
+module: 3
+order: 2
+minutes: 36
+topics:
+  - surveys
+summary: Decide if a survey is the right tool, and repair questions that push people toward an answer.
+objectives:
+  - Spot leading, double and impossible questions
+  - Rewrite a survey so that each question can change a decision
+  - Judge what the answers can and cannot show
+situation: |-
+  You work for a city library. The director wants to open on Sundays and needs proof for the city council. She has written a survey herself and will send it this afternoon. The first question is:
+
+  "Would you like our friendly staff to welcome you on Sundays too?"
+
+  She expects a few hundred answers, and she already has a slide with an empty space for the percentage. She asks you to "just check the spelling".
+
+  The spelling is fine. You are fairly sure that 90 percent will say yes, and equally sure that this will tell nobody whether the library would be full on a Sunday. You have ten minutes before she presses Send.
+firstTry:
+  component: SpotIssues
+  title: Check more than the spelling
+  intro: Mark the parts of the survey that will produce answers you cannot trust.
+  data:
+    brief: The director needs to know if enough people would come on Sundays to justify the cost. (Fictional practice data)
+    screen: <div class="m-h">Sunday at the library</div><div class="m-card"><p data-spot="lead" data-label="Question 1">1. Would you like our friendly staff to welcome you on Sundays too?</p><p class="m-small">Yes · No</p></div><div class="m-card"><p data-spot="double" data-label="Question 2">2. Are our opening hours and our choice of books good enough for you?</p><p class="m-small">Yes · No</p></div><div class="m-card"><p data-spot="last" data-label="Question 3">3. When did you last visit the library?</p><p class="m-small">This week · This month · This year · Longer ago or never</p></div><div class="m-card"><p data-spot="future" data-label="Question 4">4. How often will you come on Sundays next year?</p><p class="m-small">Every Sunday · Often · Sometimes</p></div><div class="m-card"><p data-spot="place" data-label="How the survey is sent out">This survey is sent to people who have signed up for our newsletter.</p></div>
+    issues:
+      - id: lead
+        severity: critical
+        title: It asks for a yes
+        why: Who would refuse friendly staff? The question praises the idea and does not mention any cost or alternative. It measures politeness.
+        fix: 'Ask about behavior: "Think of the last two Sundays. Did you want to go somewhere like a library? What did you do?"'
+      - id: double
+        severity: major
+        title: Two questions in one
+        why: Someone who loves the books and hates the hours cannot answer. You will not know what a "no" means.
+        fix: Split it. Keep only the half that matters for Sundays.
+      - id: future
+        severity: critical
+        title: It asks people to predict, and "never" is missing
+        why: People guess badly about next year. And someone who would never come has to lie or leave.
+        fix: Ask what they did in the last month, and always offer "never" or "does not apply".
+      - id: place
+        severity: major
+        title: Only fans are asked
+        why: Newsletter readers already come. The people who could fill a Sunday are those who cannot come during the week.
+        fix: "Ask people in other places too: at the station, at the swimming pool on a Sunday, or through schools."
+    fine:
+      - id: last
+        why: A good question. It asks about a real event, the answers do not overlap, and "never" is there.
+    debrief: "Three of the problems are about words. The fourth is about who gets the survey, and it is the worst one: perfect questions sent to the wrong people still give a wrong answer."
+case:
+  company: "Pew Research Center: the same poll, two results"
+  story: |-
+    Pew Research Center in the United States studies public opinion, and it runs experiments with its own questions. In one of them, people were asked after the 2008 election which issue had mattered most for their vote.
+
+    One group chose from a list of five. There, 58 percent picked the economy. The other group got the same question without a list and answered in their own words. Only 35 percent named the economy. And 43 percent of them gave an answer that was not on the list at all.
+
+    In another experiment, a few extra words changed the support for a military action from 68 to 43 percent. The added words mentioned possible casualties.
+  question: Both groups were asked properly, by professionals. Which of the two results about the economy is the right one?
+  takeaway: |-
+    Neither is simply wrong. They measure different things. The list reminds people of an issue. The open question shows what is on their mind already.
+
+    The danger is not knowing which of these you have. If you offer five reasons for leaving your app, you will find that people leave for one of these five reasons. Pew's own advice is to start with open questions in a small pilot, and to build the list from what people really say.
+  sources:
+    - title: Writing Survey Questions, Pew Research Center
+      url: https://www.pewresearch.org/writing-survey-questions/
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Repair the survey
+    intro: A fictional bike rental company wants to know why people take only one ride. This is the draft that its marketing team wrote.
+    data:
+      context: |-
+        **Draft (Fictional practice data).** Sent to all users with more than 10 rides.
+
+        1. How much do you love riding with us? *(A lot · Quite a lot · A little)*
+        2. Do you agree that our bikes are safe and easy to find?
+        3. Would you ride more often if it was cheaper?
+        4. Do you ride regularly?
+        5. What do you think about our app, prices, bikes and service? *(open)*
+
+        **The decision.** The company has money for one thing: more parking spots in the suburbs, a lower price for the second ride, or a better unlocking screen.
+      task: First decide who should get the survey. Then write three or four questions that help with the decision. Show the answer options.
+      fields:
+        - id: who-gets-it-and-when
+          label: Who gets it, and when
+          rows: 2
+          hint: Think about the people they want to understand
+        - id: question-1-with-answers
+          label: Question 1, with answers
+          rows: 3
+        - id: question-2-with-answers
+          label: Question 2, with answers
+          rows: 3
+        - id: question-3-with-answers
+          label: Question 3, with answers
+          rows: 3
+        - id: if-the-result-is-we-will
+          label: If the result is … we will …
+          rows: 4
+          hint: Finish the sentence for at least one question
+      rubric:
+        - Do you ask people who took one ride and did not come back?
+        - Does each question ask about one thing that already happened?
+        - Can everyone find an answer that is true for them?
+        - Could the results point to one of the three options, or to none of them?
+        - Would two people understand every word in the same way?
+      example: |-
+        **Who.** Everyone whose first ride was 14 to 21 days ago and who has not taken a second one. They still remember it.
+
+        **1.** Think of your first ride with us. What was it for? *(To work or school · To meet someone · For fun · Another reason, please write · I do not remember)*
+
+        **2.** Since then, was there a moment when you thought about taking one of our bikes and did not? *(Yes · No · I am not sure)*
+
+        **3.** If yes: what did you do in its place, and why? *(open)*
+
+        **4.** How did unlocking the bike go on your first ride? *(Worked at once · Worked after some tries · I needed help · I do not remember)*
+
+        **If** many people say no to question 2, none of our three options will help, because they do not think of us. Then we talk to ten of them before we spend anything.
+      exampleWhy: "The biggest repair is the audience: people with more than ten rides cannot explain why others stop after one. Question 3 stays open because the team does not know the reasons yet. The last sentence allows the survey to say that all three ideas are wrong."
+projectStep:
+  prompt: |-
+    Your practice pack has a survey with 60 answers. Some of its questions are badly written. Read it with fresh eyes.
+
+    Decide which results you may use, and which you should leave alone.
+  artifact:
+    type: survey-review
+    title: What the survey can tell us
+  buildsOn:
+    - "2.3"
+    - "3.1"
+  fields:
+    - id: who-was-asked-and-who-is-mis
+      label: Who was asked, and who is missing
+      hint: Use the introduction of the survey
+      rows: 3
+    - id: two-questions-i-do-not-trust
+      label: Two questions I do not trust
+      hint: Name the problem and how it changes the answers
+      rows: 4
+    - id: my-repair-of-one-of-them
+      label: My repair of one of them
+      hint: With answer options
+      rows: 3
+    - id: one-result-i-will-use-carefu
+      label: One result I will use, carefully
+      hint: Give the number of people, not only a percentage
+      rows: 3
+    - id: a-question-for-the-interview
+      label: A question for the interviews
+      hint: Something the survey made me curious about
+      rows: 2
+  rubric:
+    - Did you say who did not answer, and what that does to the result?
+    - Is each problem explained by its effect, not only by its name?
+    - Does your repaired question ask about something that happened?
+    - Did you say how sure you are of the result that you use?
+  example: |-
+    **Who (Leftovers).** 60 of 2,400 people who opened the app in the last three months. Those who gave up in the first weeks are missing. They are the ones we most need to understand.
+
+    **Not trusted.** "How often do you irresponsibly throw away food?" tells people which answer is bad, so the numbers will be too low. "Would you use a feature that suggests a quick meal?" asks for a promise, and a pleasant idea always gets a yes.
+
+    **Repair.** Think of the last seven days. On how many did you throw away food? *(None · 1 or 2 · 3 or more · I do not know)*
+
+    **Usable.** Most people say that they decide on dinner after 5 pm. The question is neutral and easy to answer. I treat it as a hint, because eager users answered.
+
+    **For the interviews.** What happened on the day when the plan changed?
+  exampleWhy: It does not throw the whole survey away. It separates questions that are broken from questions that are fine but answered by a limited group. That is how research is used in practice.
+fieldTask:
+  prompt: Save the next survey that lands in your inbox or appears in an app. Find one leading question, one double question or one missing answer. Then ask yourself which decision each question could change.
+  minutes: 15
+videos:
+  - id: zaK4xfAqpY0
+    title: Survey Response Biases in User Research
+    channel: NNgroup
+    minutes: 3.8
+    why: Explains the biases that bend survey answers.
+    watchFor: Which bias would affect your own survey most?
+    checkedOn: 2026-12-26
+  - id: ltobJ-R_vyw
+    title: 3 Ways to Test Your Survey
+    channel: NNgroup
+    minutes: 3.1
+    why: Three simple ways to test a survey before you send it.
+    watchFor: Which of the three could you do today with one colleague?
+    checkedOn: 2026-12-26
+readings:
+  - title: Writing survey questions
+    url: https://www.pewresearch.org/writing-survey-questions/
+    publisher: Pew Research Center
+    why: The source of the case. One of the clearest texts on wording and order, with many experiments.
+    checkedOn: 2026-12-26
+  - title: 28 tips for creating great qualitative surveys
+    url: https://www.nngroup.com/articles/qualitative-surveys/
+    publisher: Nielsen Norman Group
+    why: A checklist for the open questions and for testing a survey.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Your manager wants a survey to find out why users leave. What do you suggest?
+    a: Talk to five or six people who left first. Then use a survey to count how common the reasons are.
+  - q: 'A question asks: "Is the app fast and easy?" What goes wrong?'
+    a: It is two questions. You cannot know which half people answered. Ask the one that matters for the decision.
+  - q: A survey got 5,000 answers, all from newsletter readers. Is it reliable?
+    a: Not for customers in general. Size does not repair a one-sided group. Say who is missing.
+  - q: How do you find unclear questions before sending a survey?
+    a: Watch three people fill it in while they think aloud, and do not explain anything.
+  - q: You offer five reasons for leaving, and one gets 58 percent. What should you doubt?
+    a: Whether the real reason was on the list. An open question in a pilot shows what people name on their own.
+---
+
+A **survey** asks many people the same questions. It is cheap, fast and easy to misuse. The result always looks precise. "72 percent" gives no hint that the question was broken.
+
+Use a survey when you already understand the topic and want to know **how many** or **how much**. If you do not know the possible answers yet, talk to people first. Interviews find the options. A survey counts them.
+
+## Start from the decision
+
+Before you write a question, write the sentence that the answer will complete: "If more than ___ percent say ___, we will ___." If you cannot finish it, leave the question out. This one habit cuts most surveys in half, and short surveys get finished.
+
+## Six ways to break a question
+
+<Table caption="Most bad questions are one of these six." head={["Problem", "Example", "Repair"]} rows={[["Leading", "How helpful was our new, faster search?", "How easy or hard was it to find what you wanted?"], ["Double", "Is the app fast and easy to use?", "Ask two questions, or the one that matters"], ["Predicting", "Would you use a dark mode?", "Did you change the screen brightness yesterday evening?"], ["Impossible to remember", "How many emails did you send last year?", "How many did you send yesterday?"], ["Unclear words", "Do you use it regularly?", "On how many of the last 7 days did you use it?"], ["Missing answers", "Which of our three plans do you like most?", "Add: none of them, I do not know them"]]} />
+
+Check the answer options as carefully as the question. They should cover everyone, not overlap, and be balanced: as many good options as bad ones. "Excellent, very good, good, fair" has three ways to be happy and one to be lukewarm.
+
+Avoid "Do you agree that …?". Many people tend to agree with whatever stands in front of them. Ask for the thing itself.
+
+The **order** matters as well. If you first ask about three problems with the app and then ask how satisfied people are, you have made them less satisfied. Put general questions before detailed ones. Put personal questions at the end, and only ask those you will use.
+
+## Who answers?
+
+Two questions decide if the numbers mean anything:
+
+1. **Who was asked?** People who open your newsletter are not "our customers".
+2. **Who answered?** If you invite 2,400 people and 60 reply, you know something about these 60. They are usually the very happy, the very angry and the ones with time.
+
+A large number does not repair this. Ten thousand answers from the wrong people are wrong with great confidence. So always report the numbers of the invited and the answered, and describe who is missing.
+
+Small samples also jump around. With 60 answers, a result of 40 percent could easily be 28 or 52 percent in the whole group. That is good enough to say "a lot of people", and not good enough to say "more than last month's 37".
+
+## Try it out before you send it
+
+Sit next to three people while they fill it in, and ask them to think aloud. Do not explain. "What does *regularly* mean to you here?" You will find a question that everyone reads in a different way. It takes an hour, and no expert review replaces it.
+
+Leave one open question at the end, such as "Is there anything else we should know?". Read every answer. The best ones often start your next round of interviews.
+
+## When not to use a survey
+
+Do not use one to learn **why** people do something, to test if a design works, or to choose between two designs by popularity. Do not ask people to rank features either. They will rank them, happily, and it will not predict what they use.
+
+And do not send one just to show that you have listened. People remember that they answered, and that nothing happened. If you will not act on the results, do not take their ten minutes.
