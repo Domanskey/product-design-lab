@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
-import { emptyState, getState, markBackup, parseBackup, serializeBackup, setState, updateSettings, useStore, type State } from '../lib/store';
+import { emptyState, getState, markBackup, parseBackup, serializeBackup, setState, updateSettings, useReady, useStore, type State } from '../lib/store';
 import { dayKey } from '../lib/srs';
 
 export default function Settings() {
   const s = useStore((x) => x);
+  const ready = useReady();
   const [pending, setPending] = useState<State | null>(null);
   const [message, setMessage] = useState<{ bad: boolean; text: string } | null>(null);
   const [erase, setErase] = useState(false);
@@ -24,6 +25,7 @@ export default function Settings() {
     if (file.current) file.current.value = '';
   };
   const count = (x: State) => `${Object.keys(x.completed).length} lessons, ${Object.keys(x.artifacts).length} project pieces, ${Object.keys(x.cards).length} review cards`;
+  if (!ready) return <p>Loading your settings…</p>;
   return (<>
     <section className="set"><h2>Theme</h2><fieldset><legend className="sr">Theme</legend>{(['system', 'light', 'dark'] as const).map((t) => <label key={t} className="pill"><input type="radio" name="theme" checked={s.settings.theme === t} onChange={() => theme(t)} />{{ system: 'Match my device', light: 'Light', dark: 'Dark' }[t]}</label>)}</fieldset></section>
     <section className="set"><h2>Daily goal</h2><fieldset><legend className="hint">Lessons per study day</legend>{[1, 2, 3].map((n) => <label key={n} className="pill"><input type="radio" name="goal" checked={s.settings.dailyGoal === n} onChange={() => updateSettings({ dailyGoal: n })} />{n}</label>)}</fieldset></section>

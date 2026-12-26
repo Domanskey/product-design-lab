@@ -1,13 +1,14 @@
-import { backupDue, finishStep, STEPS, useStore, type Step } from '../lib/store';
+import { backupDue, finishStep, STEPS, useReady, useStore, type Step } from '../lib/store';
 import { STEP_NAMES } from './steps';
 
 export default function StepFoot({ lesson, step, cards, next, settings, home }: { lesson: string; step: Step; cards: number; next: { href: string; title: string } | null; settings: string; home: string }) {
+  const ready = useReady();
   const completed = useStore((s) => !!s.completed[lesson]);
   const remind = useStore(backupDue);
   const count = useStore((s) => Object.keys(s.completed).length);
   const following = STEPS[STEPS.indexOf(step) + 1];
-  if (following) return <div className="step-foot"><button type="button" className="btn primary" onClick={() => { finishStep(lesson, step, cards); location.hash = following; }}>Continue to {STEP_NAMES[following].toLowerCase()}</button></div>;
-  if (!completed) return <div className="step-foot"><button type="button" className="btn primary" onClick={() => finishStep(lesson, step, cards)}>Finish this lesson</button><span className="hint">Adds {cards} cards to your review.</span></div>;
+  if (following) return <div className="step-foot"><button type="button" className="btn primary" disabled={!ready} onClick={() => { finishStep(lesson, step, cards); location.hash = following; }}>Continue to {STEP_NAMES[following].toLowerCase()}</button></div>;
+  if (!completed) return <div className="step-foot"><button type="button" className="btn primary" disabled={!ready} onClick={() => finishStep(lesson, step, cards)}>Finish this lesson</button><span className="hint">Adds {cards} cards to your review.</span></div>;
   return (
     <div className="step-foot stack" role="status" style={{ display: 'block' }}>
       <h3>Lesson complete</h3><p>{cards} review cards are scheduled, starting tomorrow.</p>

@@ -18,3 +18,4 @@ One line each, newest last.
 - Long dashes in imported video titles are replaced by a colon, to follow the house style.
 - Decision exercises can show meters with their own maximum (5, 16 or 100). Before, values above 5 were cut off.
 - `scripts/journey.mjs` replaces clicking by hand for the live check, so it can be repeated after every change.
+- Settings and the step buttons stay inactive until their script has started, because a fast click was lost on the live site.
