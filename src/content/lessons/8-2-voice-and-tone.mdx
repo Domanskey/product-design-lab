@@ -1,0 +1,241 @@
+---
+id: "8.2"
+title: Voice and tone
+module: 8
+order: 2
+minutes: 36
+topics:
+  - voice--tone
+summary: Define how a product sounds, and adapt its tone to how people feel at that moment.
+objectives:
+  - Tell voice from tone
+  - Describe a voice so that others can write in it
+  - Adapt the tone to good news, bad news and an outage
+  - Spot false cheerfulness
+situation: |-
+  The bank for young people is proud of its style. "Hey you!" it says when you log in. "Boom, money's there!" when your salary arrives. Rocket, confetti.
+
+  Then the following happens. Nadja's grandmother has died. The bank has to be informed because of a standing order. Nadja chooses "Close account of a deceased person", uploads the certificate and presses "Send".
+
+  "Yay, all done! 🎉 High five!"
+
+  She takes a screenshot. It is shared thousands of times.
+
+  The next morning there is a meeting. "From now on, no more jokes," says the boss. "Everything factual." After four weeks the bank sounds like every other bank. Was the voice wrong?
+firstTry:
+  component: Decide
+  title: What did the bank do wrong?
+  intro: And what would you tell the boss?
+  data:
+    scenes:
+      - id: a
+        text: In the meeting they are about to abolish the style.
+        choices:
+          - text: The boss is right. A bank must be serious.
+            verdict: weak
+            feedback: Then the bank loses what makes it recognizable, including at the moments when it was right. On payday the joke bothered no one.
+          - text: '"The voice may stay. What was missing is a rule for moments in which somebody is sad, worried or angry."'
+            verdict: strong
+            feedback: A person with humor does not tell jokes at a funeral either, and is still the same person. This is the difference between voice and tone.
+          - text: Rewrite only this one message.
+            verdict: partial
+            feedback: "It must be done today. But there are other such places: blocked card, failed payment, debt. Look for them now."
+          - text: Leave out the emoji.
+            verdict: weak
+            feedback: '"All done! High five!" is just as terrible without a picture.'
+    debrief: The voice says who is speaking. The tone says to whom, and at which moment. The bank had a voice, and always used the same tone.
+case:
+  company: Mailchimp explains its voice to everybody
+  story: |-
+    Mailchimp makes software for sending newsletters. The company has published its guide for writing, and anybody can read it.
+
+    It begins with the distinction you have just learned: the voice stays the same, the tone changes. It compares this to dinner with friends and a meeting with your boss.
+
+    The description of the voice is concrete. The humor is dry and "weird but not inappropriate". They prefer winking to shouting. And then comes a sentence that puts everything in order: being clear is always more important than being entertaining.
+  question: The guide is by a company that wants to be funny. Why does it put a limit on the humor in the same paragraph?
+  takeaway: |-
+    Because "funny" as a rule without a limit leads straight to the bank's high five. The guide asks writers to consider the reader's state of mind: are they relieved that a campaign is finished? Or are they confused and looking for help? The answer decides on the tone.
+
+    What you should copy is the structure: a characteristic, its limit, and a question to be asked before writing. What you should not copy is the voice. Dry humor suits this company. For an insurance app, it would be somebody else's jacket.
+  caveat: The guide shows the intention. Whether every text by the company follows it, and what effect it had, is not stated there.
+  sources:
+    - title: Voice and Tone, Mailchimp Content Style Guide
+      url: https://styleguide.mailchimp.com/voice-and-tone/
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: One voice, three moments
+    intro: 'The fictional energy supplier Nordlicht delivers green electricity. Its voice: "Like a neighbor who knows about technology. Direct, but not brusque. Warm, but not chummy. A little dry humor, if nothing is at stake."'
+    data:
+      context: |-
+        **Three messages (Fictional practice data)**
+
+        1. **Good news.** Mrs. Petersen used 18 percent less electricity this year. She will get 94 euros back.
+        2. **Bad news.** The price goes up from May 1, from 31 to 36 cents per kilowatt hour. For an average household, that is about 11 euros more a month. Customers may cancel without notice until April 30.
+        3. **Outage.** Since 17:20 there has been no electricity in the Harbor district, 2,300 households. Cause: a damaged cable. Technicians are on site. An estimate of the time will only be possible at 19:00. The hospital is not affected.
+      task: Write all three as short messages to customers. It should be recognizable as the same neighbor every time, and the tone should fit the moment.
+      fields:
+        - id: 1-good-news
+          label: 1. Good news
+          rows: 4
+        - id: 2-bad-news
+          label: 2. Bad news
+          rows: 5
+        - id: 3-outage
+          label: 3. Outage
+          rows: 5
+        - id: what-stayed-the-same-what-ch
+          label: What stayed the same, what changed?
+          rows: 3
+      rubric:
+        - Is the most important fact in the first sentence?
+        - Does the price increase mention the right to cancel clearly?
+        - Does the message about the outage say when the next news will come?
+        - Is there humor only where nothing is at stake?
+        - Would someone recognize all three as the same sender?
+      example: |-
+        **1.** You get 94 euros back. You used 18 percent less electricity than last year. We don't know how you did it, but the refrigerator light can't have been it. The money will be in your account by Friday.
+
+        **2.** Electricity will become more expensive on May 1: 36 cents per kilowatt hour instead of 31. For an average household, that is about 11 euros more a month. We know that this is a lot. You can cancel until April 30, without giving notice. How we calculate the price, and what you can save, is here.
+
+        **3.** There has been no electricity in the Harbor district since 17:20. A cable is damaged, and our technicians are on site. We cannot say yet how long it will take. We will write to you again at 19:00, even if we do not know any more by then. The hospital has electricity. If someone in your home depends on a medical device: 112.
+
+        **Same.** Short sentences, the fact first, "you" and "we", no phrases. **Changed.** Humor only in number 1. In number 3 no feelings at all, only what helps.
+      exampleWhy: '"We know that this is a lot" is not an apology, but it is honest. The number 112 was not in the facts. A neighbor would have thought of it. Check with the supplier whether it is right for the region before you send something like that.'
+projectStep:
+  prompt: |-
+    Write the voice guide for your project, on one page. It must be concrete enough for a developer to be able to write an error message with it on a Friday.
+
+    Then test it: write a good, a bad and a serious message in this voice.
+  artifact:
+    type: voice
+    title: Voice and tone guide
+  buildsOn:
+    - "2.1"
+    - "3.5"
+    - "8.1"
+  fields:
+    - id: the-voice-in-one-image
+      label: The voice in one image
+      hint: '"Like a … who …"'
+      rows: 1
+    - id: we-are-but-not
+      label: We are … but not …
+      hint: Three pairs, each with an example
+      rows: 5
+    - id: words-we-use-and-words-we-do
+      label: Words we use, and words we do not
+      rows: 3
+    - id: three-moments
+      label: Three moments
+      hint: "Good, bad, serious: each with a real message"
+      rows: 7
+    - id: where-we-are-never-funny
+      label: Where we are never funny
+      rows: 2
+  rubric:
+    - Could you decide between two texts with it?
+    - Does each characteristic have a limit?
+    - Do the words come from the interviews?
+    - Can you tell that the three messages have the same sender?
+  example: |-
+    **Image (Leftovers).** Like a friend who cooks well and has a messy fridge herself.
+
+    **Are, but not.** *Practical, but not bossy:* "Would work in 15 minutes." Not "You should". *Light, but not silly:* "The cauliflower thanks you." At most once a day. *Honest, but not frightening:* "Smells sour? Throw it out." Not "Risk of poisoning!"
+
+    **Words.** What has to go, still good, one pan. Never: waste, guilty, save the planet, inventory.
+
+    **Moments.** *Good:* "Used up. Tomorrow is a free day." *Bad:* "Nothing found that goes with it. Boiled potatoes are always an option." *Serious:* "Mince from Sunday: please do not eat it any more. Raw meat keeps for one day in the fridge."
+
+    **Never funny.** Food safety, payments, and when somebody has thrown something away.
+  exampleWhy: The words on the "never" list come from the insight that guilt makes people look away. The serious message drops every joke and gives a clear instruction.
+fieldTask:
+  prompt: "Look for three messages from the same company on your phone: a confirmation, an advertisement and bad news. Is it the same voice? Where does the tone not fit the moment?"
+  minutes: 10
+videos:
+  - id: 0ar4DezKKGI
+    title: The Four Dimensions of Tone of Voice in UX Writing
+    channel: NNgroup
+    minutes: 3
+    why: The four scales for tone, with examples.
+    watchFor: Where would you put your project on each of the four scales?
+    checkedOn: 2026-12-26
+  - id: HSpms43ycKg
+    title: Establishing Tone of Voice
+    channel: NNgroup
+    minutes: 2.7
+    why: How a team can agree on a tone.
+    watchFor: Which step could you do with only one other person?
+    checkedOn: 2026-12-26
+readings:
+  - title: Voice and tone
+    url: https://styleguide.mailchimp.com/voice-and-tone/
+    publisher: Mailchimp Content Style Guide
+    why: The original of the case. One page long.
+    checkedOn: 2026-12-26
+  - title: The four dimensions of tone of voice
+    url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+    publisher: Nielsen Norman Group
+    why: The scales in detail, with tests of how people react to them.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A funny brand sends confetti when somebody reports a death. Was the voice wrong?
+    a: "No, the tone. The voice may stay, but there must be a rule for serious moments: plain, calm, no jokes."
+  - q: '"We are friendly and modern." Why does this help nobody?'
+    a: You cannot decide anything with it. Add a limit ("but not …") and an example.
+  - q: In what order do you deliver bad news?
+    a: The fact, the consequence, what happens now or what the person can do, and responsibility if it is yours.
+  - q: During an outage you do not know how long it will take. What do you write?
+    a: What does not work, what still works, that the duration is unknown, and when you will write again. Then keep this time.
+  - q: Two colleagues argue about whether a text is "too casual". What helps?
+    a: "Let both place it on the four scales: funny or serious, formal or casual, respectful or cheeky, enthusiastic or factual."
+---
+
+**Voice** is the character of a product. It always stays the same. **Tone** is how this character speaks at a certain moment. It changes, depending on what has happened and how the person feels.
+
+You know this from yourself. You talk differently to a child who has fallen than to friends at a party. All the same, everyone recognizes you.
+
+## Describing a voice
+
+"Friendly, modern, authentic" is written in almost every guide and helps nobody. No one wants to be unfriendly. A description is useful if you can **decide** something with it. Three means make it concrete.
+
+**1. Pairs with a limit.** "We are … but not …"
+
+<Table caption="A voice for the bank. The third column is the one that people will really use." head={["We are", "But not", "So we write"]} rows={[["Direct", "Rude", "'Your card is blocked. Here is how to unblock it.'"], ["Warm", "Chummy", "'We're sorry about your grandmother.' Not 'Hey you!'"], ["Funny", "Silly", "Only when nothing is at stake"]]} />
+
+**2. Words that we use, and words that we do not.** Money, not funds. Late, not in arrears.
+
+**3. Examples.** The same message, once right and once wrong. They are worth more than any adjective, because you can lay your own text next to them.
+
+## Choosing the tone
+
+Before you write, ask: **what has just happened, and how does this person feel?**
+
+<Quad caption="Humor lives only in the bottom right corner. The more is at stake, the plainer the words." x={["Bad news", "Good news"]} y={["Much at stake", "Little at stake"]} cells={[["Plain and calm", "Death, blocked card, failed payment. First the facts, then the help."], ["Clear and warm", "Loan approved. Be happy with them, but give the details."], ["Short and helpful", "Wrong password. No drama."], ["Room for play", "Savings goal reached. Here you may be yourself."]]} hot={0} />
+
+An example. The same neighbor delivers three messages: "Your parcel is here." "Your bicycle has been stolen, I have already called the police." "There is a smell of gas, please come out now." Same person, same way of speaking. The sentences get shorter the more serious it becomes, and the joke about your doorbell only fits the first one.
+
+You can also describe the tone on four scales: funny or serious, formal or casual, respectful or cheeky, enthusiastic or factual. If two people argue about a text, let both of them set a cross on each scale. Then you usually see quickly where they differ.
+
+## Bad news
+
+There is an order for it that works almost always:
+
+1. **The fact.** "Your payment to the landlord did not go through."
+2. **The consequence.** "The rent has not been paid."
+3. **What happens now, or what the person can do.** "Transfer it again by 18:00, and it will arrive tomorrow."
+4. **Responsibility, if it is yours.** "That was our mistake. We will pay any fees."
+
+Leave out: "Unfortunately we have to inform you that", "due to technical circumstances", "We apologize for any inconvenience". These phrases protect the sender.
+
+In an outage, honesty counts more than style. Say what is not working, what *still* works, and when you will be in touch again. And then keep that time, even if there is nothing new.
+
+## When not to show any personality
+
+In a form for social assistance, in medicine, in an emergency, people do not look for a character. There, a voice is good if nobody notices it.
+
+And do not imitate a voice that does not suit the company. If customer service answers after nine days, "We're always here for you!" is not a tone but a lie. A voice makes a promise that the whole company has to keep.
+
+A voice also needs somebody who looks after it. Otherwise the guide is read once and forgotten. Put the examples where people write, and go through ten real messages together twice a year.
+
+Check also how it sounds in translation. Humor and forms of address rarely survive the journey.

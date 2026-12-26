@@ -1,0 +1,281 @@
+---
+id: "8.1"
+title: UX writing
+module: 8
+order: 1
+minutes: 37
+topics:
+  - ux-writing
+  - microcopy
+summary: "Write the small words that carry people through a product: buttons, labels, errors and empty screens."
+objectives:
+  - Write buttons that say what will happen
+  - Turn an error message into help
+  - Rewrite microcopy so that it answers a doubt
+  - Cut words without losing meaning
+situation: |-
+  Your brother wants to give blood. He has registered online, chosen a time, and filled in everything. Then a window appears:
+
+  **"Do you want to cancel?"**
+  [Cancel] [OK]
+
+  He stares at it. He had only wanted to go back one page. Does "Cancel" cancel the appointment? Or does it cancel the cancelling? And "OK", is that okay to go on, or okay to cancel?
+
+  He calls you. You look at it and do not know either.
+
+  He closes the browser. "If they can't even manage that," he says, "I'd rather they didn't put a needle in my arm."
+
+  Six words and two buttons. The clinic lost a blood donor because of them. Nobody in the project was responsible for these words. A developer had typed them in, on a Friday.
+firstTry:
+  component: Write
+  title: Write the window again
+  intro: He is in the middle of booking and has pressed Back. If he leaves now, what he typed in is lost, but no appointment has been made.
+  data:
+    task: Rewrite the window. One sentence as a question or a statement, and two buttons.
+    fields:
+      - id: the-text
+        label: The text
+        rows: 2
+      - id: first-button
+        label: First button
+        rows: 1
+      - id: second-button
+        label: Second button
+        rows: 1
+    rubric:
+      - Can you understand each button without reading the text above it?
+      - Does it say what will be lost?
+      - Is the word "cancel" gone, or unmistakable?
+    example: |-
+      **Text.** Leave the booking? You have not made an appointment yet, and your entries will be lost.
+
+      **First button.** Continue booking
+
+      **Second button.** Leave without an appointment
+    exampleWhy: Both buttons contain the action. Whoever reads only the buttons still decides correctly, and that is what most people do. An even better solution would save the entries. Then the window would not be needed.
+case:
+  company: A few words inside a button
+  story: |-
+    An online academy sells courses to people with special hobbies. The consulting company Conversion Rate Experts wanted to find out why visitors hesitate. Their doubts were understandable: is it worth the money? Is it too difficult for me? What if I change my mind?
+
+    The page already had the answer. Right next to the button "Enroll Now" it said that the money would be refunded within 60 days. Most people would have considered the matter settled.
+
+    The team tested it all the same. In one version, the button itself also said "Instant access. Lifetime updates." In another one, it said "60-day money-back guarantee". Nothing else was changed.
+  question: What do you expect? Can it make any difference if a sentence moves by a few pixels?
+  takeaway: |-
+    According to the report, sales rose by 10 percent with the first addition and by 29 percent with the guarantee. The information had been on the page all along. What was new was the *place*: exactly where the eye rests when somebody decides.
+
+    The second point is which sentence won. "Instant access" names a gain, "money back" takes away a fear. One of them answered the question that people really had at that moment. So look for the doubt first, and only then for the words.
+  caveat: Be careful with the number. The report comes from the company that sells such tests, and it mentions neither the number of visitors nor the uncertainty. Take the idea with you, and not the 29 percent. How to read such results is the subject of lesson 12.4.
+  sources:
+    - title: How button microcopy increased sales by 29%, Conversion Rate Experts
+      url: https://conversion-rate-experts.com/button-microcopy-win-report/
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Six places in need of help
+    intro: A fictional app for borrowing cargo bikes. The words come from the developer, who did his best. Rewrite them.
+    data:
+      context: |-
+        **The situation (Fictional practice data)**
+
+        Kemal wants to borrow a cargo bike to move a washing machine. He has half an hour, and the bike costs 4 euros an hour. If he brings it back late, he pays 10 euros.
+
+        1. **Button at the end of booking:** "Submit"
+        2. **Line below the phone number:** "Mandatory field"
+        3. **Error, the bike has just been taken by somebody else:** "Booking failed (conflict)"
+        4. **Empty list "My bikes":** "No entries found"
+        5. **Window when returning:** "Are you sure?" [Yes] [No]
+        6. **Message when he is late:** "You have violated the terms of use."
+      task: Rewrite all six. Think of what Kemal wants to know at this moment. Keep it as short as clarity allows.
+      fields:
+        - id: 1-button
+          label: 1. Button
+          rows: 1
+        - id: 2-line-below-the-phone-numbe
+          label: 2. Line below the phone number
+          rows: 1
+        - id: 3-error
+          label: 3. Error
+          rows: 3
+        - id: 4-empty-list
+          label: 4. Empty list
+          rows: 2
+        - id: 5-window-when-returning-with
+          label: 5. Window when returning, with buttons
+          rows: 3
+        - id: 6-message-when-he-is-late
+          label: 6. Message when he is late
+          rows: 3
+      rubric:
+        - Does each button name the action?
+        - Does the error give Kemal another possibility?
+        - Does the line on the phone number explain what it is for?
+        - Is the message about being late free of blame, and does it name the consequence?
+        - Did you use the same word for the same thing everywhere?
+      example: |-
+        **1.** Borrow bike, 4 euros per hour
+
+        **2.** We will only call if something is wrong with the bike.
+
+        **3.** Somebody was faster: this bike has just been taken. "Emma" is free, 300 meters from you. [Take Emma] [See all bikes]
+
+        **4.** You have not borrowed a bike yet. When you do, you will find it here, with the code for the lock.
+
+        **5.** Is the bike locked? Then your ride ends now: 2 hours, 8 euros. [End ride] [Keep riding]
+
+        **6.** Your time ended at 14:00. Need longer? Extend until 15:00 for 4 euros. Without extending, a late return costs 10 euros. [Extend] [I'm on my way back]
+      exampleWhy: 'Number 5 replaces "Are you sure?" with the one thing that is often forgotten: the lock. Number 6 mentions the fee honestly, but offers the cheaper way first. The word is "ride" and "bike" everywhere, never "booking" or "rental object".'
+projectStep:
+  prompt: |-
+    Collect all the words in your main flow: every button, label, message and empty state. Then rewrite the ones that say the least.
+
+    Look in your interviews for doubts, "I didn't know if …", and answer at least one of them in exactly the right place.
+  artifact:
+    type: microcopy
+    title: Words in the main flow
+  buildsOn:
+    - "3.5"
+    - "6.5"
+    - "7.6"
+  fields:
+    - id: buttons
+      label: Buttons
+      hint: Before → after
+      rows: 4
+    - id: a-doubt-and-the-line-that-an
+      label: A doubt, and the line that answers it
+      hint: Quote, place, text
+      rows: 3
+    - id: two-error-messages
+      label: Two error messages
+      hint: What happened, what about my things, what now?
+      rows: 4
+    - id: what-i-deleted
+      label: What I deleted
+      rows: 2
+    - id: my-word-list
+      label: My word list
+      hint: One word for one thing
+      rows: 3
+  rubric:
+    - Can every button be understood on its own?
+    - Does the doubt come from an interview?
+    - Do the errors contain a next step?
+    - Did you delete something?
+  example: |-
+    **Buttons (Paid).** "Submit" → "Send to Studio Falk". "Save" → "Keep as a draft". "OK" → "Mark as paid".
+
+    **Doubt.** "I'm always afraid it will go out before I've looked at it." (Sofia) Below the text: "Nothing will be sent until you press Send."
+
+    **Errors.** *The email address does not work:* "The message to falk@studio did not arrive. It is still here. Check the address, or copy the text." *Bank not reachable:* "We have not been able to check your bank since 7:10. The invoice might have been paid already. Check it before you send."
+
+    **Deleted.** "Welcome back, Sofia!" and "We make payments easy". No one needed either.
+
+    **Word list.** Invoice (not bill, claim). Client (not customer, debtor). Reminder (never "dunning"). Late (not overdue).
+  exampleWhy: The most important line is the answer to Sofia's fear, and it sits right below the text. "Never dunning" comes from the insight that tone decides whether people send anything at all.
+fieldTask:
+  prompt: Collect five buttons or messages today that made you hesitate. Rewrite one of them. Read both versions to someone and ask what will happen when you press it.
+  minutes: 10
+videos:
+  - id: MBrngFrbEAs
+    title: The 3 Sizes of UX Copy
+    channel: NNgroup
+    minutes: 5
+    why: Three sizes of words in a product, from headline to microcopy.
+    watchFor: Which size do you neglect most?
+    checkedOn: 2026-12-26
+  - id: vx_YTT3PL8Y
+    title: "Error Messages: 4 Guidelines for Effective Communication"
+    channel: NNgroup
+    minutes: 3.7
+    why: Four guidelines for error messages.
+    watchFor: Which guideline does "Error 422" violate?
+    checkedOn: 2026-12-26
+readings:
+  - title: The 3 C's of microcopy
+    url: https://www.nngroup.com/articles/3-cs-microcopy/
+    publisher: Nielsen Norman Group
+    why: A simple test for small words that inform.
+    checkedOn: 2026-12-26
+  - title: Error-message guidelines
+    url: https://www.nngroup.com/articles/error-message-guidelines/
+    publisher: Nielsen Norman Group
+    why: A checklist from visibility to wording.
+    checkedOn: 2026-12-26
+  - title: "UX writing: study guide"
+    url: https://www.nngroup.com/articles/ux-writing-study-guide/
+    publisher: Nielsen Norman Group
+    why: A collection if you want to go deeper.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A window asks "Do you want to cancel?" with "Cancel" and "OK". How do you fix it?
+    a: Name the action on both buttons, such as "Keep writing" and "Leave without saving". They must work without the question.
+  - q: What belongs in an error message?
+    a: What happened in plain words, whether anything was lost, and one concrete next step. Right at the place where it happened.
+  - q: People hesitate before entering their phone number. What do you write?
+    a: What it is for and what you will not do with it, right next to the field.
+  - q: Your text on the button is clear but three words longer. Which version do you take?
+    a: The clear one, above all if it is about money or something that cannot be undone. Short is not the goal.
+  - q: You need three sentences to explain a button. What does that tell you?
+    a: That the design is the problem, not the words. Change the step or the function first.
+---
+
+**UX writing** is the work on all the words inside a product. **Microcopy** is the smallest part of it: the word on a button, the line below a field, the message after an error. They are tiny and stand at the points where people hesitate.
+
+These words are part of the design. If you leave them until the end, somebody else will write them, on a Friday.
+
+## Buttons: verb and thing
+
+The best formula is simple: **what will I have done after pressing it?** "Book appointment", "Send invoice", "Delete photo". You should be able to understand the button without reading what is above it, because people often read only the button.
+
+<Table caption="From vague to clear. The button answers the question 'and then?'" head={["Instead of", "Better", "Because"]} rows={[["OK", "Delete 3 photos", "The consequence is in the word"], ["Submit", "Send application", "It says what is going where"], ["Continue", "Continue to payment", "No surprise on the next page"], ["Yes / No", "Leave / Keep writing", "Works without the question"], ["Click here", "Opening hours", "The link says where it leads"]]} />
+
+## Doubts, answered in the right place
+
+At certain points people have a quiet question. Whoever answers it exactly there does not need a help page.
+
+- *Next to the phone number:* "Only if something comes up on the day."
+- *Next to "Try for free":* "No credit card. Ends by itself."
+- *Next to the password:* "At least 12 characters." Before typing, not afterwards.
+- *Next to "Send":* "You can still change it until 18:00."
+
+You will find these doubts in your interviews. Look for sentences with "I didn't know if …".
+
+## Errors: what, why, how to go on
+
+A good error message has three parts and no blame:
+
+1. **What happened?** In the person's words.
+2. **What about my things?** Is anything lost?
+3. **What can I do now?** One concrete step.
+
+<Pair caption="The same situation. On the right the person knows what to do." weak="Wrong and unfriendly" strong="Helps" a={["'Invalid input'", "'Error 422'", "'You have entered a wrong date'", "Red box at the top of the page"]} b={["'This date is in the past. Choose a day from tomorrow on.'", "Right next to the field", "What was typed in is still there", "Example: '17 May 2027'"]} />
+
+Do not write "Please" and "Unfortunately" everywhere. Politeness here means not wasting any time. And no jokes. Whoever has just lost something does not want to laugh.
+
+## Cutting
+
+First write everything down. Then cut in three rounds:
+
+1. **What does the person know already?** "Welcome to our login page" can go.
+2. **What can a word do less?** "In order to" becomes "to". "Carry out a booking" becomes "book".
+3. **Read it aloud.** Would you say it like that to somebody who is standing next to you?
+
+Put the important word first. In a list, people only read the first two or three words of each line.
+
+## Empty screens and confirmations
+
+Two places are forgotten particularly often. An **empty screen** should say what will be here and how it gets there: "No appointments yet. Book your first one, it takes two minutes." And a **confirmation** should say what has changed and what happens next: "Booked for Tuesday, 10:20. Bring your ID card." If you only write "Success!", the person will look for the details in their inbox.
+
+## One word for one thing
+
+Stay with one word for one thing. If it is called "appointment" on one page and "booking" on the next, people look for the difference.
+
+## When fewer words are wrong
+
+Short is not the goal. **Clear** is the goal. "Delete?" is short. "Delete the photo from all your devices?" is longer and better, because the consequence is surprising.
+
+If it is about money, health or something that cannot be undone, take the sentence that you need.
+
+And do not repair a bad design with words. If you need three sentences to explain a button, the button is the problem. Words are the cheapest repair. This is exactly why they are used too often.

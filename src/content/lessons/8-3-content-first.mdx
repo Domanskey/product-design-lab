@@ -1,0 +1,293 @@
+---
+id: "8.3"
+title: Content first
+module: 8
+order: 3
+minutes: 37
+topics:
+  - content-design
+summary: Start with what someone needs to know, choose the best form for it, and leave out the rest.
+objectives:
+  - Write a need before you write a text
+  - "Choose a form: text, table, calculator, picture, or nothing at all"
+  - Cut a page by half and keep what matters
+  - Build a page so that it can be scanned
+situation: |-
+  A small town has a page about swimming lessons for children. It has grown over the years. Now 1,100 words are on it. It begins like this:
+
+  "Swimming is a cultural technique with a long tradition. As early as 1911, the town recognized the importance of …"
+
+  A father reads it standing up, at the playground. He wants to know one thing: can Mila, who is five, still get a place this summer?
+
+  He scrolls. History of the pool. Greeting from the mayor. Educational concept. In paragraph nine: "Children from the age of six." In a PDF at the bottom: "In exceptional cases from the age of five, after consultation."
+
+  He closes the page.
+
+  The colleague in charge of the page is proud of it. "Everything is on it," she says.
+firstTry:
+  component: Sort
+  title: What does the father need?
+  intro: Eight parts of the page. Decide what you would do with each of them.
+  data:
+    groups:
+      - id: top
+        label: Right at the top
+      - id: later
+        label: Further down
+      - id: out
+        label: Out, or somewhere else
+    cards:
+      - id: a
+        text: From what age, and exceptions
+        answer:
+          - top
+        why: This is his question. The exception must be right next to it and not in a PDF.
+      - id: b
+        text: Free places this summer
+        answer:
+          - top
+        why: Without it, he does not have to read anything else.
+      - id: c
+        text: History of the pool since 1911
+        answer:
+          - out
+        why: Nice for the anniversary booklet. Nobody at the playground is looking for it.
+      - id: d
+        text: What to bring
+        answer:
+          - later
+        why: "Needed as soon as you have a place. Even better: in the confirmation."
+      - id: e
+        text: Greeting from the mayor
+        answer:
+          - out
+        why: Serves the mayor. A difficult conversation, but a necessary one.
+      - id: f
+        text: Price and reduced price
+        answer:
+          - top
+        why: Decides whether some families can take part. Name the reduction openly.
+      - id: g
+        text: Educational concept
+        answer:
+          - later
+        why: Interesting for a few parents. Two sentences and a link.
+      - id: h
+        text: How to register
+        answer:
+          - top
+        why: The next step. As a button.
+    debrief: "You have just done content design: not improved any sentences, but decided what is there, in what order, and for whom."
+case:
+  company: GOV.UK does not call its people editors
+  story: |-
+    When the British government put its websites together, the people responsible for texts got a new job title: content designers. Sarah Richards from the team explained why in a video in 2014. It was no longer only about writing, she said. They take a user need and look for the best way to meet it. This could be a calculator, a tool or a video. It does not have to be words.
+
+    She also gave a reason for keeping things short. According to their research, people read only about 20 to 28 percent of a page.
+
+    A reader objected in the comments. The answer to this could not be to give people only a quarter of the information, he wrote. Now he had to click a dozen times to get the rest.
+  question: Who is right?
+  takeaway: |-
+    Both, and this is what makes the case useful. If people only read a quarter, the solution is not to cut away three quarters *of the content*. It is to make sure that everybody finds *their* quarter. It is a different one for each person.
+
+    So the need decides. For "When is the next public holiday?", one date is enough. Somebody who has to understand a tax rule for their company needs everything, in good order on one page. Content design that only means "shorter" has forgotten its first question.
+  caveat: The number of 20 to 28 percent is mentioned in the video as a result of their own research, without details. Similar values are known from older studies on reading on the web. Treat it as an order of magnitude.
+  sources:
+    - title: What we mean when we talk about content design, Government Digital Service
+      url: https://gds.blog.gov.uk/2014/03/14/what-we-mean-when-we-talk-about-content-design/
+      checkedOn: 2026-12-26
+    - title: "Sentence length: why 25 words is our limit, Inside GOV.UK"
+      url: https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Halve this page
+    intro: A fictional page of a tenants' association. Around 190 words. Get it to under 95, without losing anything that Mrs. Haddad needs.
+    data:
+      context: |-
+        **Who is reading.** Mrs. Haddad. Her heating has been broken since yesterday, it is 14 degrees in her flat, and it is Friday afternoon. She reads on her phone.
+
+        **The page (Fictional practice data)**
+
+        **General information on heating matters**
+
+        *Heating is one of the most important components of modern living comfort. The tenants' association has been committed to the interests of tenants for more than 60 years. In the following, we would like to give you an overview of what you should bear in mind in connection with heating malfunctions.*
+
+        *In principle, the landlord is obliged to maintain the heating system. It should be noted that a defect must be reported to the landlord immediately, whereby written form is recommended for reasons of proof. If the landlord does not respond within a reasonable period, which in winter can be as short as one day, tenants may be entitled to commission an emergency service themselves and to demand reimbursement of the costs. It is advisable to document the room temperature.*
+
+        *In addition, there is the possibility of a rent reduction. Its amount depends on the individual case. We recommend that you do not reduce the rent without prior advice.*
+
+        *Our advice line is available to members from Monday to Friday from 9:00 to 17:00, and in emergencies at weekends from 10:00 to 14:00.*
+      task: First write the need. Then rewrite the page so that Mrs. Haddad knows what to do in the next ten minutes.
+      fields:
+        - id: the-need
+          label: The need
+          rows: 2
+          hint: As … I need … so that …
+        - id: title
+          label: Title
+          rows: 1
+        - id: the-page
+          label: The page
+          rows: 9
+          hint: At most 95 words
+        - id: what-i-took-out-and-where-it
+          label: What I took out, and where it goes
+          rows: 3
+      rubric:
+        - Does the title contain a word that Mrs. Haddad would search for?
+        - Is the first step for today at the top?
+        - Did the advice line for the weekend survive?
+        - Did you keep the warning about reducing the rent?
+        - Are there fewer than 95 words?
+      example: |-
+        **Need.** As a tenant with a cold flat, I need to know what I may do today, so that it is warm again before Sunday.
+
+        **Title.** Heating broken: what to do now
+
+        **Page.**
+        1. **Write to your landlord now**, by email or text message. Say since when it has been broken, and ask for a repair by tomorrow.
+        2. **Photograph a thermometer** in the room, morning and evening.
+        3. **No answer within a day?** In winter, you may be allowed to call an emergency service yourself and get the money back. Call us first.
+
+        **Advice for members:** Mon to Fri 9:00 to 17:00, weekends 10:00 to 14:00 in emergencies.
+
+        *Do not reduce your rent before you have spoken to us. The amount depends on the case.*
+
+        **Out.** Introduction and history: deleted. Rent reduction: a page of its own, linked.
+      exampleWhy: Three steps in the order in which she can do them. "You may be allowed" stayed careful, because the original says "may be entitled". Whoever writes "you may" here has cut too much and could cost her money. Have somebody with legal knowledge check it.
+projectStep:
+  prompt: |-
+    Finish Module 8. Choose the page or screen of your project that has to explain something, and design its content from the need.
+
+    Then put together the copy for your whole main flow: microcopy from 8.1, in the voice from 8.2, in this order. You will use it in your prototype.
+  artifact:
+    type: copy
+    title: Copy for the key flow
+  buildsOn:
+    - "8.1"
+    - "8.2"
+    - "6.3"
+  fields:
+    - id: the-need
+      label: The need
+      hint: As … I need … so that …
+      rows: 2
+    - id: the-form-and-why
+      label: The form, and why
+      hint: What else could it have been?
+      rows: 2
+    - id: the-page-or-screen
+      label: The page or screen
+      hint: Complete text, from top to bottom
+      rows: 7
+    - id: copy-for-the-flow
+      label: Copy for the flow
+      hint: "Screen by screen: title, text, buttons, messages"
+      rows: 9
+    - id: three-questions-i-tested-it
+      label: Three questions I tested it with
+      hint: Who answered them, and what was missing?
+      rows: 3
+  rubric:
+    - Does the answer to the need come first?
+    - Did you consider a form other than text?
+    - Does the whole flow use the same words and the same voice?
+    - Did somebody answer questions on the basis of the text?
+  example: |-
+    **Need (Clinic Queue).** As a daughter I need to know if I can cancel for my father, so that nobody waits in vain for him.
+
+    **Form.** One sentence at the place where you cancel. It had been a paragraph on a help page.
+
+    **Screen.** *Cancel appointment* · "Tuesday, May 4, 10:20, Dr. Brandt." · "You can also cancel for someone else. All you need is the code from the letter." · [Cancel appointment] · [Choose another time]
+
+    **Flow.** 1. "Your code from the letter", field, "8 characters, top right". 2. "Your appointment", date, [I'll be late] [I can't come]. 3. see above. 4. "Cancelled. The time is free again for somebody else. Do you need a new appointment?" [Yes, look for a time] [No]. *Error:* "We can't find this code. Is there a zero or the letter O in it? Both work. Or call 555 0142."
+
+    **Tested.** Neighbor, 71: "May your daughter do that for you?" Found it at once. "What happens to the appointment?" Yes. "Will you get a confirmation?" Not to be found. Added.
+  exampleWhy: A whole help page turned into one sentence in the right place. The confirmation came from the test. "The time is free again for somebody else" uses the insight that people want to do the right thing.
+fieldTask:
+  prompt: Take a letter or a page from an authority. Write down the need in one sentence. Underline the words that serve it. How many percent are they?
+  minutes: 15
+videos:
+  - id: 6th3aqdSHdc
+    title: "Sarah Richards: Pyjama-based Content Design"
+    channel: World IA Day London
+    minutes: 22.1
+    why: Sarah Richards, who coined the term at GOV.UK, talks about designing content around people.
+    watchFor: How does she find out what people need before she writes?
+    checkedOn: 2026-12-26
+readings:
+  - title: What is content design?
+    url: https://contentdesign.london/blog/what-is-content-design
+    publisher: Content Design London
+    why: A short explanation from the team around Sarah Richards.
+    checkedOn: 2026-12-26
+  - title: Identify user needs
+    url: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/identify-user-needs/
+    publisher: GOV.UK
+    why: How to write a need, and which "needs" are not needs at all.
+    checkedOn: 2026-12-26
+  - title: How users read on the web
+    url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+    publisher: Nielsen Norman Group
+    why: The classic on scanning, from 1997 and still quoted.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Someone gives you a finished layout with three boxes and asks for texts. What do you ask?
+    a: What does the reader need, so that they can do what? Perhaps three boxes are the wrong form.
+  - q: What belongs in the first sentence of a page?
+    a: The answer to the most frequent question. Reasons and details follow.
+  - q: '"As a citizen I need to know the history of the office, so that …" What do you notice?'
+    a: The sentence cannot be finished. Without a purpose there is no need, and perhaps no page.
+  - q: You have cut a page by half. How do you check if it was too much?
+    a: Give it to someone with three real questions. If an answer is missing or misleading, put it back.
+  - q: An expert insists on every detail. How do you work together?
+    a: "Write side by side: they explain, you write. Move details for the few under a clear heading and do not delete them."
+---
+
+**Content design** starts one step before writing. It does not ask "how do we phrase this?" but **"what does someone need in order to get on, and which form is best for it?"** The answer may be a text. It may also be a table, a calculator, a date, or a page that you delete.
+
+**Content first** means that you do this before the layout is fixed. Whoever draws a page with three boxes and a picture first will find something to put into three boxes.
+
+## Begin with the need
+
+Write a sentence before you write anything else:
+
+**As a** father of a five-year-old **I need to** know if there is a place for her this summer, **so that** I can register her or look for something else.
+
+The third part is the important one. It tells you when the page has done its work. If you cannot finish the sentence, perhaps you do not need the page. "As a citizen I need to know the history of the pool, so that …" So that what?
+
+## Choose the form
+
+<Table caption="The best form is the one with which people have to think least." head={["The person wants to", "Form", "Example"]} rows={[["Know one fact", "The fact, large", "The next free course begins on June 3"], ["Do something", "Numbered steps", "How to register"], ["Compare", "Table", "Three courses with age, day and price"], ["Know what applies to them", "Two questions, one answer", "How old? Can she swim already?"], ["Understand something", "Short text with a picture", "How the lessons work"], ["Nothing", "No page", "Greeting from the mayor"]]} />
+
+## Build the page to be scanned
+
+People do not read web pages from beginning to end. They search. In studies they take in only a part of the words, often about a quarter. So build it for searching:
+
+- **The answer first.** Then the reasons, then the details. Newspapers call this the inverted pyramid.
+- **Headings that say something.** "From five years, by arrangement" and not "General information".
+- **One thought per paragraph.** The first sentence carries it.
+- **Short sentences.** If one has more than about 25 words, divide it.
+- **Lists for things that belong together**, but not for everything.
+- **Words that people search with.** They type in "swimming lessons children" and not "aquatic education".
+
+## Cutting by half
+
+Cutting is not a matter of deleting adjectives. Go from large to small:
+
+1. **Whole topics.** Does it belong to this need? If not, it moves or goes.
+2. **Repetition.** The same thing in the introduction, the text and the summary.
+3. **The run-up.** Most texts begin in the second paragraph. Delete the first.
+4. **Sentences.** "It should be noted that registration is required" becomes "Please register".
+5. **Check.** Give the short version to someone, with three questions. If an answer is missing, you have cut too much.
+
+Work with those who know the subject. Sit next to each other: they explain, you write, and both look at the same sentence. This saves weeks of comments by email, and both of you learn something. This is called **pair writing**.
+
+## When cutting is wrong
+
+Some people need the details: the exception, the paragraph of the law, the exact dose. Do not delete them. Put them where these people will find them, under a clear heading.
+
+Cutting is dishonest if it conceals something unpleasant. "From five years" without "by arrangement" will fit nicely, and will produce a disappointed child.
+
+And with subjects that people have to understand, such as a diagnosis, half a sentence more can be a kindness.
