@@ -1,0 +1,312 @@
+---
+id: "5.3"
+title: Choose opportunities
+module: 5
+order: 3
+minutes: 38
+topics:
+  - opportunity-solution-trees
+  - prioritizing-opportunities
+summary: Connect a goal, the needs of people and your ideas in one picture, and choose a need before you choose a feature.
+objectives:
+  - Build an opportunity solution tree from research
+  - Tell an opportunity from a disguised solution
+  - Compare opportunities and choose one with a reason
+situation: |-
+  Your team has a backlog with 143 entries. Every week you choose the next one. The criterion is, roughly speaking, who has asked about it most recently.
+
+  In the past quarter you built a dark mode, an export, a new icon, and a shorter form. Everything works. The goal for the quarter was: more dog owners book a second walk with a dog walker. It has not moved at all.
+
+  "We have to work faster," says somebody.
+
+  You take a sheet of paper and write the goal at the top. Then you try to draw a line from each of the four features up to the goal. With the shorter form, you succeed after some thought. With the other three, the pen stays in the air.
+firstTry:
+  component: Sort
+  title: Need or solution?
+  intro: Entries from the backlog of the fictional dog walking service. Which of them describe a need of the owners, and which are already an answer?
+  data:
+    groups:
+      - id: need
+        label: A need, problem or wish of a person
+      - id: sol
+        label: A solution
+    cards:
+      - id: n1
+        text: '"I do not know if my dog was afraid"'
+        answer:
+          - need
+        why: A worry in a real moment. It could be solved in many ways.
+      - id: s1
+        text: Photo during the walk
+        answer:
+          - sol
+        why: "One possible answer to the worry. There are others: a short call, the same person each time."
+      - id: s2
+        text: Owners need a chat
+        answer:
+          - sol
+        why: It says "need" and is a function all the same. Ask what they want to say to the walker.
+      - id: n2
+        text: '"Someone different comes every time"'
+        answer:
+          - need
+        why: You can hear why a second booking does not happen.
+      - id: n3
+        text: '"I feel guilty for going to work"'
+        answer:
+          - need
+        why: Unexpected and important. A need does not have to be practical.
+      - id: s3
+        text: Dark mode
+        answer:
+          - sol
+        why: A solution without a need behind it. Perhaps there is one, but nobody has written it down.
+      - id: n4
+        text: '"In the morning I cannot find anyone for the same day"'
+        answer:
+          - need
+        why: A situation, a time and an obstacle.
+    debrief: If there is only one way of fulfilling a "need", it is a solution. That is the quickest test. For a real need, you can think of at least three.
+case:
+  company: Texthelp and three regions with three wishes
+  story: |-
+    Texthelp makes software that helps people read and write. Tali Melchior heads product management for the Nordic countries. In 2023 she introduced opportunity trees there, one for each product.
+
+    It was not easy. She says that there is no single way to draw such a tree. Sometimes the team started at the bottom, with a solution: two icons in the product were confused, so "new icons" was in the plan. Only then did they look for the need above it, and found others that belonged to the same branch.
+
+    Then stakeholders in three regions wanted improvements at the same time, each for their own market. The team showed them the tree, with every request attached to a business goal.
+  question: What changes in such a discussion when all three can see the same picture?
+  takeaway: |-
+    The question is no longer "Sweden or Denmark?" but "Which goal first: keep existing customers or win new ones?". Everyone could agree on one goal and the features belonging to it, with the promise that the other goal would follow.
+
+    It is also useful to know what did *not* work. The team does not maintain all its trees. They take them out when a big decision has to be made. And for one new product with a fixed scope, the tree was simply too early. A tool that you put away is not a failure.
+  caveat: The story appears on the website of the person who invented the method, so expect a friendly view. It reports an agreement, not a change in business results.
+  sources:
+    - title: "Product in Practice: Introducing Opportunity Solution Trees at Texthelp, Product Talk"
+      url: https://www.producttalk.org/introducing-opportunity-solution-trees/
+      checkedOn: 2026-12-26
+practice:
+  - component: Canvas
+    title: Build a tree and choose a branch
+    intro: Fictional practice data. A swimming school for adults wants more people who take the first course to continue with the second one. Today, 3 out of 10 do.
+    data:
+      task: |-
+        Build the tree. Write opportunities in the words of the participants, and link each one to a card. Then choose one, find three solutions for it and one small test.
+
+        Careful: two of the cards contain solutions in the shape of a wish.
+      layout: tree
+      evidence:
+        - id: k1
+          text: '"In the last lesson I could do six meters. I thought, so was that it?"'
+        - id: k2
+          text: '"The new course is on Thursdays. I only have time on Tuesdays. I had arranged my whole life around it."'
+        - id: k3
+          text: '"You should make an app with videos."'
+        - id: k4
+          text: '"The others were all faster. I did not want to be the last again."'
+        - id: k5
+          text: '"Nobody told me what comes next. I found the second course by chance on a notice."'
+        - id: k6
+          text: '"With Ilka I was not afraid. The second course is with someone else."'
+        - id: k7
+          text: '"A discount would be nice."'
+        - id: k8
+          text: 5 of 9 people have not gone swimming since the course.
+      sections:
+        - id: goal
+          label: Outcome
+          hint: What do more people do, from what to what?
+          min: 1
+        - id: trust
+          label: Opportunity A
+          hint: As a quote. Link the card.
+          under: goal
+          min: 1
+        - id: next
+          label: Opportunity B
+          hint: As a quote. Link the card.
+          under: goal
+          min: 1
+        - id: time
+          label: Opportunity C
+          hint: As a quote. Link the card.
+          under: goal
+          min: 1
+        - id: pick
+          label: My choice, and why
+          hint: How many, how important, how badly solved?
+          under: goal
+          min: 1
+        - id: sols
+          label: Three solutions for it
+          hint: Different in principle
+          under: pick
+          min: 3
+        - id: test
+          label: A small test
+          hint: This week, without building anything
+          under: sols
+          min: 1
+      rubric:
+        - Does the outcome name a behavior with a starting value?
+        - Do the opportunities sound like people and not like a plan?
+        - Did you look for the need behind "app with videos" and "discount", or leave them out?
+        - Do you compare the opportunities before you choose?
+        - Do all three solutions answer the chosen opportunity?
+      example:
+        - label: Outcome
+          notes:
+            - "More participants continue with course 2: from 3 to 5 out of 10."
+        - label: Opportunity A
+          notes:
+            - '"With Ilka I was not afraid." Afraid of starting again with a stranger. (cards 4 and 6)'
+        - label: Opportunity B
+          notes:
+            - '"So was that it?" Does not see that they have made progress, or what comes next. (cards 1 and 5)'
+        - label: Opportunity C
+          notes:
+            - '"I only have time on Tuesdays." The rhythm breaks off. (card 2)'
+        - label: My choice, and why
+          notes:
+            - B. It concerns everybody at the end of the course, and nobody solves it today. A matters a lot too, but the school has only two teachers.
+        - label: Three solutions
+          notes:
+            - In the second to last lesson Ilka tells each person what they can do now and what comes next
+            - The last lesson is already the first one of course 2, with the new teacher
+            - A swimming evening for everyone between the courses
+        - label: A small test
+          notes:
+            - In the course that ends next week, Ilka talks to each person for two minutes. Count how many sign up. Compare with 3 out of 10.
+      exampleWhy: 'The discount was left out: nobody said that the price was the reason. Behind the "app with videos" there may be the wish to practice alone. This would be a fourth opportunity, connected with card 8. The test costs 20 minutes and no technology.'
+projectStep:
+  prompt: |-
+    Build the opportunity tree for your project. The goal comes from your success criteria. The opportunities come from your insights. Your three directions from 5.1 and 5.2 hang below them.
+
+    You may find that two directions belong to different needs. Then you now know why you could not compare them.
+  artifact:
+    type: tree
+    title: Opportunity tree
+  buildsOn:
+    - "3.5"
+    - "4.5"
+    - "5.1"
+  fields:
+    - id: outcome
+      label: Outcome
+      rows: 2
+    - id: opportunities
+      label: Opportunities
+      hint: Three to five, as quotes, with the person who said it
+      rows: 4
+    - id: which-one-i-choose-and-why
+      label: Which one I choose, and why
+      hint: How many, how important, how badly solved, does it suit us?
+      rows: 4
+    - id: solutions-for-it
+      label: Solutions for it
+      hint: Your direction, and at least two more
+      rows: 4
+    - id: what-hangs-in-the-air
+      label: What hangs in the air
+      hint: An idea without a line to the goal
+      rows: 2
+  rubric:
+    - Do the opportunities come from the interviews?
+    - Would there be several solutions for each of them?
+    - Did you compare them with reasons and not by feeling?
+    - Are there three solutions for the chosen opportunity?
+  example: |-
+    **Outcome (Leftovers).** More households still cook with the app after a month. Today about one in eight is active.
+
+    **Opportunities.** "At half past five I have five minutes before somebody cries." (Marta) "It just doesn't fit the day any more." (Marta, similar: Jonas, Aylin) "Brown spots: is it still okay?" (Piet) "You trust it once and stand there without eggs." (Aylin)
+
+    **Choice.** The five minutes at half past five. It happens every day, four of five describe it, and today a search engine solves it better than we do.
+
+    **Solutions.** Enter three things. One suggestion at 17:00, without being asked. One basic recipe for each kind of vegetable, on a card at the fridge.
+
+    **In the air.** Scanner improvements. They belong to the list, and the list does not lead to this goal.
+  exampleWhy: The opportunity contains a time and a feeling. The card at the fridge is a serious competitor to the app, and that is good. "In the air" names the most expensive project of the company in a factual way.
+fieldTask:
+  prompt: Take the last update of an app you use and read what is new. Guess which need each new feature answers. Which of them hang in the air?
+  minutes: 15
+videos:
+  - id: y7hfQ1V1N3M
+    title: What is an opportunity solution tree?
+    channel: Product Talk
+    minutes: 1.2
+    why: Teresa Torres explains the tree in a little over a minute.
+    watchFor: What does she say about the level between the goal and the solutions?
+    checkedOn: 2026-12-26
+  - id: Wh3LAGlS_aA
+    title: Teresa Torres on Why Opportunity Mapping Is So Hard
+    channel: Product Talk
+    minutes: 5.1
+    why: Why it is hard to map opportunities, even for teams with practice.
+    watchFor: Which of the difficulties did you have in the exercise?
+    checkedOn: 2026-12-26
+readings:
+  - title: Opportunity solution trees
+    url: https://www.producttalk.org/opportunity-solution-trees/
+    publisher: Product Talk
+    why: The complete description by the inventor of the method.
+    checkedOn: 2026-12-26
+  - title: Prioritize opportunities, not solutions
+    url: https://www.producttalk.org/prioritize-opportunities/
+    publisher: Product Talk
+    why: Deepens the step that most teams skip.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Four features were finished and the goal has not moved. How do you look for the reason?
+    a: Draw a line from each feature through a need to the goal. Where there is no line, it could not have moved it.
+  - q: 'The backlog says: "Users need a chat." Is this an opportunity?'
+    a: No, a solution. Ask what they want to say to whom, and at which moment. If only one answer is possible, it is not a need.
+  - q: You have five needs and twenty ideas. What do you compare first?
+    a: "The needs: how many, how important, how badly solved today, does it suit us? Then look for ideas for one of them."
+  - q: You have only one solution for the chosen opportunity. What is the risk?
+    a: You only ask "yes or no?" and will say yes. Find two more, so that you can compare.
+  - q: A manager brings a finished feature. How does the tree help?
+    a: Look for its place together. Which need does it answer, and is this need on the way to the goal? Often a better answer appears.
+---
+
+An **opportunity solution tree** is a picture that connects what you want to achieve with what you build. It comes from Teresa Torres. It has four levels.
+
+<Fig caption="The tree for the dog walking service. The marked branch was chosen first. The other branches are not thrown away, they wait.">
+<svg viewBox="0 0 560 300" role="img" aria-label="Tree with four levels. Outcome: more owners book a second walk. Opportunities: I do not know how my dog was, someone different comes every time, nobody free on the same day. Under the second: solutions such as ask for the same walker, get to know each other first, and small teams. At the bottom: tests."><g class="f-line"><path d="M280 44 V64 M95 64 H465 M95 64 V80 M280 64 V80 M465 64 V80 M280 128 V148 M95 148 H465 M95 148 V164 M280 148 V164 M465 148 V164 M280 208 V244"/></g><g class="f-fill"><rect x="150" y="10" width="260" height="34"/><rect x="10" y="80" width="170" height="48"/><rect x="380" y="80" width="170" height="48"/><rect x="10" y="164" width="170" height="44"/><rect x="195" y="164" width="170" height="44"/><rect x="380" y="164" width="170" height="44"/><rect x="170" y="244" width="220" height="44"/></g><rect x="195" y="80" width="170" height="48" class="f-hot"/><text x="162" y="32">More owners book a second walk</text><text x="20" y="101">"I don't know how</text><text x="20" y="119">my dog was"</text><text x="205" y="101">"Someone different</text><text x="205" y="119">comes every time"</text><text x="390" y="101">"Nobody is free</text><text x="390" y="119">on the same day"</text><text x="20" y="191">Same walker again</text><text x="205" y="191">Meet before booking</text><text x="390" y="191">A team of three</text><text x="180" y="263">Test: ask 10 owners after</text><text x="180" y="281">walk 1 to book the same person</text></svg>
+</Fig>
+
+1. **Outcome.** One goal at the top, from lesson 2.4. A behavior, not a feature.
+2. **Opportunities.** Needs, problems and wishes that stand in the way of the goal. They come from interviews, not from a workshop with colleagues.
+3. **Solutions.** Ideas that answer *one* opportunity.
+4. **Tests.** Small experiments that show if a solution will work. More on this in lesson 5.5.
+
+The lines are the point. For every feature you can ask: which need does it answer, and does this need lead to the goal? Dark mode hangs in the air. It may still be a good idea, but not for this goal.
+
+## Finding and arranging opportunities
+
+An **opportunity** is something that a person would say. Write it like a quote: "I do not know if my dog was afraid." If it sounds like a line from a plan ("improve communication"), go back to your notes.
+
+Big opportunities must be divided. "I do not trust the walker" is too big to solve. What does it consist of? *I do not know them. I do not know what happens on the way. I do not know what they do if something goes wrong.* Divide until you can solve one of them within a few weeks.
+
+A good way to arrange them is by the steps of the journey from lesson 4.3: before booking, during the walk, afterwards. Then nothing overlaps.
+
+## Choosing an opportunity
+
+First choose a **need**, and only then a solution. If you compare features directly, you compare apples with bicycles. If you compare needs, you ask: what bothers people most on the way to our goal?
+
+<Table caption="Four questions for comparing. You do not need numbers with decimals. 'More' and 'less' are enough." head={["Question", "Ask yourself", "Here"]} rows={[["How many, how often?", "For whom does it happen, and at which moment?", "Someone different: with almost every second booking"], ["How much does it matter?", "What did it make people do?", "3 of 8 did not book again"], ["How badly is it solved today?", "What do they use now?", "They write to the walker privately and pass us by"], ["Does it suit us?", "Can we do it, does it fit the strategy?", "Yes. We know who walked with whom"]]} />
+
+Compare the branches on the same level with each other. Then go down one level and compare again. After two or three steps you arrive at something small and important.
+
+Then collect at least **three** solutions for this one opportunity. With only one, the question is "yes or no?", and the answer is always yes. With three, the question is "which one?".
+
+## The tree is alive
+
+You change it after each conversation. Branches grow, others die. An hour every two weeks is enough. If the tree looks the same after three months, you have not learned anything.
+
+It is also a tool for difficult conversations. If a manager arrives with a feature, look for its place in the tree together. Often you find the need behind it, and sometimes a better answer.
+
+## When not to use it
+
+If the task is fixed, for example because of a law or a contract, a tree brings little. There is nothing to choose.
+
+Do not build one without interviews. You will get a beautifully arranged collection of guesses. And do not aim for completeness. A tree with 80 opportunities is a backlog in a new shape. Work out the branch you are working on, and leave the rest rough.

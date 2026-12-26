@@ -1,0 +1,308 @@
+---
+id: "5.5"
+title: Test risky assumptions
+module: 5
+order: 5
+minutes: 38
+topics:
+  - assumption-mapping
+  - risk-identification
+  - managing-risk
+summary: Find the assumption that could sink your idea, and test it with the smallest thing that gives an answer.
+objectives:
+  - List the assumptions behind an idea
+  - Place them by importance and evidence
+  - Design a cheap test with a result that could stop you
+  - Choose what to do about a risk that remains
+situation: |-
+  You are designing a service for a small town: pensioners cook lunch for schoolchildren whose parents work. Everyone is enthusiastic. The mayor has agreed. The logo is ready. A web developer is building the booking system, and it will take ten weeks.
+
+  At night you cannot sleep, and you ask yourself some questions. Will the parents trust strangers with their children? Do enough pensioners want to cook, every Tuesday, even in November? What happens with an allergy? Who is liable?
+
+  In the morning you look at the plan. In week eleven, when the booking system is finished, you will find out whether anybody comes.
+
+  You have ten weeks and four questions that nobody has asked. Which one first?
+firstTry:
+  component: Decide
+  title: Ten weeks until the answer
+  intro: Which question do you take on this week?
+  data:
+    scenes:
+      - id: a
+        text: You can only do one of these things until Friday.
+        choices:
+          - text: Test whether the booking form is easy to use.
+            verdict: weak
+            feedback: That is comfortable, because you know how it is done. But a form for a service that nobody trusts can be as easy as you like.
+          - text: Ask five parents to send their child to a real pensioner next Tuesday.
+            verdict: strong
+            feedback: This is where the idea can fail. Whoever says "nice idea, but no" has given you a better answer than ten weeks of building. And you will hear why.
+          - text: Ask 100 parents in a survey if they would use such a service.
+            verdict: partial
+            feedback: They will like the idea, and you know what "would" is worth. It is a different thing to really hand over your child.
+          - text: Clarify the liability with a lawyer.
+            verdict: weak
+            feedback: Important, and it must happen before the start. But if parents do not trust anyone, you will not need the answer.
+    debrief: Look for the question whose answer could end the project. It is usually the least pleasant one. That is why nobody has asked it.
+case:
+  company: "Zappos: buying shoes in order to sell them"
+  story: |-
+    In 1999 Nick Swinmurn was looking for a certain pair of boots and could not find them in any shop at the mall. He thought about selling shoes online. The big doubt was obvious: who buys shoes without trying them on?
+
+    He had no warehouse and no contracts. So he went to a shoe store in Sunnyvale, California, and made an offer. He would take photos of its shoes and put them on a website. If someone ordered a pair, he would come back and buy it at the full price.
+
+    The store agreed. A few orders came in.
+  question: He earned nothing with this. What exactly had he tested, and what had he not?
+  takeaway: |-
+    He tested the riskiest assumption: strangers will order shoes over the internet. For this he did not need a warehouse, or any profit. The work by hand and the lost money were the price of the answer.
+
+    He had not tested whether there was a business in it, or what would happen with returns. When he looked for money, investors told him that nobody would buy shoes without trying them on. He could now say that some already had. He added a second fact: 5 percent of all shoes in the country were already sold by mail order. One small test and one number from data that already existed.
+  caveat: He tells the story himself, 13 years later, in a few sentences. "A few orders" is all we know about the result.
+  sources:
+    - title: "Nick Swinmurn: Zappos' silent founder, Fortune"
+      url: https://fortune.com/2012/09/05/nick-swinmurn-zappos-silent-founder/
+      checkedOn: 2026-12-26
+practice:
+  - component: Score
+    title: Map the assumptions
+    intro: "Rate the assumptions behind the lunch project. Importance: how bad would it be if it were wrong? Evidence: what do we really know?"
+    data:
+      formula: risk
+      criteria:
+        - id: importance
+          label: Importance
+          hint: "5 means: without it, the project is dead"
+          min: 1
+          max: 5
+        - id: evidence
+          label: Evidence
+          hint: "5 means: people have already done it"
+          min: 1
+          max: 5
+      items:
+        - id: trust
+          text: Parents let their children eat with people they do not know
+          note: 'At the presentation many parents nodded. One asked: "Who checks these people?"'
+          why: Nodding is not evidence, and the question was a warning. If this is wrong, nothing else matters.
+          expert:
+            importance: 5
+            evidence: 1
+        - id: cook
+          text: Ten pensioners will cook every week until summer
+          note: 17 signed a list at the summer party. In a similar project in the next town, half had stopped by November.
+          why: A signature at a party costs nothing. The next town is real evidence, and it points in the other direction.
+          expert:
+            importance: 5
+            evidence: 2
+        - id: need
+          text: Many children are alone at noon
+          note: "The school counted: 64 of 210 children."
+          why: Important and proven. You can build on it, and you do not need to ask again.
+          expert:
+            importance: 5
+            evidence: 5
+        - id: form
+          text: Pensioners can handle an online booking system
+          note: Nobody has asked. Most of them have a phone.
+          why: Unproven, but not decisive. It would also work with a telephone and a paper list.
+          expert:
+            importance: 2
+            evidence: 2
+        - id: name
+          text: People like the name "Table Friends"
+          note: The mayor finds it very nice.
+          why: You could change it tomorrow. A lot of time will be spent on it anyway, because everyone has an opinion.
+          expert:
+            importance: 1
+            evidence: 1
+        - id: law
+          text: Private kitchens may be used for this
+          note: 'A call to the authority: "In principle yes, with conditions." No more is known.'
+          why: If the conditions are strict, the project will need a different place. A second call with precise questions costs an hour.
+          expert:
+            importance: 4
+            evidence: 2
+      pick:
+        ask: Which assumption do you test first?
+        count: 1
+        best:
+          - trust
+        feedback: Trust. If parents say no, you need neither pensioners nor permission. The second would be the pensioners, whose list from the party is worth less than it looks.
+      debrief: The booking system, on which ten weeks are being spent, answers a question in the lower half of the map. That is typical. We like to build what we know how to build.
+  - component: Write
+    title: Design the cheapest test
+    intro: You have one week and 50 euros. Test the assumption about trust.
+    data:
+      task: Write down the test so that a colleague could carry it out. Fix the result in advance.
+      fields:
+        - id: the-assumption-so-precise-th
+          label: The assumption, so precise that it could be wrong
+          rows: 2
+        - id: what-i-do
+          label: What I do
+          rows: 4
+          hint: Who, where, when, how many. No software.
+        - id: we-go-on-if-we-stop-if
+          label: We go on if …, we stop if …
+          rows: 3
+        - id: what-could-go-wrong-for-the
+          label: What could go wrong for the people involved, and how I prevent it
+          rows: 3
+        - id: if-it-succeeds-what-do-we-st
+          label: If it succeeds, what do we still not know?
+          rows: 2
+      rubric:
+        - Does the test ask people to do something and not only to give an opinion?
+        - Could the result make you stop?
+        - Would it be over in a week and without programming?
+        - Is it honest and safe for children, parents and pensioners?
+      example: |-
+        **Assumption.** At least 4 of 10 parents whose child is alone at noon will send it to a pensioner whom they have met once.
+
+        **What.** On Wednesday after school I speak to ten of these parents. I offer them a real lunch next Tuesday in the school kitchen, with Vera and Joachim, who are both known at the school, and a teacher in the room. On Monday they can meet the two over coffee. They have to sign up with a name and allergies.
+
+        **On / stop.** 4 or more children come on Tuesday: we go on. 0 or 1: we stop the booking system and ask what they are missing. 2 or 3: we talk to everyone who said yes and did not come.
+
+        **Protection.** Never alone with a child. No child with a severe allergy in the first round. We tell parents that this is a trial.
+
+        **Not known.** Whether they would also trust strangers who are not known at the school, and a private kitchen.
+      exampleWhy: The number that counts is not who signs up, but who comes. The test is a little too easy because of the well-known pensioners, and the last line says so. Stopping the booking system is a real consequence.
+projectStep:
+  prompt: |-
+    This is the last step in Module 5: decide on a bet. Write down the assumptions behind your chosen solution, find the most dangerous one and plan a test for it.
+
+    In lesson 9.3 you will build a prototype for this. Now you decide which question it has to answer.
+  artifact:
+    type: bet
+    title: The bet and its test
+  buildsOn:
+    - "5.3"
+    - "5.4"
+  fields:
+    - id: my-bet-in-one-sentence
+      label: My bet in one sentence
+      hint: We believe that … will …, because …
+      rows: 2
+    - id: five-assumptions
+      label: Five assumptions
+      hint: With importance and evidence, 1 to 5 each
+      rows: 5
+    - id: the-most-dangerous-one-and-t
+      label: The most dangerous one, and the cheapest test
+      rows: 4
+    - id: we-go-on-if-we-stop-if
+      label: We go on if …, we stop if …
+      rows: 2
+    - id: two-other-risks-and-what-i-d
+      label: Two other risks, and what I do about them
+      hint: Avoid, reduce, pass on or accept. With a sign that shows it.
+      rows: 4
+  rubric:
+    - Is there at least one assumption that you do not like?
+    - Is the evidence based on what people have done?
+    - Is there a result after which you would stop?
+    - Does each risk have a sign by which you would notice it?
+  example: |-
+    **Bet (Paid).** We believe that freelancers will write to late clients sooner if a short message in their own tone is ready on the right day, because starting is the hardest part.
+
+    **Assumptions.** They send a prepared text without rewriting it completely (5/1). Clients react to it no worse than before (5/2). Our bank data is good enough for the right day (4/2). People notice our hint (3/2). A second language is needed (2/4).
+
+    **Most dangerous.** That they send it. *Test:* for a week I write the message by hand for eight people with a late invoice and send it to them by email. How many do they pass on, and what do they change?
+
+    **On / stop.** 5 of 8 pass it on within two days: on. 2 or fewer: stop, and ask what was wrong with it.
+
+    **Risks.** *Reminder for a paid invoice:* reduce it by showing when the bank was last checked. Sign: a complaint from a client. *Legal wording:* avoid it, no fees and no threats in the text.
+  exampleWhy: The test runs without a single line of code, using email. What people change in the text is almost more valuable than the number. The most awkward assumption, that they might not send it even then, comes first.
+fieldTask:
+  prompt: Do a pre-mortem for something of your own, such as a trip, a move or an application. It went wrong. Write down five reasons. Choose one and do something about it today.
+  minutes: 15
+videos:
+  - id: PyCvsBrKO4w
+    title: Precoil - How to Get Started with Assumptions Mapping
+    channel: David J Bland
+    minutes: 6.8
+    why: David Bland, who made the method well known, shows how to begin.
+    watchFor: Which question does he use to bring assumptions to light?
+    checkedOn: 2026-12-26
+readings:
+  - title: "Assumption testing: everything you need to know"
+    url: https://www.producttalk.org/assumption-testing/
+    publisher: Product Talk
+    why: Many examples of tests that take a day and not a month.
+    checkedOn: 2026-12-26
+  - title: The four big risks
+    url: https://www.svpg.com/four-big-risks/
+    publisher: Silicon Valley Product Group
+    why: The source of the four kinds of questions, in a short text.
+    checkedOn: 2026-12-26
+  - title: Pre-mortem
+    url: https://www.atlassian.com/team-playbook/plays/pre-mortem
+    publisher: Atlassian Team Playbook
+    why: A complete guide for doing the exercise with a team.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: You have ten assumptions about an idea. Which one do you test first?
+    a: The one that is important and has little evidence. If there are several, the one whose failure makes the others pointless.
+  - q: Your test has no result that would make you stop. What is it?
+    a: A demonstration. Before you start, write down at which result you go on and at which you stop.
+  - q: 17 people signed up at a party. How strong is this evidence?
+    a: Weak. It cost them nothing. Ask for something that costs time or effort, and count who does it.
+  - q: The team is building for ten weeks before the first customer sees it. What do you ask?
+    a: What would have to be true for this to work, and how could we find out about the riskiest part this week, by hand?
+  - q: A risk cannot be removed. What are your options?
+    a: Avoid, reduce, pass on or knowingly accept. In any case name a sign and a person who watches for it.
+---
+
+Every idea rests on assumptions. Most of them are right. One or two are wrong and can bring down everything. **Assumption mapping** helps you to find these before you pay for them.
+
+## Bring the assumptions to light
+
+Take your idea and finish the sentence, "For this to work, it must be true that …" at least ten times. Four kinds of questions make sure that you do not forget a whole area:
+
+- **Do people want it?** Parents want their children to be looked after by pensioners.
+- **Can they use it?** The pensioners can manage the booking system.
+- **Can we build it?** We find ten kitchens that are allowed to do this.
+- **Is it good for the business, or the town?** The costs per lunch stay under four euros.
+
+Add a fifth: **Should we do it at all?** Who could be harmed? You will find more on this in lesson 10.5.
+
+Write each one so precisely that it could be wrong. "Parents find it good" is always a bit true. "At least three of ten parents send their child once a week" can fail.
+
+## Put them on the map
+
+Two questions decide where each assumption belongs: **How bad is it if it is wrong?** And **how much evidence do we have?**
+
+<Quad caption="Test first what is important and unproven. Everything else can wait." x={["Little evidence", "Much evidence"]} y={["Important", "Less important"]} cells={[["Test first", "Parents trust strangers with their children"], ["Use it", "Many parents work until four (school data)"], ["Keep an eye on it", "People like the name"], ["Leave it", "There is an oven in every kitchen"]]} hot={0} />
+
+Be strict with evidence. "The mayor thinks so" is not evidence, nor is "everybody says so". Evidence is something that people have done.
+
+If the upper left corner is empty, you have not been honest. If it is full, choose the one that brings down the others when it falls.
+
+## The cheapest test
+
+You do not test the idea, but **one assumption**. Ask: what is the smallest thing after which we would know more?
+
+<Table caption="From cheap to expensive. Start as far up as the question allows." head={["Test", "You find out", "Example"]} rows={[["Look at data", "Does it already happen?", "How many children go home alone at noon?"], ["Offer without a product", "Does anyone take it up?", "A notice at school with a phone number"], ["Do it by hand", "Does it work in real life?", "One pensioner, three children, one Tuesday"], ["Prototype", "Do people understand it?", "Booking on paper"], ["Small launch", "Does it last?", "One school, six weeks"]]} />
+
+Write down the result **beforehand**: "We go on if at least three of ten parents agree. If it is one or none, we stop and talk to them about what is missing." If no result would make you stop, it is not a test. It is a demonstration.
+
+## Other risks, and what you can do about them
+
+**Identifying risks** goes further than assumptions about users. A good exercise is the **pre-mortem**. Say to the team: "It is a year from now. The project has failed miserably. Everybody writes down why." It is allowed to be gloomy, so people say things that they would otherwise only say in the kitchen.
+
+For each serious risk you have four options:
+
+1. **Avoid it.** Do not offer lunch for children with severe allergies, for now.
+2. **Reduce it.** Two adults are present at all times.
+3. **Pass it on.** Insurance, or a partner who has experience.
+4. **Accept it,** knowingly. Somebody will cancel at short notice. We will order pizza.
+
+For each one, add a name and a sign that shows it is happening: "If two of ten pensioners cancel within a month, Vera calls the others." This is what **managing risk** means: not fear, but a plan with a name.
+
+## When not to test
+
+If an idea is cheap and easy to take back, just try it for real. Testing a different heading for two weeks costs more than changing it.
+
+Do not test what is known, or what is right in any case. You do not have to prove that children need to be safe.
+
+And do not test on people who could be harmed or who do not know about it. An offer with a phone number is honest if you say, when someone calls, that you are still finding out. Collecting money for something that does not exist is not a test.

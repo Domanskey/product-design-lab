@@ -175,7 +175,7 @@ export type Exercise = z.infer<typeof exercise>;
 export type DataOf<C extends Exercise['component']> = Extract<Exercise, { component: C }>['data'];
 
 // ---------- Lesson ----------
-const verb = /^(Choose|Write|Explain|Tell|Spot|Run|Plan|Decide|Turn|Map|Build|Sort|Score|Rank|Pick|Use|Ask|Find|Judge|Separate|Settle|Design|Draw|Set|Read|Rewrite|Cut|Compare|Name|Break|Calculate|Test|Check|Give|Fix|Group|Tag|Trace|Match|Defend|Connect|Link|Frame|Define|Estimate|Interpret|Diagnose|Repair|List|Arrange|Label|Adapt|Negotiate|Specify|Describe|Track|Identify|Combine|Order|Moderate|Measure|Recognize|Shape|Structure|Tune|State|Prepare|Lead|Make|Remove|Critique|Reduce|Observe|Place|Replace|Show|Stop|Keep|Argue|Extract|Set up|Create|Organize|Predict|Brief)\b/;
+const verb = /^(Choose|Write|Explain|Tell|Spot|Run|Plan|Decide|Turn|Map|Build|Sort|Score|Rank|Pick|Use|Ask|Find|Judge|Separate|Settle|Design|Draw|Set|Read|Rewrite|Cut|Compare|Name|Break|Calculate|Test|Check|Give|Fix|Group|Tag|Trace|Match|Defend|Connect|Link|Frame|Define|Estimate|Interpret|Diagnose|Repair|List|Arrange|Label|Adapt|Negotiate|Specify|Describe|Track|Identify|Combine|Order|Moderate|Measure|Recognize|Shape|Structure|Tune|State|Prepare|Lead|Make|Remove|Critique|Reduce|Observe|Place|Replace|Show|Stop|Keep|Argue|Extract|Set up|Sketch|Create|Organize|Predict|Brief)\b/;
 export const lesson = z.object({
   id: z.string().regex(/^\d+\.\d+$/),
   title: text,

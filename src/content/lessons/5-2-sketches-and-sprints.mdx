@@ -1,0 +1,276 @@
+---
+id: "5.2"
+title: Sketches and sprints
+module: 5
+order: 2
+minutes: 41
+topics:
+  - sketching
+  - design-workshops--sprints
+summary: Think with a pen, and plan a workshop that ends with a decision and not only with notes.
+objectives:
+  - Sketch eight variants of a screen in eight minutes
+  - Make a sketch that another person understands without you
+  - Plan a one-day workshop with a clear result
+  - Decide if a five-day sprint is worth it
+situation: |-
+  Two designers get the same task on Monday: a screen on which volunteers can swap their shifts.
+
+  Noemi opens her design tool. She chooses a font, sets up a grid and builds a nice calendar. On Wednesday she shows it. It looks finished. "Great," says everybody. Somebody would like the button to be greener.
+
+  Rafa has a piece of paper with him. There are six small boxes on it, crooked, with a pen that was running dry. "In this one you ask the group. In that one you offer your shift. And here nobody has to do anything, because the coordinator does it."
+
+  The room gets loud. "Wait, why do people swap at all?" At the end of the meeting nobody talks about green. Who has got further?
+firstTry:
+  component: Decide
+  title: What do you show?
+  intro: You have a first idea for the shift swap and a meeting in one hour. How do you show it?
+  data:
+    scenes:
+      - id: a
+        text: You want to know if the direction is right.
+        choices:
+          - text: Build one screen in the design tool, as neatly as you can in an hour.
+            verdict: weak
+            feedback: 'People will comment on what they see: colors, spacing, words. A finished look says "it has been decided". The direction will not be discussed.'
+          - text: Draw three different ways of swapping, by hand, three boxes each.
+            verdict: strong
+            feedback: You show that it is still open. Three options invite people to compare. Two of them may be wrong. That cost you ten minutes each.
+          - text: Describe the idea in words.
+            verdict: partial
+            feedback: Fast. But everyone sees a different picture in their head and agrees with their own.
+          - text: Wait until next week, when you have something good to show.
+            verdict: weak
+            feedback: You save yourself an awkward moment and lose a week in which you might be going the wrong way.
+    debrief: The more finished something looks, the smaller the feedback will be. If you need big questions, show rough work.
+case:
+  company: Blue Bottle Coffee sells coffee online
+  story: |-
+    Blue Bottle Coffee is a roaster from California with its own cafés. The company wanted to sell coffee through its website and ran a sprint with the designers of Google Ventures.
+
+    Coffee sellers usually sort by origin: Kenya, Colombia, Ethiopia. This is how experts talk. After one week there were prototypes, and customers had tried them. The tests led the team to something else. Very few people know what a coffee from Kenya will taste like.
+
+    But everybody knows one thing about their coffee: how they make it at home. So the shop asked for that. Machine, filter or espresso pot? The answer narrows down the choice to coffees that are likely to taste good.
+  question: The experts at the company had known about brewing methods for years. Why did it take five days and strangers to put the question first?
+  takeaway: |-
+    Because experts no longer notice what they know. For them, "Kenya" is a taste. For the customer it is a country on a map. In a meeting everybody would have agreed on sorting by region, since all other shops do it.
+
+    The sprint forced them to put something in front of real customers on Friday, before anybody had written a line of code. A week is a lot of time for seven people. Compared with months of building the wrong shop, it is little.
+  caveat: One of the designers involved tells the story, and the article does not mention sales figures. We know what the team learned, not how much it was worth.
+  sources:
+    - title: The secrets of Google's five-day design sprint, Creative Bloq
+      url: https://www.creativebloq.com/business/secrets-googles-five-day-design-sprint-61621009
+      checkedOn: 2026-12-26
+practice:
+  - component: FieldTask
+    title: Crazy 8s on paper
+    intro: Take a real sheet of paper and a thick pen. A thick pen stops you from drawing details.
+    data:
+      task: "**The task:** volunteers at a food bank need to swap shifts when something comes up. Today they write in a group chat with 60 people, and nobody feels responsible. Draw eight different ways to solve this."
+      minutes: 15
+      timer:
+        rounds: 8
+        seconds: 60
+      steps:
+        - Fold the sheet three times, so that you have eight fields.
+        - Start the timer. One minute per field, one idea per field. Move on when it rings, even if the drawing is not finished.
+        - "If you are stuck: without a phone? What if nobody has to ask? What if the coordinator does it all? What would a sports club do?"
+        - Mark the one that surprised you most. Not the most sensible one.
+        - Draw it again in three large steps. Real words, one name.
+        - Show it to someone without explaining it. Let them tell you what happens.
+      fields:
+        - id: names-of-my-eight-ideas
+          label: Names of my eight ideas
+          rows: 4
+        - id: the-one-i-drew-again-and-why
+          label: The one I drew again, and why
+          rows: 4
+        - id: what-the-other-person-unders
+          label: What the other person understood, and what they did not
+          rows: 4
+      lookFor: Look at fields five to eight. If they are variants of field one, you improved your first idea eight times. Try again with a different prompt. If the other person asked a question about the drawing, that is where the words are missing.
+  - component: Write
+    title: Plan a one-day workshop
+    intro: The food bank wants to decide how swapping will work. You get one day.
+    data:
+      context: |-
+        **Who could come (Fictional practice data)**
+
+        - Hilde, coordinator. Fills all the gaps by phone and has no free time.
+        - Mr. Osei, chairman. Approves the money. Has only two hours, and likes to talk.
+        - Two volunteers, one of them 71 and without a smartphone.
+        - Jana, developer, unpaid, evenings only.
+        - A sponsor who "would love to be there".
+        - Six interviews with volunteers, which you have done.
+      task: Plan the day. Decide who comes when, and make sure that something has been decided at the end.
+      fields:
+        - id: the-decision-that-exists-at
+          label: The decision that exists at the end
+          rows: 2
+          hint: One sentence
+        - id: who-comes-when-and-who-does
+          label: Who comes, when, and who does not
+          rows: 4
+          hint: With reasons
+        - id: the-course-of-the-day
+          label: The course of the day
+          rows: 7
+          hint: Times, and what exists after each part
+        - id: how-do-we-decide
+          label: How do we decide?
+          rows: 2
+          hint: Who has the last word?
+        - id: the-next-day
+          label: The next day
+          rows: 2
+          hint: Who does what?
+      rubric:
+        - Is the result a decision and not an exchange?
+        - Does the research come before the ideas?
+        - Do people work alone before they talk?
+        - Did you use the chairman's two hours for the decision?
+        - Can the volunteer without a smartphone take part fully?
+      example: |-
+        **Decision.** Which one of three ways of swapping will we try out for two weeks in May?
+
+        **Who.** Hilde and both volunteers for the whole day. Hilde's phone is covered by a colleague, otherwise it will not work. Mr. Osei from 14:00 to 16:00, for the decision. Jana in the evening for 30 minutes, to say what is easy and what is hard. The sponsor gets a report. He would be watching, and people would behave accordingly.
+
+        **Course.** 9:30 six interviews in 20 minutes, with quotes. 10:00 the way of one swap on the wall. 11:00 everyone draws alone on paper. 12:00 look at them in silence, mark with dots. 13:30 develop three directions. 14:00 introduce them to Mr. Osei. 15:00 decide. 15:45 plan the test.
+
+        **How.** Everyone marks silently. Then Mr. Osei decides, together with Hilde. She will have to work with it.
+
+        **Next day.** I draw the chosen way as a paper form. Hilde picks six people for the test.
+      exampleWhy: "The chairman hears the volunteers before he speaks. Everything happens on paper, so nobody is at a disadvantage without a phone. The most important sentence is a small one: someone covers for Hilde."
+projectStep:
+  prompt: |-
+    Sketch your three directions from lesson 5.1. Do Crazy 8s for the strongest one first. Then draw each direction in three steps on paper.
+
+    Take a photo for yourself. Here you describe the sketches in words, so that they become part of your case study.
+  artifact:
+    type: sketches
+    title: Sketched directions
+  buildsOn:
+    - "5.1"
+  fields:
+    - id: direction-1-name-and-three-s
+      label: "Direction 1: name and three steps"
+      hint: What does the person see and do? With real words.
+      rows: 4
+    - id: direction-2-name-and-three-s
+      label: "Direction 2: name and three steps"
+      rows: 4
+    - id: direction-3-name-and-three-s
+      label: "Direction 3: name and three steps"
+      rows: 4
+    - id: what-i-only-noticed-while-dr
+      label: What I only noticed while drawing
+      rows: 3
+    - id: if-i-ran-a-one-day-workshop
+      label: If I ran a one-day workshop
+      hint: Which decision, and who has to be there?
+      rows: 3
+  rubric:
+    - Does each direction have three steps with real words?
+    - Can someone else understand it without an explanation?
+    - Did you discover something while drawing that was not in the idea?
+    - Would the workshop end with a decision?
+  example: |-
+    **1. "Three things" (Leftovers).** *Screen:* "What has to go?" and three empty fields. *Types:* cauliflower, chickpeas, half a cream. *Sees:* one dish. "Pan, 20 minutes. You already have everything."
+
+    **2. "Not today".** *6:10 pm:* taps "We are not cooking today". *Sees:* "The mince: freeze it now. The salad will last until tomorrow." *Tomorrow at five:* "The salad is waiting."
+
+    **3. "Who has something?"** *One person asks:* the household gets a message. *Everyone answers* with a word or a photo. *Result:* a list for one pan.
+
+    **Noticed.** For direction 2, the person has to think of the app at the very moment when everything is going wrong. That is a lot to ask. For direction 1, I need a rule for "I only have one thing".
+
+    **Workshop.** Decide which direction we test with ten households. Ines has to be there, because she would have to give up the list.
+  exampleWhy: "The drawing revealed weaknesses that did not exist in the sentence: the bad moment in direction 2 and the missing case in direction 1. This is what sketches are for."
+fieldTask:
+  prompt: Open an app you like and draw its main screen from memory. What did you forget? Probably the things that nobody needs.
+  minutes: 10
+videos:
+  - id: yz4g87XapQ0
+    title: Design Sprint Crazy 8s - Generate design ideas FAST
+    channel: AJ&Smart
+    minutes: 2.2
+    why: A short demonstration of Crazy 8s.
+    watchFor: What do they do with the eight sketches afterwards?
+    checkedOn: 2026-12-26
+  - id: K2vSQPh6MCE
+    title: GV's Sprint Process in 90 Seconds
+    channel: GV (Google Ventures)
+    minutes: 1.6
+    why: The whole sprint week in 90 seconds.
+    watchFor: On which day would your own project get stuck?
+    checkedOn: 2026-12-26
+readings:
+  - title: The design sprint
+    url: https://www.gv.com/sprint/
+    publisher: GV (Google Ventures)
+    why: The original guide with a checklist for every day.
+    checkedOn: 2026-12-26
+  - title: UX workshop agendas
+    url: https://www.nngroup.com/articles/ux-workshop-agendas/
+    publisher: Nielsen Norman Group
+    why: How to build a schedule that leads to a result.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: You need feedback on the direction, not on details. What do you show?
+    a: Rough sketches of several different directions. A finished look invites comments about color.
+  - q: In Crazy 8s, fields five to eight are all variants of the first idea. What do you do?
+    a: Repeat it with a prompt that forbids the first idea, for example "without a phone" or "nobody has to ask".
+  - q: The person who decides cannot come to the workshop. Do you hold it anyway?
+    a: Move it, or arrange a fixed part in which they decide. Otherwise the result will be overturned.
+  - q: The team wants a five-day sprint. Nobody has spoken to customers yet. What do you suggest?
+    a: A few days of research first. Otherwise you will build a prototype of your own assumptions.
+  - q: How do you begin to plan a workshop?
+    a: With the decision that should exist at the end. Then who is needed for it to hold, and only then the exercises.
+---
+
+## Sketching is thinking
+
+A **sketch** is a quick drawing that tries out an idea. It does not have to be beautiful. It has to be fast enough that you throw it away without regret.
+
+You only need a few shapes: a box is a screen, a wavy line is text, a cross in a box is a picture, a thick box is a button, an arrow shows what happens next. Anybody who can write can do this.
+
+Three habits make sketches useful:
+
+- **Draw steps, not screens.** Three boxes in a row show what someone does. One box only shows what it looks like.
+- **Write real words.** "Can you take my shift on Saturday?" says more than three wavy lines. With the words, you notice whether the idea works.
+- **Give it a name.** "The bulletin board" and "The matchmaker" are easier to discuss than "version A" and "version B".
+
+<Fig caption="A sketch that explains itself: three steps, real words, a name, and one thick thing to press.">
+<svg viewBox="0 0 560 200" role="img" aria-label="Sketch named The matchmaker. Three boxes: Saturday is not possible, two people who could, and a confirmation that Ben takes over."><text x="16" y="22">"The matchmaker"</text><g class="f-line" fill="none"><rect x="16" y="36" width="150" height="150" rx="6"/><rect x="204" y="36" width="150" height="150" rx="6"/><rect x="392" y="36" width="150" height="150" rx="6"/><path d="M170 110 h28 m-8 -6 l8 6 l-8 6 M358 110 h28 m-8 -6 l8 6 l-8 6"/><path d="M30 78 q8 -6 16 0 t16 0 t16 0 t16 0"/></g><text x="28" y="62">Sat 9 to 12</text><rect x="28" y="136" width="126" height="32" class="f-hot"/><text x="40" y="157">I can't make it</text><text x="216" y="62">These two could:</text><g class="f-fill"><rect x="216" y="76" width="126" height="28"/><rect x="216" y="110" width="126" height="28"/></g><text x="226" y="95">Ben (free)</text><text x="226" y="129">Ida (asked before)</text><rect x="216" y="146" width="126" height="30" class="f-hot"/><text x="246" y="166">Ask both</text><text x="404" y="90">Ben takes over.</text><text x="404" y="112">You don't have</text><text x="404" y="130">to do anything.</text></svg>
+</Fig>
+
+## Crazy 8s
+
+Fold a sheet of paper three times, so that you get eight fields. Set a timer to eight minutes. Draw one idea in each field, one minute per field.
+
+The first three are the ones you already had. From the fifth on, it gets uncomfortable. The sixth is often nonsense. And now and then the seventh is something you would never have found with more time. The aim is not eight good ideas. The time pressure stops you from beautifying the first one.
+
+Then choose the best and draw it again, larger, in three steps. Someone else should understand it without you standing next to it.
+
+## Workshops and sprints
+
+A **design workshop** brings together the people whose knowledge or agreement you need, and in a few hours they work toward a result. The result is the point. "Exchange ideas" is not a result. "By four o'clock we have chosen one direction to test" is one.
+
+Plan it backward:
+
+1. **What decision should exist at the end?**
+2. **Who has to be there so that it holds?** Five to seven people. Include someone who may decide, and someone who talks to customers every day.
+3. **What do they need to know beforehand?** Show the research at the beginning. Fifteen minutes, with quotes.
+4. **What do they do, and in which order?** First alone, then together. First open, then decide.
+5. **What happens the next day, and who does it?**
+
+A **design sprint** is a fixed recipe for a whole week, developed at Google Ventures: Monday understand and choose a target, Tuesday sketch, Wednesday decide, Thursday build a prototype, Friday test it with five customers. You skip building the real thing and still find out how people react.
+
+<Table caption="Choose the smallest format that brings the decision." head={["Situation", "Format", "Time"]} rows={[["You need more variants", "Crazy 8s with a colleague", "30 minutes"], ["Several teams must agree on a direction", "Workshop", "Half a day to one day"], ["Big, risky and unclear, and all the people can clear their week", "Sprint", "Five days"], ["The problem is still unknown", "None of these. Research.", "One to three weeks"]]} />
+
+## When not to run one
+
+A sprint costs seven people a week. For a small change this is absurd. It is also wrong if nobody has spoken to customers, because then you will build a prototype of your assumptions, very efficiently.
+
+Do not hold a workshop if the person who decides does not come. They will overturn the result on Friday, and everyone will remember it.
+
+And sketches have their limits. Movement, long texts and complicated tables are hard to judge on paper. Move on to a prototype as soon as the question changes from "what?" to "how exactly?".
