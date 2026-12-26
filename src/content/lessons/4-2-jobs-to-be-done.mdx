@@ -1,0 +1,265 @@
+---
+id: "4.2"
+title: Jobs to be done
+module: 4
+order: 2
+minutes: 37
+topics:
+  - jobs-to-be-done
+summary: Look at the progress a person wants to make, and find the real competition for your product.
+objectives:
+  - Extract a job from the story of a purchase or a switch
+  - Write a job statement without naming a product
+  - Find the forces that push people to change or hold them back
+situation: |-
+  A bakery wants to sell more of its small salads. It asks its customers what would make the salad better. More tomatoes, say some. Fewer tomatoes, say others. A little cheaper. They improve the recipe, and nothing changes.
+
+  You are asked to help. On a Tuesday you sit in the corner from eleven to two and watch. Seventeen people buy a salad. Eleven of them come alone, between 11:40 and 12:05, and all of them ask for a fork. Nine ask if the lid closes properly.
+
+  You follow one of them with your eyes. She crosses the street and climbs into a bus.
+
+  Your list of questions was about tomatoes. What are these people really buying?
+firstTry:
+  component: Decide
+  title: What is the salad for?
+  intro: Which reading of your Tuesday will help the bakery most?
+  data:
+    scenes:
+      - id: a
+        text: You have to tell the owner something. Choose your sentence.
+        choices:
+          - text: '"Your customers are mostly women between 25 and 45 who care about their health."'
+            verdict: weak
+            feedback: It may be true, and it does not help. It describes who they are, not why they bought a salad at 11:50 today.
+          - text: '"They need a lunch that they can eat with one hand on a moving bus, before an appointment that starts at half past twelve."'
+            verdict: strong
+            feedback: "Now you know what matters: the lid, the fork, the size of the pieces. And you know the competition: a banana, a sandwich, or nothing."
+          - text: '"They want a salad that is fresh and quick."'
+            verdict: partial
+            feedback: Closer, because it is about a need. But it still assumes that they came for a salad. Perhaps they came for a free hand.
+          - text: '"We should ask more people about the ingredients."'
+            verdict: weak
+            feedback: More answers to a question that is not the problem.
+    debrief: Nobody wakes up wanting a salad with a lid. They have a situation and want to get through it well. The salad is one way to do that.
+case:
+  company: A fast-food chain and its milkshakes
+  story: |-
+    Clayton Christensen, a professor at Harvard Business School, liked to tell his students about a restaurant chain that wanted to sell more milkshakes. It did what companies do. It described the typical buyer, invited people like that and asked what the perfect milkshake would be like. Thicker? With more chocolate? It followed the answers. Sales did not improve.
+
+    Then one of his fellow researchers spent a day in a restaurant and simply noted who bought milkshakes and when. 40 percent were sold early in the morning, to people on their own, who took them along.
+
+    The next morning he asked them: what did you need it for?
+  question: What could a milkshake do for somebody at eight in the morning that a doughnut cannot?
+  takeaway: |-
+    They had a long, boring drive ahead of them. They were not hungry yet, but would be at ten. They had one hand free and were wearing good clothes. A thick milkshake keeps you busy for a long time, does not make crumbs and fills you up.
+
+    So the competition was a bagel, a banana and boredom. For this job, a *thicker* milkshake is better. But the same drink had another job in the afternoon: a treat from a parent for a child. There, thick is wrong, because it takes forever. One "average milkshake" would have been bad at both.
+  caveat: It is a teaching story. The chain is not named, and the article describes how the company could respond, not measured results afterwards. Use it to explain the idea, not to prove it.
+  sources:
+    - title: Clay Christensen's Milkshake Marketing, HBS Working Knowledge
+      url: https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Find the job behind a switch
+    intro: Read this conversation with someone who changed something, and find out what she hired and what she fired.
+    data:
+      context: |-
+        **Interview with Dagny, 47, piano teacher (Fictional practice data)**
+
+        *You recently started using a booking tool. When did you first think about it?*
+
+        "In March. No, earlier. In February a mother stood in front of my door with her son, and I was in my bathrobe. I had moved the lesson, by message, and she had not seen it. I was so embarrassed. My neighbor saw it too."
+
+        *What did you do then?*
+
+        "I bought a bigger calendar. A paper one. That was nice. But the parents cannot see it, of course."
+
+        *And then?*
+
+        "In April I moved a lesson again and spent the whole evening checking if she had read it. You know, the two blue ticks. I did not enjoy the film at all. My husband said, this is not normal."
+
+        *Did you look at other tools?*
+
+        "A colleague has something with payments and statistics. I looked at it and closed it at once. I have nineteen students. I am not a company."
+
+        *What almost stopped you?*
+
+        "The parents. I thought they would think that I am becoming impersonal. I waited three weeks before I wrote to them. And then they said: finally!"
+
+        *What is different today?*
+
+        "When I change something now, they have to press a button. Then I know. I sleep better. I have to say, I still use the paper calendar as well."
+      task: Fill in the fields. Stay close to what she says, and mark where you interpret.
+      fields:
+        - id: the-job
+          label: The job
+          rows: 3
+          hint: When …, I want to …, so that …
+        - id: push-and-pull
+          label: Push and pull
+          rows: 3
+          hint: What drove her away from the old way, what attracted her?
+        - id: habit-and-worry
+          label: Habit and worry
+          rows: 3
+          hint: What held her back?
+        - id: real-competition
+          label: Real competition
+          rows: 4
+          hint: What did she use, or do, before?
+        - id: one-thing-the-tool-should-do
+          label: One thing the tool should do better, and one it should not add
+          rows: 2
+      rubric:
+        - Does the job contain a situation from her story, and no product?
+        - Did you see the emotional or social layer, not only the calendar?
+        - Did you name a worry that is about other people?
+        - Is the "should not add" based on something she said?
+      example: |-
+        **Job.** When I have to move a lesson at short notice, I want to know for certain that the family has seen it, so that I can stop thinking about it in the evening.
+
+        **Push and pull.** The scene at the door, and an evening with a film she did not see. The pull is a confirmation: "Then I know."
+
+        **Habit and worry.** She likes the paper calendar and keeps it. She was afraid of seeming impersonal, and waited three weeks because of it.
+
+        **Competition.** Text messages with blue ticks, a larger paper calendar, and worrying.
+
+        **Better / not.** Show very clearly who has confirmed and who has not. No statistics. "I am not a company."
+      exampleWhy: It would be easy to write "manage lessons in one place". But she did not buy order. She bought the right to stop thinking about it. The paper calendar also shows that the tool does not need to replace everything.
+projectStep:
+  prompt: |-
+    Find the most important job in your interviews. Look for a moment in which someone changed something: started, gave up or found their own way.
+
+    Then write the job statement and check your value proposition from lesson 2.3 against it.
+  artifact:
+    type: job
+    title: Job to be done
+  buildsOn:
+    - "2.3"
+    - "3.5"
+    - "4.1"
+  fields:
+    - id: the-story-of-a-change
+      label: The story of a change
+      hint: Who, when, what happened just before?
+      rows: 4
+    - id: job-statement
+      label: Job statement
+      hint: When …, I want to …, so that …
+      rows: 3
+    - id: four-forces
+      label: Four forces
+      hint: Push, pull, habit, worry
+      rows: 4
+    - id: what-they-would-do-without-u
+      label: What they would do without us
+      rows: 2
+    - id: what-i-now-change-in-the-val
+      label: What I now change in the value proposition
+      rows: 3
+  rubric:
+    - Is the job free of any product or feature?
+    - Is the situation specific enough to film?
+    - Did you find a worry that the company has overlooked?
+    - Did the value proposition become sharper?
+  example: |-
+    **Story (Leftovers, Aylin).** She started because she liked the idea and stopped because the list said "four eggs" and there were none.
+
+    **Job.** When I come home late and everyone is hungry, I want to know quickly what I can make from what is here, so that I do not have to go shopping again.
+
+    **Forces.** *Push:* buying peppers when there are peppers. *Pull:* the one great dinner with egg, courgette and feta. *Habit:* the shop next door is open. *Worry:* that the list is wrong and I will be left standing there.
+
+    **Without us.** Buy new, or bread.
+
+    **Change.** Our promise was "waste less food". Hers is "dinner without another trip to the shop". Less waste is the result, not the reason.
+  exampleWhy: It uses one good evening as evidence of the pull. The worry about a wrong list explains why a better list would not help. And it admits that saving food is what the company wants, not what Aylin hires the app for.
+fieldTask:
+  prompt: Ask someone about the last thing they stopped using and what they use now. Go back to the day on which it began to bother them. Write down one push and one worry.
+  minutes: 20
+videos:
+  - id: Stc0beAxavY
+    title: "Clay Christensen: The Jobs to be Done Theory"
+    channel: HubSpot Marketing
+    minutes: 7.2
+    why: Christensen tells the milkshake story himself and explains the theory behind it.
+    watchFor: Which other examples does he use, and what is the job in each?
+    checkedOn: 2026-12-26
+readings:
+  - title: Clay Christensen's milkshake marketing
+    url: https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing
+    publisher: HBS Working Knowledge
+    why: The case in a few minutes, with the original quotes.
+    checkedOn: 2026-12-26
+  - title: Personas vs. jobs-to-be-done
+    url: https://www.nngroup.com/articles/personas-jobs-be-done/
+    publisher: Nielsen Norman Group
+    why: A calm comparison that helps you choose, without taking sides.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Customers ask for ten different improvements and none of them raises sales. What do you look at?
+    a: The situation in which people use the product, and what they would do without it. The improvements may belong to a job that they do not have.
+  - q: 'Your job statement says: "I want a better dashboard." What is wrong?'
+    a: It names a solution. Ask what the person wants to have achieved after looking at it, and in which situation.
+  - q: Interest is high, but people do not switch. Which forces do you check?
+    a: Habit and worry. Often removing one worry, such as losing data, does more than another feature.
+  - q: Who are the best people to interview about a job?
+    a: Those who have recently started, stopped or replaced something. They still remember the reasons.
+  - q: Two customers of the same age and job use the product completely differently. What explains it?
+    a: Different situations, so different jobs. Design for the situation, not for the profile.
+---
+
+People do not buy products because of who they are. They buy them because something in their life is not working, and they hope that it will be better afterwards. This hoped-for progress is called a **job to be done**. We say that people "hire" a product for a job, and "fire" it when it does the job badly.
+
+A job is not a task on a to-do list. "Send an invoice" is a task. "Get paid without putting the relationship at risk" is a job. The task belongs to today's solution. The job was there before, and will still be there when invoices no longer exist.
+
+## Three layers
+
+Most jobs have more than one layer:
+
+- **Practical.** I need to eat before half past twelve.
+- **Emotional.** I do not want to feel rushed.
+- **Social.** I do not want to smell of onions in the meeting.
+
+Products that only solve the practical layer are easy to replace.
+
+## Write a job statement
+
+A simple form helps: **"When** [situation]**, I want to** [progress]**, so that** [result]**."**
+
+<Pair caption="If your product appears in the sentence, you have described your product." weak="Not a job" strong="A job" a={["As a user, I want a salad with a better lid", "When I open the app, I want to see my salads", "Women of 25 to 45 want healthy food"]} b={["When I have eight minutes between two appointments,", "I want to eat something without needing a table,", "so that I can listen to people at half past twelve"]} />
+
+The situation matters most. The same person hires different things on a Tuesday at noon and on a Saturday with friends. This is why "our target group" explains so little.
+
+## Find the job in a story about switching
+
+The best source is a person who recently **changed**: started, stopped or replaced something. They had a reason, and they still remember it. Ask for the story, from the first thought to the first use.
+
+- When did you first think that you needed something else?
+- What did you do then? What else did you look at?
+- What almost stopped you?
+- What did you give up when you had the new one?
+
+Four forces are at work in each of these stories:
+
+<Quad caption="A switch happens when the upper row is stronger than the lower one. Most teams work only on the second box." x={["From the old way", "From the new way"]} y={["Helps the change", "Holds it back"]} cells={[["Push", "The problem today: \"I missed two trains because of it\""], ["Pull", "The promise: \"I could be home by six\""], ["Habit", "\"I know where everything is\""], ["Worry", "\"What if I lose my data?\""]]} hot={3} />
+
+New features strengthen the pull. But often it is a worry that stops people, and it costs less to remove it. An import of old data can bring more than three new functions.
+
+## The real competition
+
+If you know the job, you see other competitors. The salad does not compete with other salads, but with a banana, with hunger and with leaving the first appointment earlier. For a finance app, it might be a shoe box with receipts and the feeling of not wanting to look.
+
+Ask: "What would you have done if this did not exist?" The answer is your competition, and also the standard by which you will be judged.
+
+## Jobs and personas
+
+They answer different questions, and you can use both. A persona shows how a person behaves and what they worry about. A job shows what they want to get done, whoever they are. If your users differ mostly in their situation, start with jobs. If they differ in how they go about things, start with personas.
+
+## When not to use it
+
+For small improvements it is too large a tool. Nobody needs a job statement to repair a date field.
+
+Be careful with jobs that are too big. "Be happy" or "feel secure" is true and useless. Go down again until you can name a situation. The same applies in the other direction: "enter the date faster" is a step.
+
+And do not make up jobs at your desk. The sentence with "when" and "so that" sounds convincing even if it is invented. It needs a real story behind it, like everything else in this module.

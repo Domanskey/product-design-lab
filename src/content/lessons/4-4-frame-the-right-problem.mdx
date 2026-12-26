@@ -1,0 +1,236 @@
+---
+id: "4.4"
+title: Frame the right problem
+module: 4
+order: 4
+minutes: 38
+topics:
+  - framing-the-problem
+  - problem-statements
+  - how-might-we-questions
+summary: Look at a problem from several sides before you solve it, and write it down without a solution hidden inside.
+objectives:
+  - Find the hidden solution in a problem statement and remove it
+  - Frame the same situation in several ways
+  - Turn a problem statement into questions that lead to different ideas
+situation: |-
+  The manager of a sports center writes to you: "We need an app for lockers. People forget their lockers' numbers all the time and block the reception. Can you design something by the end of the month?"
+
+  You could start right away. A screen with a number is quickly drawn. You even have an idea for the icon.
+
+  But you stop at a word. *App.* It is in the first sentence, as if it were part of the problem. You reread the message. Someone forgets a number. The reception is blocked. An app would need a phone, and people leave their phones in the locker.
+
+  How do you answer, without sounding as if you are refusing the job?
+firstTry:
+  component: Write
+  title: Answer the manager
+  intro: Reply in three or four sentences. Stay friendly, and open the problem again.
+  data:
+    task: Write your reply. Try to learn something and show that you want to help.
+    fields:
+      - id: your-message
+        label: Your message
+        rows: 5
+    rubric:
+      - Do you take the trouble at the reception seriously?
+      - Do you ask about what happens, and not about the app?
+      - Does it stay open whether it will be an app?
+      - Would the manager want to answer?
+    example: Hi Ruta, that sounds annoying for you and for the people in the queue. I would like to stand at your reception on Thursday between five and seven and watch. How often does it happen, and what do people do when they notice it? Perhaps an app is the best answer, perhaps we will find something that works without a phone, because most people will have locked it away. You will get two or three ideas from me by the 15th.
+    exampleWhy: It accepts the trouble and the deadline. It offers something concrete, a visit. The doubt about the app comes with a reason that the manager can see at once.
+case:
+  company: The slow elevator
+  story: |-
+    Thomas Wedell-Wedellsborg, who writes about solving problems, often begins with this picture. You own an office building. The tenants complain about the elevator: it is old and far too slow. Some threaten to leave.
+
+    Most people start to solve it at once. A stronger motor. A better control program. A new elevator.
+
+    Building managers with experience have a different suggestion. They put up mirrors next to the elevator. The complaints fall. The elevator is just as slow as before.
+  question: The mirror does not repair anything. Is it a trick, or a solution?
+  takeaway: |-
+    It solves a different problem. "The elevator is too slow" leads to motors. "The wait is annoying" leads to mirrors, music or something to read.
+
+    The author adds something important: the new frame is not the "real" one, and the first one was not stupid. If the elevator is slow because it is about to fail, a mirror is dangerous. Reframing gives you more than one door to choose from. It does not tell you which one to take. For that you need to know what the tenants are really missing.
+  caveat: This is an old story for teaching, without a named building or numbers. Use it to explain the idea. It does not prove that mirrors work.
+  sources:
+    - title: To solve big global issues, we must reframe our problems, World Economic Forum
+      url: https://www.weforum.org/stories/emerging-technologies/to-solve-big-issues-like-climate-change-we-need-to-reframe-our-problems
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Take the solutions out
+    intro: Three assignments arrive on the same day. All of them come with a hidden solution. Free the problem.
+    data:
+      context: |-
+        **All three are fictional.**
+
+        **A. A museum.** "Visitors do not read the texts next to the pictures. We need an audio guide." *From your notes: people stand in front of a picture for 20 seconds on average. Many take a photo of the sign "for later". Families read the texts aloud to each other. The letters are small and hang at knee height.*
+
+        **B. A software company.** "Our customers lack training. That is why they use only three of twelve functions." *From your notes: in interviews people say that these three are what they need. Two mention that they are afraid to press something wrong because of real customer data.*
+
+        **C. A school.** "Parents are not interested in parents' evenings. We need better invitations." *From your notes: the evenings start at 17:30 on a weekday. Of the parents who do not come, many work shifts. Those with a second child would have to pay for a babysitter.*
+      task: For each assignment, write a problem statement without a solution. Then choose one of them and write three "How might we" questions that would lead to different ideas.
+      fields:
+        - id: a-museum
+          label: A. Museum
+          rows: 3
+          hint: Who, situation, what gets in the way, why it matters
+        - id: b-software
+          label: B. Software
+          rows: 3
+        - id: c-school
+          label: C. School
+          rows: 3
+        - id: three-questions-for-one-of-t
+          label: Three questions for one of them
+          rows: 4
+          hint: Different angles, not three words for the same idea
+      rubric:
+        - Are all three statements free of audio guides, training and invitations?
+        - Do they contain a "because" that comes from the notes?
+        - Are they free of blame, such as "not interested"?
+        - Would the three questions bring three clearly different ideas?
+        - Is there something in B that questions whether there is a problem at all?
+      example: |-
+        **A.** Visitors who want to know more about a picture do not get to it while they are standing there, because the signs are small, low and crowded. So they take photos and forget them.
+
+        **B.** People avoid functions that they do not know, because they work with real customer data and cannot try anything out safely. It is open whether they miss the other nine functions at all. We should ask that first.
+
+        **C.** Parents who work shifts or have small children cannot come at 17:30, because they would need a babysitter or a day off. So the school sees the same parents every time and misses those whom it needs most.
+
+        **Questions for C.** How might we let parents take part without being there? How might we make the evening a place for children as well? How might we find out what parents need, without an evening?
+      exampleWhy: B is the trap. The honest answer is that there may be no problem, because people use what they need. A good statement can say so. In C, the word "interested" is gone. It was the school's explanation, not a fact.
+projectStep:
+  prompt: |-
+    Write the problem statement for your project. It is the hinge between everything you have learned and everything you will design.
+
+    Use the moment from your journey map. Then write questions for the ideas in Module 5.
+  artifact:
+    type: problem
+    title: Problem statement
+  buildsOn:
+    - "3.5"
+    - "4.1"
+    - "4.3"
+  fields:
+    - id: the-first-frame
+      label: The first frame
+      hint: How does the company describe the problem? Which solution is inside?
+      rows: 3
+    - id: other-frames-i-tried
+      label: Other frames I tried
+      hint: Go up, go down, change the person, look for the exception
+      rows: 4
+    - id: problem-statement
+      label: Problem statement
+      hint: Who, when, what gets in the way because of what, and the result
+      rows: 4
+    - id: three-how-might-we-questions
+      label: Three "How might we" questions
+      hint: From different angles
+      rows: 4
+  rubric:
+    - Is the statement free of solutions, including your own favorite?
+    - Does the "because" come from your research?
+    - Did you look for someone who does not have the problem?
+    - Do the questions lead to three different kinds of ideas?
+  example: |-
+    **First frame (Leftovers).** "People forget what they have. We must make scanning faster." The solution inside: a complete list.
+
+    **Other frames.** *Up:* it is about dinner, not about food waste. *Down:* it happens on days when a plan changes. *Exception:* in Jonas's flat nothing was thrown away on evenings when Lena asked, "Who has something that needs to go?"
+
+    **Statement.** People who cook on weekdays throw away food that they know about, because it was bought for a plan and the plan has changed. At six they are tired and have only minutes to decide. So they buy something new, and feel guilty later.
+
+    **Questions.** How might we give food a new purpose on the day a plan changes? How might we do what Lena did? How might we make the decision at six take one minute?
+  exampleWhy: It uses the exception from the interviews, Lena, as a source for a question. The statement mentions neither the list nor recipes. An idea with neither of them would still fit.
+fieldTask:
+  prompt: 'Listen for "we need a …" in your next meeting, or at home. Ask once, in a friendly way: "What would be different if we had it?" Write down the problem that appears.'
+  minutes: 15
+videos:
+  - id: kT0ZqwdPYRM
+    title: User Need Statements in Design Thinking
+    channel: NNgroup
+    minutes: 3.1
+    why: Shows how to write need statements that leave room for solutions.
+    watchFor: Which word in the examples reveals a hidden solution?
+    checkedOn: 2026-12-26
+  - id: qNnxc_F19oM
+    title: Improvement Nerds - How Might We Questions
+    channel: thegreendotconsultinggroup
+    minutes: 4.2
+    why: A clear introduction to "How might we" questions, from the field of process improvement.
+    watchFor: How does the speaker avoid questions that are too narrow?
+    checkedOn: 2026-12-26
+readings:
+  - title: Problem statements in UX discovery
+    url: https://www.nngroup.com/articles/problem-statements/
+    publisher: Nielsen Norman Group
+    why: What belongs in it and who should write it.
+    checkedOn: 2026-12-26
+  - title: Using "How might we" questions
+    url: https://www.nngroup.com/articles/how-might-we-questions/
+    publisher: Nielsen Norman Group
+    why: Rules for good questions, with corrected examples.
+    checkedOn: 2026-12-26
+  - title: Principles of shaping
+    url: https://basecamp.com/shapeup/1.1-chapter-02
+    publisher: Shape Up, Basecamp
+    why: How a product team narrows a problem before it starts to build.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: 'An assignment says: "We need an app for lockers." What is your first step?'
+    a: Take out the solution. Ask what happens today, to whom and when, and look at it on site.
+  - q: 'Your problem statement says: "Users lack a search function." How do you repair it?'
+    a: Ask what happens because of that, until a person appears who cannot do something. "People do not find the form that they used last month."
+  - q: Which question helps you to reframe when you are stuck?
+    a: Who does not have this problem, and why not? The exception often shows a solution that already works.
+  - q: All your "How might we" questions lead to the same idea. What do you change?
+    a: "The angle: remove the cause, change the person, make the waiting pleasant, use the exception. Not the words."
+  - q: You found a better frame than the one you were given. What do you do?
+    a: Show it early, with evidence, and ask if this is the problem that should be solved. Do not surprise anyone with a different result.
+---
+
+**Framing the problem** means deciding what you look at. The frame decides which solutions you can see. If the problem is "people have no app", you will design an app. If it is "people cannot find their things again", you can also think of colors, wristbands or lockers without numbers.
+
+Nobody frames wrongly on purpose. The first frame simply comes with the assignment, and it usually contains the solution that somebody had in mind.
+
+## Try on several frames
+
+Before you settle, describe the situation from different sides:
+
+- **Go up.** Why is this a problem? What is it part of? *People want to go home quickly after sport.*
+- **Go down.** When exactly does it happen, and when not? *Only on evenings with classes, when 60 people come out at once.*
+- **Change the person.** For whom is it a problem, and who benefits? *The receptionist is interrupted. The guest is embarrassed.*
+- **Turn it around.** Who does not have this problem, and why not? *Children never forget. They always take the locker with the same sticker.*
+
+The last question is the one most often left out. An exception shows you that the problem can be solved, and how.
+
+## Write a problem statement
+
+A **problem statement** records which frame you have chosen, so that everyone works on the same thing. A useful one names who, in which situation, what gets in the way, and why it matters. It rests on evidence. And it contains no solution.
+
+> **Guests of evening classes** cannot find their locker again after training, **because** all 200 look alike and they were in a hurry when they chose one. **So** about 15 of them ask at the reception each evening, wet and in a towel, while others wait.
+
+<Table caption="Look for these words. They nearly always bring a solution with them." head={["Statement", "Hidden solution", "Without it"]} rows={[["Users need a dashboard", "A dashboard", "Team leads find out about delays only when a customer calls"], ["There is no search function", "A search", "People do not find the form that they used last month"], ["Users do not understand our onboarding", "That there must be an onboarding", "In the first week, half of them do not manage to invite anyone"], ["We have to educate customers about fees", "Education", "Customers are surprised by a fee and feel cheated"]]} />
+
+"Lack of", "need a" and "there is no" are the warning signs. Ask: "And what happens because of that?" Go on until a person appears who cannot do something.
+
+## From statement to question
+
+A **"How might we" question** turns the statement into an invitation. *How* assumes that it is possible. *Might* allows bad ideas. *We* makes it a common task.
+
+The skill lies in the size:
+
+<Stack caption="The same problem in four sizes. The middle ones produce the most useful ideas." items={[["Too big", "How might we make sport more pleasant?"], ["Good", "How might we help people find their way back to their things?"], ["Good, from another side", "How might we make each locker impossible to confuse?"], ["Too small", "How might we show the locker number on the phone?"]]} />
+
+Write six to ten of them for one statement, each from a different angle: remove the cause, use what works for the children, make the queue pleasant, make the receptionist unnecessary. Then choose two or three that lead to *different* ideas. If all of them bring the same idea, they are one question in different clothes.
+
+## When to stop, and when not to start
+
+Reframing is satisfying, and it can become an excuse. Stop when the frame rests on evidence, when it fits something you can influence, and when it leads to ideas that you did not have at the beginning. An hour is often enough.
+
+Some problems do not need it. If the payment button is broken, repair it. Do not ask what payment means to people.
+
+And be careful with frames that put the blame on people. "Guests are careless" cannot be solved with design. If your statement contains a judgment about users, look for the situation that leads to the behavior.
+
+Tell the person who gave you the job early if the frame changes. Do not come back after three weeks with a wristband when an app was ordered. Show the evidence, propose the new frame, and ask: "Is this the problem that you want to have solved?"

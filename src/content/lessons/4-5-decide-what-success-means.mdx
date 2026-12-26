@@ -1,0 +1,328 @@
+---
+id: "4.5"
+title: Decide what success means
+module: 4
+order: 5
+minutes: 35
+topics:
+  - defining-success
+summary: Decide before you design how you will recognize success, and what must not suffer for it.
+objectives:
+  - Choose a success measure that follows from the problem
+  - Set a guardrail for the damage that you could do
+  - Judge if a number would still be good news when it is reached in the wrong way
+situation: |-
+  Your team redesigned the help pages of a phone company. After four weeks everybody meets to look at the results.
+
+  The web analyst is happy: visitors stay on the help pages 40 percent longer. "People love them!" The head of support frowns. Longer could mean that they cannot find anything. The product manager has a third number. Calls have gone down by 6 percent. The analyst adds that there was a public holiday.
+
+  You look at your notes from the start of the project. They say: "Improve the help pages." Nothing else.
+
+  Everybody in the room is intelligent, and everyone sees something different in the same numbers. What should you have written down four weeks ago?
+firstTry:
+  component: Decide
+  title: Time on a page
+  intro: People stay 40 percent longer on a help page. Is this good news?
+  data:
+    scenes:
+      - id: a
+        text: Choose your answer to the analyst.
+        choices:
+          - text: '"Yes. People are reading more thoroughly."'
+            verdict: weak
+            feedback: That is a story that fits the number. The opposite story fits just as well.
+          - text: '"No. Longer on a help page is always bad."'
+            verdict: weak
+            feedback: Often, but not always. Someone who follows ten steps to set up a router will stay longer and be successful.
+          - text: '"The number alone does not tell us. Did people solve their problem? Let us see how many of them called or came back on the same day."'
+            verdict: strong
+            feedback: You go back to the purpose of the page. Someone who comes back within a day probably did not get the answer.
+          - text: '"Let us ask people how satisfied they are with the help pages."'
+            verdict: partial
+            feedback: Better than guessing. But people who found nothing are already on the phone and will not fill in your question.
+    debrief: If you decide after the fact what a number means, everyone chooses the meaning that suits them. That is why you define success before you begin.
+case:
+  company: YouTube changes what it counts
+  story: |-
+    For a long time YouTube suggested the videos that people were most likely to click on. More views meant that things were going well. Creators learned quickly. They chose thumbnails and titles that nobody could resist, even if the video did not keep the promise.
+
+    In 2012 the company explained on its blog why it was changing this. The search and the suggestions now favored videos that people really watch, over ones that they click on and leave. What counted was the time people spent watching, across the whole visit.
+
+    The post reported that people clicked less and watched more.
+  question: Watch time is closer to "people like it" than a click is. In what embarrassing way could you still reach it?
+  takeaway: |-
+    By keeping people there who would rather go to bed. A video that makes you angry or restless can also hold you for a long time. The measure cannot tell satisfaction from habit.
+
+    The change was an improvement, because the old number rewarded broken promises. But every measure is a stand-in for what you want, and never the thing itself. So ask of your own measure: which kind of cheating does it now reward? Then add a guardrail, or a question to the people themselves.
+  caveat: The post is the company's own account of its decision, and it also names more income for its partners as a reason. The criticism in this takeaway is a thought of this lesson, not part of the source.
+  sources:
+    - title: "YouTube Now: Why We Focus on Watch Time, YouTube blog"
+      url: https://blog.youtube/news-and-events/youtube-now-why-we-focus-on-watch-time/
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Define success for a meal service
+    intro: A fictional charity brings warm meals to older people. Volunteers note deliveries on paper. You are to design a tool for them. Before you start, agree on what success means.
+    data:
+      meters:
+        - id: clear
+          label: Clarity of the goal
+          start: 1
+        - id: safe
+          label: Protection from harm
+          start: 1
+      scenes:
+        - id: goal
+          text: 'The problem statement: "Volunteers find out too late that someone was not at home, because they note it on paper and hand it in on Fridays. So nobody checks whether something has happened." Which measure fits?'
+          choices:
+            - text: Number of volunteers who use the tool every day.
+              verdict: weak
+              feedback: They could open it each day and still notify nobody. Use is a condition, not the goal.
+              next: start
+              effects:
+                clear: -1
+            - text: Number of deliveries per hour.
+              verdict: partial
+              feedback: Easy to count, and important for the plan. But it does not measure the problem. It might even make it worse, because volunteers then ring once and drive on.
+              next: start
+              effects:
+                safe: -1
+            - text: Time from an unanswered door until someone has reached the person or their family.
+              verdict: strong
+              feedback: It follows directly from the problem. It counts what matters to the person behind the door, and it is not finished when a button is pressed.
+              next: start
+              effects:
+                clear: 2
+        - id: start
+          text: 'The coordinator says: "It takes much too long today, everybody knows that." How long exactly?'
+          choices:
+            - text: Go through the paper slips of the last two months and count.
+              verdict: strong
+              feedback: It takes an afternoon. In 23 cases the median was 2 days, and in one case 5. Now you have a starting point, and everybody in the room is quiet.
+              next: guard
+              effects:
+                clear: 2
+            - text: Start with the design and measure after the launch.
+              verdict: partial
+              feedback: You will get a number, but nobody will know if it is better than before.
+              next: guard
+              effects:
+                clear: 0
+            - text: Write down "2 days", because it sounds about right.
+              verdict: weak
+              feedback: It would even have been right. But you did not know that, and the 5 days would have stayed hidden.
+              next: guard
+              effects:
+                clear: -1
+        - id: guard
+          text: How could you reach a short time and be ashamed of it?
+          choices:
+            - text: "With false alarms. The guardrail: families who are called although nothing has happened, at most 1 in 5 cases."
+              verdict: strong
+              feedback: You have thought about the people at the other end. A daughter who is called for nothing three times will not answer the fourth time.
+              next: voice
+              effects:
+                safe: 2
+            - text: "Volunteers could feel controlled. The guardrail: volunteers who leave."
+              verdict: partial
+              feedback: A good one. It will only show after months, however, and you need something that you can see earlier.
+              next: voice
+              effects:
+                safe: 1
+            - text: No guardrail. When it is about safety, faster is always better.
+              verdict: weak
+              feedback: It feels right. But without a limit the quickest solution is to call everybody at once.
+              next: voice
+              effects:
+                safe: -1
+        - id: voice
+          text: There are only about three unanswered doors per week. What do you plan for the first two months?
+          choices:
+            - text: Look at each case individually, and talk to the volunteer and the person who was called.
+              verdict: strong
+              feedback: With 25 cases, every story tells you more than an average. You would notice that two of the "fast" cases were a neighbor by coincidence.
+              next: rule
+              effects:
+                clear: 1
+                safe: 1
+            - text: Wait until there is enough data for a chart.
+              verdict: weak
+              feedback: You would wait a year. In the meantime people do not open their door.
+              next: rule
+              effects:
+                safe: -1
+            - text: Send a survey to all volunteers.
+              verdict: partial
+              feedback: You will hear how they like the tool. But what you want to know is what happened behind 25 doors.
+              next: rule
+              effects:
+                clear: 0
+        - id: rule
+          text: Last sentence of your agreement. Which one do you write?
+          choices:
+            - text: '"If the median is under 3 hours after two months, with few false alarms, we introduce it in all districts. If it is over a day, we stop and look at the first step again."'
+              verdict: strong
+              feedback: Two lines, one date, two consequences. Whoever reads this in two months does not have to argue about what was meant.
+              next: end
+              effects:
+                clear: 2
+            - text: '"We will evaluate the results in two months."'
+              verdict: partial
+              feedback: A date is good. But everything that will cause an argument has been postponed.
+              next: end
+            - text: '"The tool is a success if everyone is satisfied."'
+              verdict: weak
+              feedback: Who is everyone, and how will you know? You are back at "improve the help pages".
+              next: end
+              effects:
+                clear: -1
+      ends:
+        - id: end
+          title: Two months later
+          text: Read your agreement as if you had not been there. Can you tell whether it worked, whom it harmed and what happens next?
+      debrief: |-
+        The tempting options were all easy to measure: use, deliveries, satisfaction. Data that you already have pulls you in.
+
+        The strong ones needed more work, such as an afternoon with paper slips. This is typical. If the right measure is not on a screen anywhere, that is no reason to take a wrong one.
+projectStep:
+  prompt: |-
+    Define success for your problem statement. This is the last piece of Module 4. Together, both pieces say what you will solve and how you will know.
+
+    Check your key results from lesson 2.4. After the research, some of them probably no longer fit.
+  artifact:
+    type: success
+    title: Success criteria
+  buildsOn:
+    - "2.4"
+    - "4.4"
+  fields:
+    - id: if-the-problem-were-solved-p
+      label: If the problem were solved, people would …
+      hint: A behavior
+      rows: 2
+    - id: my-measure-and-today-s-value
+      label: My measure, and today's value
+      hint: Unknown? Then say how you will find out.
+      rows: 3
+    - id: the-embarrassing-way-to-reac
+      label: The embarrassing way to reach it, and my guardrail
+      rows: 3
+    - id: what-i-would-like-to-see-or
+      label: What I would like to see or hear
+      hint: For things that cannot be counted
+      rows: 3
+    - id: if-then-otherwise
+      label: If … then … otherwise …
+      hint: With a date
+      rows: 2
+    - id: what-changes-in-my-key-resul
+      label: What changes in my key results
+      rows: 3
+  rubric:
+    - Does the measure follow the success of the person and not their activity?
+    - Is there a starting value, or a plan for finding it?
+    - Does the guardrail close a shortcut that someone would really take?
+    - Is it clear what happens if it fails?
+  example: |-
+    **People would (Paid)** write to the client within a few days of the due date, without a bad feeling.
+
+    **Measure.** Share of late invoices with a first message within 7 days. Today about one in five gets a reminder at all. How soon is unknown. I would look it up in the data.
+
+    **Embarrassing way.** Send everything automatically. *Guardrail:* reminders for invoices that were already paid, close to zero.
+
+    **See or hear.** Freelancers no longer describe what they did instead of writing. Clients answer in a friendly way.
+
+    **If** the share is above 40 percent after eight weeks and wrong reminders stay rare, we go on. **Otherwise** we look at the 20 drafts that were prepared and not sent.
+
+    **Key results.** "Invoices paid on time" stays, but as a later result. I had not thought of stuck invoices. I am adding "invoices returned because of missing details".
+  exampleWhy: The guardrail blocks precisely the idea that one person in the company wants. The "otherwise" is not a defeat but the next question. And it says what the research has changed.
+fieldTask:
+  prompt: Choose an app that shows you a number about yourself, such as steps, days in a row or minutes. How could you improve this number and have a worse day?
+  minutes: 10
+videos:
+  - id: GqrAZ5vy28M
+    title: Engagement Metrics in UX
+    channel: NNgroup
+    minutes: 3.5
+    why: What engagement measures show, and where they mislead.
+    watchFor: When is more time spent a bad sign?
+    checkedOn: 2026-12-26
+  - id: Rrc4QqDTMUE
+    title: UX Benchmarking vs. UX Success Metrics
+    channel: NNgroup
+    minutes: 4.1
+    why: Explains the difference between comparing over time and judging one design.
+    watchFor: Which of the two do you need for your project right now?
+    checkedOn: 2026-12-26
+readings:
+  - title: How to set performance metrics for your service
+    url: https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service
+    publisher: GOV.UK Service Manual
+    why: A method for getting from a purpose to a measure, step by step.
+    checkedOn: 2026-12-26
+  - title: Every product needs a North Star metric
+    url: https://amplitude.com/blog/product-north-star-metric
+    publisher: Amplitude
+    why: How companies choose one central number. Read it with the question of which guardrail is missing.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Time on a help page rises by 40 percent. What do you ask?
+    a: Whether people solved their problem. For example, how many came back or called on the same day.
+  - q: How do you find a guardrail for a measure?
+    a: 'Ask: "How could we reach this number and be ashamed of it?" Then watch the thing that would suffer.'
+  - q: Nobody knows today's value of your measure. What comes first?
+    a: Measure it, even by hand with old notes. Without a starting point there is no "better".
+  - q: Your product has 50 users. Do you define a percentage target?
+    a: No. Look at individual cases and talk to people. With so few, percentages jump at random.
+  - q: Which sentence should you write before the design starts?
+    a: '"If we see X by Y, we will do Z. Otherwise we will do W." It stops everyone from choosing a meaning afterwards.'
+---
+
+**Defining success** means agreeing in advance on what will be different if the work succeeds, how you will notice, and what you are not willing to sacrifice. It takes an hour. It saves you the meeting with three opinions.
+
+In lesson 2.4 you wrote goals for a quarter. Here it is about one problem and one design. Later, in Module 12, you will build a complete set of measures.
+
+## From problem to measure
+
+Begin with the problem statement. What would people do if the problem were gone?
+
+<Flow caption="Go from left to right. Many teams begin with the last box, because the number is already on a screen." items={[["Problem", "People cannot find out why their internet is not working"], ["Behavior if solved", "They repair it themselves within the evening"], ["Signal", "They do not come back or call that day"], ["Measure", "Share of visits without a call or return within 24 hours"]]} />
+
+A good measure for this purpose has four qualities:
+
+- **It follows the person's success**, not their activity. Clicks, visits and minutes are activity.
+- **It can get worse.** The total number of registered users only ever grows. It makes for nice slides and helps with nothing.
+- **It moves in time.** If you only find out in a year, you need an earlier sign as well.
+- **Two people would count it in the same way.**
+
+Write down where you are today. If you do not know, measuring that is the first task. Without a starting point, there is no "better".
+
+## Guardrails
+
+Every measure can be improved in a bad way. You can lower the number of calls by hiding the phone number. So write down what must **not** get worse. That is a **guardrail**.
+
+To find it, ask: "How could we reach this number and be ashamed of it?"
+
+<Table caption="A measure alone invites shortcuts. The guardrail closes the most tempting one." head={["We want", "The embarrassing way", "Guardrail"]} rows={[["Fewer calls to support", "Hide the phone number", "People who give up without help do not increase"], ["More completed sign-ups", "Tick the newsletter box in advance", "Complaints and cancellations in the first month"], ["Faster check-out", "Leave out the summary", "Wrong orders and returns"], ["More messages sent", "Send reminders at night", "People who switch off notifications"]]} />
+
+One or two are enough. With seven guardrails, nobody can move any more.
+
+## Numbers need a story
+
+A number says that something happened. It does not say why. So plan a second source: watch five people, read the messages, ask one question at the right place. If both point in the same direction, you can be fairly sure. If they do not, you have found something interesting.
+
+Some things cannot be counted well. "Patients feel taken seriously" is a legitimate goal. Say what you would see and hear if it were true: they ask fewer times when it is their turn, they thank the staff, the receptionist reports calmer mornings. These are observations, and they count.
+
+## Decide what you will do
+
+The most important sentence is written before the start: **"If we see X by Y, we will do Z. If we do not, we will do W."** It protects you from yourself. After four weeks of work, everybody wants to see a success.
+
+Set the line at which you would be content, and the line below which you would stop. Between them you will have to think. That is allowed.
+
+## When numbers are the wrong tool
+
+If only 50 people use something, percentages jump around. Three people more, and you have "growth of 6 percent". Talk to them.
+
+Do not define a measure for every small change. Choose one for the problem and leave the rest alone.
+
+And watch out for a well-known effect: when a measure becomes a target for people, they begin to work on the measure and not on the thing. If support staff are judged by short calls, the calls get shorter and the problems stay. If this happens, change the measure. It has done its job.

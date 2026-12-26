@@ -1,0 +1,296 @@
+---
+id: "4.3"
+title: Map the journey and context
+module: 4
+order: 3
+minutes: 38
+topics:
+  - journey-mapping
+  - mapping-context
+summary: Draw what happens before, during and after your product, and find the moment that matters most.
+objectives:
+  - Map a journey from evidence, with stages, actions and feelings
+  - "Describe the context: people, places, tools and rules around the user"
+  - Choose the one moment to improve and defend the choice
+situation: |-
+  A furniture store has a problem with returns. The return page on the website is good. In tests, nine of ten people fill it in within three minutes. Still, people complain about returning things more than about anything else.
+
+  The web team is sure of itself. The page works. The warehouse says that parcels arrive without a number. Customer service says that people call "just to ask". The driver says that nobody is at home.
+
+  You sit in a room with all four teams for the first time. Each has a slide with green numbers.
+
+  You ask a simple question: "What does the customer do between filling in the page and getting the money?" Everyone looks at someone else.
+firstTry:
+  component: Sort
+  title: Where does the journey begin?
+  intro: A customer returns a lamp. Put the events in the stage in which they belong. Some of them belong to nobody's department.
+  data:
+    groups:
+      - id: before
+        label: Before the return page
+      - id: on
+        label: On the page
+      - id: after
+        label: After the page
+    cards:
+      - id: screw
+        text: Notices that a screw is missing and looks for it in the box again
+        answer:
+          - before
+        why: For the customer the return begins here, with annoyance. No team knows about it.
+      - id: box
+        text: Realizes that the packaging was thrown away on Sunday
+        answer:
+          - before
+        why: This decides whether the return is easy, long before the website.
+      - id: form
+        text: Fills in the form
+        answer:
+          - on
+        why: Three minutes, tested and green. It is the only part that somebody measures.
+      - id: printer
+        text: Has no printer for the label
+        answer:
+          - after
+        why: The page says "print the label" and considers itself done.
+      - id: wait
+        text: Stays at home between 8 and 18 for the driver
+        answer:
+          - after
+        why: For the customer, this is the most expensive part of the whole thing.
+      - id: money
+        text: Checks for two weeks if the money has arrived
+        answer:
+          - after
+        why: This is where the "just to ask" calls come from.
+    debrief: The page is three minutes of a journey that takes three weeks. All teams have green numbers because each one measures its own part. The customer experiences the gaps.
+case:
+  company: USA.gov and Linda
+  story: |-
+    USA.gov is the website that helps people in the United States find government services. In 2015 the team knew a lot about each channel: website statistics, calls, surveys. But it did not know how people moved between them.
+
+    So they chose a persona called Linda, who is looking for financial help from the government. It is one of the most frequent reasons for a visit or a call. From their own data and from searches on Google they put together her path, step by step, and taped it to a wall.
+
+    Then they invited colleagues and managers to four sessions. They added what Linda does, what happens behind the scenes, and how she might feel. Then they marked the worst points and collected ideas for them.
+  question: They got 110 ideas out of four sessions. Is this a success?
+  takeaway: |-
+    Only a beginning. The team itself writes that the work does not end with a map. They sorted the ideas, put them on a list and chose a few for their goals for the next quarter, such as a better phone menu.
+
+    Note how they built the path: it came from data about what people searched for and where they went. The feelings came from the people in the room. That is a weaker source, and in your own map you should show the difference.
+  caveat: The article appeared soon after the sessions. It does not report whether the improvements worked. And it does not mention that citizens took part in the sessions.
+  sources:
+    - title: "Journey mapping the customer experience: A USA.gov case study, Digital.gov"
+      url: https://digital.gov/2015/08/12/journey-mapping-the-customer-experience-a-usa-gov-case-study
+      checkedOn: 2026-12-26
+practice:
+  - component: Canvas
+    title: Map a journey and choose the moment
+    intro: Fictional practice data. A town introduces a repair service for broken household appliances. People can bring things in once a week. Many of them never pick their appliance up again.
+    data:
+      task: |-
+        Map the journey of Joost, 58, who brings in his radio. Fill in every cell for which you have evidence. Where you have none, write a question mark and what you would like to know.
+
+        At the end, look for the moment that you would change first. It is not necessarily the one with the worst mood.
+      layout: matrix
+      evidence:
+        - id: j1
+          text: The radio belonged to his father. He put off going there for two months.
+        - id: j2
+          text: He found out about it from a poster in the library. It did not say what they repair.
+        - id: j3
+          text: He stood in line for 40 minutes. "But the people were nice."
+        - id: j4
+          text: "The volunteer said: \"We'll have a look at it. Come by again.\""
+        - id: j5
+          text: He got no slip of paper and no date.
+        - id: j6
+          text: He went there two weeks later. It was not ready. He took the bus, 35 minutes each way.
+        - id: j7
+          text: '"I did not want to be a nuisance. They do it for free."'
+        - id: j8
+          text: On the shelf in the workshop there are 31 finished appliances without a phone number.
+      columns:
+        - id: hear
+          label: Hears about it
+        - id: bring
+          label: Brings it in
+        - id: wait
+          label: Waits
+        - id: get
+          label: Picks it up, or not
+      rows:
+        - id: does
+          label: Does
+          hint: What happens, from his point of view
+        - id: feels
+          label: Thinks and feels
+          hint: With evidence, or with a question mark
+        - id: context
+          label: Context
+          hint: People, place, things, rules, time
+        - id: behind
+          label: Behind the scenes
+          hint: What does the workshop do or not do?
+      rubric:
+        - Is every feeling supported by a card or marked as a question?
+        - Did you include the time before and after the visit to the workshop?
+        - Does the context contain something outside the workshop, such as the bus or his father?
+        - Did you choose one moment and explain what it causes?
+      example:
+        - label: Hears about it
+          notes:
+            - Sees a poster in the library. Unsure if they repair radios. (card 2)
+            - The radio is a memory, not a device. Two months of hesitation. (card 1)
+        - label: Brings it in
+          notes:
+            - 40 minutes in line, in a good mood. (card 3)
+            - '"Come by again." No slip, no date. (cards 4 and 5)'
+            - "Behind the scenes: nobody writes down a phone number. (card 8)"
+        - label: Waits
+          notes:
+            - Does he think about it? Did he try to call? I would ask him.
+        - label: Picks it up, or not
+          notes:
+            - 70 minutes on the bus for nothing. (card 6)
+            - Does not ask again, so as not to be a nuisance. (card 7)
+        - label: The moment I would change
+          notes:
+            - The handover. The lowest point is the wasted trip, but it begins with "come by again". A slip with a number and a phone call would prevent the trip and empty the shelf.
+      exampleWhy: The queue looks like the obvious problem, with its 40 minutes. But he enjoyed it. The damage begins at a moment in which everybody was friendly. Without a map you would have repaired the queue.
+projectStep:
+  prompt: |-
+    Map the journey of your persona in your project. Choose one goal and begin at least one stage before your product appears.
+
+    Then describe the context, and choose the moment on which you will concentrate from now on.
+  artifact:
+    type: journey
+    title: Journey map
+  buildsOn:
+    - "3.3"
+    - "3.5"
+    - "4.1"
+  fields:
+    - id: persona-situation-and-goal
+      label: Persona, situation and goal
+      hint: One sentence
+      rows: 2
+    - id: stages-one-per-line
+      label: Stages, one per line
+      hint: What they do, and how they feel, with the source
+      rows: 7
+    - id: context
+      label: Context
+      hint: People, place, things, rules, time
+      rows: 4
+    - id: the-moment-i-choose
+      label: The moment I choose
+      hint: What does it cause? Why this one and not the lowest point?
+      rows: 4
+    - id: what-i-drew-without-evidence
+      label: What I drew without evidence
+      rows: 2
+  rubric:
+    - Does the journey begin before the product and end after it?
+    - Are the feelings supported by the interviews?
+    - Does the context include people other than the user?
+    - Did you choose one moment and give a reason?
+  example: |-
+    **Who (Clinic Queue).** Someone with a job and an appointment at 9:40.
+
+    **Stages.** *Books:* does not know which type of appointment to choose, and calls to be safe. *The morning:* leaves early, "you never know". *Arrives:* gives their name, hears "please take a seat". *Waits:* listens for their name, does not dare go to the toilet. *Goes in:* 50 minutes later, tense. *Afterwards:* tells the employer again that it took longer.
+
+    **Context.** The employer, who wants a time. A full room. A rule that names may not be shown on screens. A receptionist who knows about the delay and has no way to say it.
+
+    **Moment.** "Please take a seat." The lowest point comes later, but here the person at the desk knows something that the patient needs.
+
+    **Without evidence.** What people do in the evening after a bad visit.
+  exampleWhy: The chosen moment is small and unspectacular. It is chosen because it causes the tension of the next 50 minutes. And the receptionist appears as a person with a problem, not as an obstacle.
+fieldTask:
+  prompt: Draw the journey of the last thing you returned, repaired or complained about. Mark the point at which you did not know what would happen next. Who in that company would have known?
+  minutes: 20
+videos:
+  - id: M0I5gdoon6o
+    title: The 5 Steps to Customer Journey Mapping
+    channel: NNgroup
+    minutes: 2.7
+    why: The five steps of creating a journey map, briefly explained.
+    watchFor: At which step does evidence come in?
+    checkedOn: 2026-12-26
+  - id: PIw-ooBJLS0
+    title: Common Journey Mapping Mistakes
+    channel: NNgroup
+    minutes: 4
+    why: Typical mistakes, several of which turn maps into decoration.
+    watchFor: Which of the mistakes was hardest to avoid with Joost?
+    checkedOn: 2026-12-26
+readings:
+  - title: Journey mapping 101
+    url: https://www.nngroup.com/articles/journey-mapping-101/
+    publisher: Nielsen Norman Group
+    why: The parts of a map and the terms, with good examples.
+    checkedOn: 2026-12-26
+  - title: Map and understand a user's whole problem
+    url: https://www.gov.uk/service-manual/design/map-a-users-whole-problem
+    publisher: GOV.UK Service Manual
+    why: How government teams look beyond their own website.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Each team reports good numbers, but customers complain. What do you draw?
+    a: One customer's journey across all teams, from before the first contact until after the last. The problems are usually in the gaps.
+  - q: The curve of feelings has a very low point. Do you start there?
+    a: Check what causes it first. The repair is often one stage earlier than the pain.
+  - q: A workshop without users produced a beautiful journey map. How do you treat it?
+    a: As a draft of assumptions. Mark what is without evidence and check it with a few people.
+  - q: Someone behaves strangely in your data. Where do you look?
+    a: "At the context: other people, the place, things, rules, and what happens before and after."
+  - q: The team wants one journey map for all customers. What do you say?
+    a: One persona, one situation, one goal. An average journey belongs to nobody. Make a second map if a second group really differs.
+---
+
+A **journey map** shows what one kind of person goes through to reach a goal, over time and across all the parts of a company. Its value lies in the gaps between departments, because that is where nobody is looking.
+
+## What goes on the map
+
+Choose **one persona, one situation, one goal**. "A customer returns a lamp with a missing screw." Then build it in rows.
+
+<Table caption="Three stages of the return. In a real map, you add the evidence under each cell." head={["", "Notices it", "Sends it back", "Waits"]} rows={[["Does", "Searches the box twice, looks for the receipt", "Fills in the form, borrows a printer", "Looks at the bank account every few days"], ["Thinks", "\"Was it me?\"", "\"Why do I need paper?\"", "\"Has it arrived at all?\""], ["Feels", "Annoyed", "Busy, but all right", "Powerless"], ["Touches", "Box, manual", "Website, printer, neighbor", "Bank, hotline"], ["Behind it", "Nobody", "Web team, courier", "Warehouse, accounting"]]} />
+
+Begin **before** your product and end **after** it. The stages should be named from the person's point of view. "Waits", not "Processing".
+
+The line for feelings is often drawn as a curve. Do not draw it by instinct. Every high and low needs something someone said or did. If you are guessing, use a dotted line.
+
+## Mapping context
+
+The journey shows what happens over time. The **context** shows what surrounds the person while it is happening. The same screen works in a quiet office and fails in a stairwell. Ask about five things:
+
+- **People.** Who else is involved? Who helps, who decides, who is waiting?
+- **Place.** Noise, light, one free hand, no reception?
+- **Things.** Paper, printer, old phone, shared computer?
+- **Rules.** Laws, deadlines, unwritten rules in the family?
+- **Time.** What happened just before? What has to happen next?
+
+<Fig caption="A context map for the return. The product is one circle among many, and not the biggest one.">
+<svg viewBox="0 0 560 250" role="img" aria-label="Context map. In the middle: the person with the lamp. Around it: the website, a neighbor with a printer, the driver, the bank account, the two-week rule, and the partner who bought the lamp."><g class="f-line"><line x1="280" y1="125" x2="95" y2="55"/><line x1="280" y1="125" x2="275" y2="35"/><line x1="280" y1="125" x2="465" y2="55"/><line x1="280" y1="125" x2="95" y2="195"/><line x1="280" y1="125" x2="285" y2="218"/><line x1="280" y1="125" x2="465" y2="195"/></g><g class="f-fill"><rect x="200" y="98" width="160" height="54" rx="4"/><rect x="25" y="34" width="140" height="42"/><rect x="205" y="12" width="140" height="42"/><rect x="395" y="34" width="150" height="42"/><rect x="25" y="174" width="140" height="42"/><rect x="215" y="196" width="140" height="42"/><rect x="395" y="174" width="150" height="42"/></g><rect x="25" y="34" width="6" height="42" class="f-hot"/><text x="216" y="122">Has a lamp with</text><text x="216" y="140">a missing screw</text><text x="42" y="60">Our website</text><text x="216" y="38">Neighbor: printer</text><text x="406" y="60">Driver, 8 to 18</text><text x="36" y="200">Bank account</text><text x="226" y="222">14-day rule</text><text x="406" y="200">Partner chose it</text></svg>
+</Fig>
+
+Context explains behavior that looks strange from the office. She does not call because she is impatient. She calls because her partner asks every evening whether the money has come.
+
+## Find the moment that matters
+
+When the map is finished, many teams hang it on a wall and are proud. Now the real work starts. Choose **one** moment. The lowest point of the curve is a good candidate, but ask three things about it:
+
+1. Does it change what people do afterwards, for example whether they buy again?
+2. Can we influence it?
+3. Does it cause other problems? The wait causes the calls.
+
+Often the worst moment is a consequence. People feel powerless while waiting because, at the previous step, nobody told them how long it would take. Then the repair is one stage earlier than the pain.
+
+## Make it together
+
+Ask people from every team that touches the journey to join in, for two hours, with the evidence on the table. The map gets better because the driver knows things that you do not. And the green slides disappear by themselves, because everyone can now see what lies between them.
+
+## When not to make one
+
+For a single screen or a clear bug, a journey map is too much. If you have no research, you will draw your own assumptions, in beautiful colors. A workshop with colleagues can produce a first draft, but call it a draft and check it with five customers.
+
+Do not map everybody at once. "The customer journey" for all customers contains only averages, and nobody has an average day. One person, one goal. If a second one is really different, make a second map.

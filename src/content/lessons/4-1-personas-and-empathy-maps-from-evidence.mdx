@@ -1,0 +1,313 @@
+---
+id: "4.1"
+title: Personas and empathy maps from evidence
+module: 4
+order: 1
+minutes: 39
+topics:
+  - empathy-maps
+  - personas
+summary: Build empathy maps and personas in which every line can be traced back to something a real person said or did.
+objectives:
+  - Build an empathy map that separates what people say from what they do
+  - Group people by behavior and not by age or job
+  - Spot invented details in a persona and remove them
+situation: |-
+  On the wall of your new office hangs a poster. "Busy Barbara, 34. Marketing manager. Loves yoga, coffee and her dog Milo. Tech-savvy. Wants to save time." She smiles out of a stock photo.
+
+  You work on an app for reporting damage in rental apartments. The team is arguing about whether people should have to add a photo. "Barbara would love that," says the developer. "Barbara has no time for that," says the product manager.
+
+  Both of them look at the poster. It does not answer.
+
+  You ask who Barbara is based on. There is a short pause. "A workshop," somebody says. "Before my time." You have six interviews with real tenants in your bag. What would have to be on the poster for it to settle this argument?
+firstTry:
+  component: Sort
+  title: What on the poster helps?
+  intro: The team has to decide if a photo should be required. Sort the lines by how much they help.
+  data:
+    groups:
+      - id: helps
+        label: Helps to decide
+      - id: deco
+        label: Decoration
+      - id: risky
+        label: Sounds useful, but is a guess
+    cards:
+      - id: dog
+        text: Has a dog called Milo
+        answer:
+          - deco
+        why: It makes her likable. It does not change a single screen.
+      - id: save
+        text: Wants to save time
+        answer:
+          - risky
+        why: Everybody does. It can be used for both sides of the argument, and that is exactly what happened.
+      - id: kids
+        text: Reports damage in the evening, when the children are asleep, with the light off
+        answer:
+          - helps
+        why: Now you know that a photo of a dark leaking pipe will be bad, and that she may only have a minute.
+      - id: tech
+        text: Is tech-savvy
+        answer:
+          - risky
+        why: What did she do that shows it? People are skilled with one thing and lost with another.
+      - id: afraid
+        text: Took photos of the damage, but did not send them. She was afraid that she would have to pay
+        answer:
+          - helps
+        why: A behavior and a reason. The question is no longer whether she can take a photo, but what she thinks will happen with it.
+      - id: age
+        text: Is 34 years old
+        answer:
+          - deco
+        why: Age rarely explains behavior. Two people of 34 can be further apart than one of 34 and one of 70.
+    debrief: Useful lines describe behavior in a situation, with a reason. Nice lines make the person feel real. If a persona has only nice lines, everyone can use it to prove their own opinion.
+case:
+  company: Alan Cooper and Kathy
+  story: |-
+    In 1983 the programmer Alan Cooper was writing a project management program on his own. Before that he had talked with seven or eight people who might use it. One of them was a woman called Kathy, who worked at an advertising agency. Her job was known as "traffic": she made sure that every project had enough people, and that nobody sat around.
+
+    Computers were slow then. Each day he had to wait an hour or more until his program was ready to run. He used that time to walk across a golf course and hold conversations aloud. He played a project manager who was loosely based on Kathy and who asked him for functions. Some golfers were puzzled.
+  question: It sounds like a man inventing a customer. What makes this different from Busy Barbara?
+  takeaway: |-
+    Kathy existed, and he had talked with her at length. She was a filter: would she need this often, rarely or never? Cooper wrote that this helped him to separate what is needed all the time from what is needed once in a while.
+
+    He also did not try to imagine "all project managers". One specific person made his decisions sharper. What we call a persona started as a way of asking questions, not as a poster. If yours cannot be asked anything, it is a poster.
+  caveat: Cooper told this story himself, many years later. It shows where the idea came from. It does not prove that personas make products better, and researchers still disagree about that.
+  sources:
+    - title: Personas and the Role of Design Documentation, Boxes and Arrows, quoting Cooper
+      url: https://boxesandarrows.com/personas-and-the-role-of-design-documentation/
+      checkedOn: 2026-12-26
+practice:
+  - component: Canvas
+    title: Build both from evidence
+    intro: Fictional practice data. Six tenants talked about reporting damage. Build an empathy map for one of them and then a persona for the pattern.
+    data:
+      task: |-
+        Use the evidence cards. Add a note to each section, and link it to the card it came from. If you have nothing for a section, write the question that you would ask.
+
+        The first four sections are about Nadia only. The last four describe a pattern that several tenants share.
+      layout: board
+      evidence:
+        - id: e1
+          text: 'Nadia: "I wrote it down for tomorrow. Then it was tomorrow for nine days."'
+        - id: e2
+          text: Nadia emptied the bucket every morning before work.
+        - id: e3
+          text: 'Nadia: "The last time something broke, they asked if we had been careful."'
+        - id: e4
+          text: Nadia turned red when she talked about the neighbor below, who had a wet ceiling.
+        - id: e5
+          text: Osman repaired a socket himself. "Before they come and look at everything."
+        - id: e6
+          text: Ida reports everything on the same day by email, with photos and a list.
+        - id: e7
+          text: Pavel took photos and did not send them. "You never know what they do with it."
+        - id: e8
+          text: Greta calls. "Then I hear if they are annoyed."
+        - id: e9
+          text: Lukas has never had any damage in his flat.
+      sections:
+        - id: says
+          label: Nadia says
+          hint: Quotes only
+          min: 1
+        - id: does
+          label: Nadia does
+          hint: Actions, seen or described
+          min: 1
+        - id: thinks
+          label: Nadia probably thinks
+          hint: Your reading. Link the card that led you there.
+          min: 1
+        - id: feels
+          label: Nadia feels
+          hint: An emotion and its moment
+          min: 1
+        - id: who
+          label: "Persona: name and pattern"
+          hint: What do several of them do in the same way?
+          min: 1
+        - id: goal
+          label: "Persona: what they want to get done"
+          hint: Not "save time"
+          min: 1
+        - id: blocks
+          label: "Persona: what stops them"
+          hint: With at least two people behind it
+          min: 1
+        - id: design
+          label: What this means for the photo question
+          hint: For this persona, the screen should …
+          min: 1
+      rubric:
+        - Is each note linked to a card, or written as a question?
+        - Did you mark "thinks" as your reading and not as a fact?
+        - Is the pattern shared by at least two people and defined by behavior?
+        - Did you leave Ida out of this persona, because she acts differently?
+        - Does the last section help the team to decide about the photo?
+      example:
+        - label: Nadia says
+          notes:
+            - '"Then it was tomorrow for nine days." (card 1)'
+        - label: Nadia does
+          notes:
+            - Empties a bucket every morning and reports nothing. (card 2)
+        - label: Nadia probably thinks
+          notes:
+            - They will say that it is my fault. My reading, from her last experience. (card 3)
+        - label: Nadia feels
+          notes:
+            - Ashamed, when it reached the neighbor. (card 4)
+        - label: "Persona: name and pattern"
+          notes:
+            - The one who waits. Handles damage alone or keeps quiet, for as long as possible. (Nadia, Osman, Pavel)
+        - label: What they want to get done
+          notes:
+            - Get it repaired without being blamed or having to pay.
+        - label: What stops them
+          notes:
+            - They do not know what will happen with the report. (cards 3, 5, 7)
+        - label: What this means for the photo question
+          notes:
+            - Do not require it. Say who sees the photo and that reporting early never costs anything, if that is true.
+      exampleWhy: Greta is an interesting border case. She does report, but she calls to hear whether they are annoyed, so the same fear may be behind it. Lukas is left out completely, because he has nothing to say about the subject. The persona ends in a decision, and that is its job.
+projectStep:
+  prompt: |-
+    Build one persona for your project from the insights of lesson 3.5. Start with an empathy map of the most interesting person in your five interviews.
+
+    Leave out everything that nobody said or did. A short honest persona is better than a complete one.
+  artifact:
+    type: persona
+    title: Persona from evidence
+  buildsOn:
+    - "3.5"
+  fields:
+    - id: empathy-map-says-and-does
+      label: "Empathy map: says and does"
+      hint: With the person's name from the interview
+      rows: 4
+    - id: empathy-map-thinks-and-feels
+      label: "Empathy map: thinks and feels"
+      hint: Mark it as your reading. Where do the fields contradict each other?
+      rows: 4
+    - id: persona-name-and-pattern
+      label: "Persona: name and pattern"
+      hint: Name the behavior, not the age. Which interviews support it?
+      rows: 3
+    - id: what-they-want-to-get-done-a
+      label: What they want to get done, and what stops them
+      rows: 4
+    - id: for-this-persona-the-product
+      label: For this persona, the product should …
+      hint: Two or three sentences
+      rows: 3
+    - id: who-is-missing
+      label: Who is missing
+      hint: Whom did we not talk to?
+      rows: 2
+  rubric:
+    - Can each line be traced to an interview?
+    - Did you find at least one contradiction between saying and doing?
+    - Is the group defined by what people do?
+    - Could the persona say no to an idea of the company?
+    - Did you name people whom the research did not reach?
+  example: |-
+    **Says and does (Paid, Sofia).** She says that she is relaxed about late payments. She has waited weeks before asking, and did other things first.
+
+    **Thinks and feels (my reading).** "If I ask, I look needy." The contradiction: she calls it relaxed, but she checks her account often.
+
+    **Persona: The one who does not want to start.** Knows that the invoice is late and puts off the first message. Four of five interviews, with different jobs.
+
+    **Wants.** To be paid without the client thinking less of her. **Stops her.** The person she has to ask is the one who gives her work.
+
+    **For her, the product should** prepare a short message on the right day, in a tone she would use, and let her send it herself.
+
+    **Missing.** People who gave up freelancing because of unpaid invoices. And the clients.
+  exampleWhy: The name describes a behavior, so it could be a photographer of 52 or a designer of 31. "Let her send it herself" already argues against the idea of sending everything automatically.
+fieldTask:
+  prompt: Look at an advertisement for an app and write down the persona it seems to have in mind. Then ask one real person who uses the app what they did with it yesterday. Compare.
+  minutes: 20
+videos:
+  - id: rv9yfrV-EAs
+    title: Personas 101
+    channel: NNgroup
+    minutes: 3.7
+    why: What personas are for, and what belongs in them.
+    watchFor: Which part would you leave out for your own project?
+    checkedOn: 2026-12-26
+  - id: 9HwpR3Njq00
+    title: How to Empathy Map
+    channel: NNgroup
+    minutes: 2.9
+    why: Shows the four fields of an empathy map with an example.
+    watchFor: How does the speaker deal with fields for which there is no evidence?
+    checkedOn: 2026-12-26
+readings:
+  - title: Empathy mapping
+    url: https://www.nngroup.com/articles/empathy-mapping/
+    publisher: Nielsen Norman Group
+    why: Why and how to make one, with a template.
+    checkedOn: 2026-12-26
+  - title: Personas make users memorable
+    url: https://www.nngroup.com/articles/persona/
+    publisher: Nielsen Norman Group
+    why: A short text on why a specific person works better than "the users".
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Two colleagues use the same persona to defend opposite ideas. What does that tell you?
+    a: The persona is too vague. It needs behavior in a situation with a reason, such as "waits nine days because she fears the blame".
+  - q: In an empathy map, "says" and "does" contradict each other. What do you do?
+    a: Keep both. The gap is usually the most valuable part. Ask what could explain it.
+  - q: You have no evidence for the field "feels". What do you write?
+    a: A question for the next interview. Do not invent a feeling.
+  - q: How do you divide participants into personas?
+    a: By how they behave in the situation you design for. Not by age or job, unless these really change the behavior.
+  - q: The team has no research but wants personas for tomorrow. What do you offer?
+    a: A sheet with guesses, clearly marked, with a date for checking it. Or the names of three real users.
+---
+
+After the interviews you know a lot, and your team knows almost nothing. **Empathy maps** and **personas** carry that knowledge to people who were not there. They are containers. They are only as good as what you put into them.
+
+## Empathy map: one person, four views
+
+An empathy map collects what you know about one person, or one kind of person, in one situation. It has four fields:
+
+<Table caption="A tenant with a leaking pipe. The interesting things happen where the rows disagree." head={["Field", "What goes in", "Example"]} rows={[["Says", "Quotes", "\"I will report it tomorrow.\""], ["Does", "Actions, seen or described", "Puts a bucket under the pipe and empties it for nine days"], ["Thinks", "What they probably think. Mark it as your reading.", "They will say it was my fault"], ["Feels", "Emotions, with the moment", "Ashamed when the neighbor below complains"]]} />
+
+Look for **contradictions**. She says "tomorrow" and does nothing for nine days. This gap is worth more than all the matching notes. It points to a fear that she did not mention.
+
+Take care with "thinks" and "feels". You cannot see them. Write them down as your reading, and add the quote that led you there. If you have none, leave the field empty. An empty field is a good question for the next interview.
+
+## Persona: a pattern with a face
+
+A **persona** describes a group of people who behave alike in the situation you design for. It gets a name so that the team can talk about it.
+
+The most important decision is how you divide people. Beginners take what is easy to see: age, job, family. But these seldom predict what someone does with your product. Divide by **behavior**.
+
+1. List the behaviors in which your participants differ. For tenants: how fast do they report? Do they try to repair it themselves? Are they afraid of the costs?
+2. Place each participant on each of these lines.
+3. Look for people who keep appearing next to each other. That is a pattern.
+4. Describe two to four patterns. If you have seven, you have described your participants again.
+
+<Pair caption="The left one is easy to like. The right one can say no to an idea." weak="Invented" strong="Built from evidence" a={["Barbara, 34, marketing manager", "Loves yoga, coffee and her dog", "Tech-savvy, wants to save time", "Source: a workshop"]} b={["The one who waits (3 of 6 tenants)", "Has a bucket under the pipe for days before writing", "Is afraid that the damage will be her fault", "Every line links to an interview"]} />
+
+What should be in it? What they are trying to get done, how they do it today, what gets in the way, what they worry about, and one or two real quotes. A photo and a name are fine, as long as nobody thinks that the photo is the information.
+
+## Use them, or they die
+
+A persona proves itself in a discussion. "Should the photo be required?" The one who waits is afraid of being blamed. A required photo with no explanation feels like collecting evidence against her. So say what the photo is for, and let people send the report without it.
+
+Write such sentences while you design: "For the one who waits, this screen should …". If you never do, take the poster down.
+
+## When not to use them
+
+You do not need personas when the team meets users every week. Then real names are in everybody's head, and that is better.
+
+Do not make them if you have no research. Some teams start with quick sketches of what they *believe* and call them proto-personas. That can be useful for one reason: it makes the guesses visible. But write "guess" on it in large letters and set a date for checking it. After three months nobody remembers.
+
+And be careful with stereotypes. "Walter, 79, is afraid of technology" will soon become a joke, and then a screen that is unfriendly to everyone over 60. Ask of each line: did somebody do this, or do I expect it from people like him?
+
+Personas also hide the people you did not meet. Write down who is missing, for example tenants who do not speak the local language. Otherwise they will not exist in any discussion.
