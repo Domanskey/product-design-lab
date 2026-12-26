@@ -1,0 +1,345 @@
+---
+id: "11.1"
+title: Constraints
+module: 11
+order: 1
+minutes: 41
+topics:
+  - technical-constraints
+  - stack--platform-constraints
+  - api--data-limitations
+  - performance-constraints
+  - feasibility-assessment
+summary: Find out early what technology, data and speed allow, and design something good within those limits.
+objectives:
+  - Ask an engineer the five questions that uncover constraints
+  - Design for data that is slow, missing or wrong
+  - Judge whether an idea is feasible, with a small test
+  - Tell a hard limit from a soft one
+situation: |-
+  Your design for the bus app is finished. When you open it, you immediately see on a map where every bus is. Everybody loved it.
+
+  Now Ravi, the engineer, is sitting next to you. He scrolls in silence. Then he asks:
+
+  "Where does the position come from?"
+
+  "From … the bus?"
+
+  "From the transport company's server. It takes six seconds to answer. It gives us a position once a minute. And about every tenth bus doesn't send anything."
+
+  You look at your map. Twelve small, neat buses. "And if we do it anyway?"
+
+  "Then people will see an empty map for six seconds. After that they will see where the bus was a minute ago. And in one case out of ten they'll be waiting for a bus that has left."
+
+  You have worked on it for three weeks. How long would this question have taken on the first day?
+firstTry:
+  component: Sort
+  title: Which wall is it?
+  intro: Ravi and the team name eight limits. Some of them are truly fixed. Others can be moved if you ask.
+  data:
+    groups:
+      - id: hard
+        label: "Hard: design around it"
+      - id: soft
+        label: "Soft: ask what it would cost"
+    cards:
+      - id: a
+        text: The transport company's server takes 6 seconds
+        answer:
+          - hard
+        why: It belongs to somebody else. You cannot make it faster, but you can save the last answer.
+      - id: b
+        text: '"We have always used this map"'
+        answer:
+          - soft
+        why: A habit. Perhaps a list would even be better.
+      - id: c
+        text: Every tenth bus sends no position
+        answer:
+          - hard
+        why: You have to say it honestly to people instead of hiding it.
+      - id: d
+        text: '"That would take two weeks"'
+        answer:
+          - soft
+        why: An estimate for one solution. Ask what would be possible in three days.
+      - id: e
+        text: On iPhones an app may only load rarely in the background
+        answer:
+          - hard
+        why: A rule of the platform. Your "always up to date" must cope with it.
+      - id: f
+        text: '"The database has no field for favorite stops"'
+        answer:
+          - soft
+        why: A field can be added. That is often a matter of hours.
+      - id: g
+        text: Positions of employees must not be stored
+        answer:
+          - hard
+        why: A law. Do not look for a gap, but for a solution without it.
+      - id: h
+        text: "\"The old phones can't manage that\""
+        answer:
+          - soft
+        why: Which ones, and how many of our users? Perhaps it is 1 percent, perhaps 30.
+    debrief: "\"Not possible\" often means \"not like this\", \"not by Friday\" or \"I don't like it\". The friendly question is: \"What would have to be true for it to work?\""
+case:
+  company: Vodafone and the page that only became faster
+  story: |-
+    In 2021 Vodafone published an experiment with a page on which it advertised offers. There were two versions. They looked exactly the same and could do the same. One of them had just been made faster.
+
+    For this, the team had moved work from the phone to the server, delivered the important part of the page first, and reduced the size of pictures or only loaded them when needed. The main content appeared 31 percent sooner.
+
+    Half of the visitors, chosen at random, saw one version, and half the other. About 34,000 visits a day went to each. The faster page brought 8 percent more sales.
+  question: Nobody saw a difference between the pages. Why does this experiment concern designers, then?
+  takeaway: |-
+    Because waiting is part of what people experience, even if it does not appear in any drawing. When you compare two designs in a picture, they are equally fast. In life they are not.
+
+    And look at the means. Smaller pictures, important things first, the rest later: at least half of it are decisions that are made in the design. If you order a huge picture at the top of a page, you have also ordered its loading time. So always ask along with it: what does it cost, and what comes first?
+  caveat: The report was published by Google on its own site for web developers, and Google promotes these measures. Absolute sales figures were removed. The result applies to an advertising page. On an internal tool the effect would be different.
+  sources:
+    - title: "Vodafone: A 31% improvement in LCP increased sales by 8%, web.dev"
+      url: https://web.dev/case-studies/vodafone
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: The bus that is not there
+    intro: "Fictional practice data. You rebuild the bus app together with Ravi. Two values are running along: how useful it is at the stop, and how much people trust it. You have two weeks."
+    data:
+      meters:
+        - id: use
+          label: Useful
+          start: 30
+        - id: trust
+          label: Trust
+          start: 50
+      scenes:
+        - id: s1
+          text: The server needs six seconds. What do people see when they open the app?
+          choices:
+            - text: A beautiful animation of a driving bus, until everything is there
+              verdict: weak
+              feedback: It is charming the first time. After the tenth time in the rain, it is six seconds of nothing.
+              next: s2
+              effects:
+                use: -10
+                trust: -5
+            - text: At once the timetable of the last stop, saved on the phone. The delay is added when it arrives.
+              verdict: strong
+              feedback: 'After 0.2 seconds there is something useful. Ravi says: "I can do that by Thursday."'
+              next: s2
+              effects:
+                use: 30
+                trust: 10
+            - text: Gray placeholders in the form of the map
+              verdict: partial
+              feedback: People can see that something is coming. But they still have to wait for the first useful line.
+              next: s2
+              effects:
+                use: 5
+        - id: s2
+          text: Every tenth bus does not send its position. How do you show it?
+          choices:
+            - text: We calculate where it should be, and put it on the map
+              verdict: weak
+              feedback: Looks complete. On Tuesday, eleven people are waiting for a bus that has long gone. One of them writes to the newspaper.
+              next: s3
+              effects:
+                use: 10
+                trust: -35
+            - text: '"10:12 according to the timetable. No live data for this bus."'
+              verdict: strong
+              feedback: Less beautiful, but true. People know how much they can rely on it, and leave a little earlier.
+              next: s3
+              effects:
+                use: 15
+                trust: 25
+            - text: We leave the bus out
+              verdict: partial
+              feedback: Honest on the map, but now people think it is not coming at all.
+              next: s3
+              effects:
+                use: -15
+                trust: -5
+        - id: s3
+          text: 'Management still wants the map: "It was the reason we approved the project." Ravi estimates six weeks. You have one week left.'
+          choices:
+            - text: '"The list with the delays goes out next week. For the map we make a two-day test: one line, real data. Then we decide."'
+              verdict: strong
+              feedback: Management gets a date and an answer. The test shows that the positions on the map lag behind so much that they confuse people.
+              next: s4
+              effects:
+                use: 15
+                trust: 10
+            - text: "\"The map isn't possible technically.\""
+              verdict: partial
+              feedback: Not quite true, and the next person will find that out. You would have been better off talking about the benefit.
+              next: s4
+              effects:
+                trust: -10
+            - text: "\"Then we'll postpone everything by five weeks.\""
+              verdict: weak
+              feedback: In the meantime, everyone goes on standing in the rain, even though a useful version is ready.
+              next: s4
+              effects:
+                use: -20
+        - id: s4
+          text: "Shortly before the release, Ravi says: \"Each request costs us money. If the app asks every ten seconds, we'll be over budget in March.\""
+          choices:
+            - text: "\"The company only gives us new data once a minute anyway. Let's ask once a minute, and only while the app is open.\""
+              verdict: strong
+              feedback: Nobody loses anything, because there was nothing newer to get. The costs fall to a sixth.
+              next: end
+              effects:
+                use: 5
+                trust: 5
+            - text: '"Then only every five minutes."'
+              verdict: partial
+              feedback: Cheap, but in five minutes the bus is gone. You are saving in the wrong place.
+              next: end
+              effects:
+                use: -15
+            - text: "\"That's not my subject.\""
+              verdict: weak
+              feedback: It is, as you are the one who drew "live". Now someone else will decide what the word means.
+              next: end
+              effects:
+                trust: -10
+      ends:
+        - id: end
+          title: Two weeks later
+          text: "The app shows three lines: line, time, delay. No map. If both of your values are above 70, people use it at the stop every day, and hardly anyone asks about the map. A constraint that you know on the first day is material. On the last day it is a disaster."
+      debrief: "Ravi did not destroy your design. He told you what the world is like. Compare the first and the last version: which of the two would you want to have in the rain?"
+projectStep:
+  prompt: |-
+    Collect the constraints for your project. Talk to someone who programs, if you can. If not, look at your practice pack, and make realistic assumptions that you mark as such.
+
+    Then go through your key screen and write down for each piece of data what happens if it is slow, missing or old.
+  artifact:
+    type: constraints
+    title: Constraints
+  buildsOn:
+    - "7.7"
+    - "9.3"
+  fields:
+    - id: limits
+      label: Limits
+      hint: Technology, platform, data, speed, money and rules. Hard or soft?
+      rows: 6
+    - id: each-piece-of-data-on-the-ke
+      label: Each piece of data on the key screen
+      hint: Slow? Missing? Old? What do people see?
+      rows: 6
+    - id: what-is-there-after-one-seco
+      label: What is there after one second?
+      rows: 2
+    - id: a-question-for-a-two-day-tes
+      label: A question for a two-day test
+      hint: And what would we do with each answer?
+      rows: 3
+    - id: what-i-change
+      label: What I change
+      rows: 2
+  rubric:
+    - Did you separate hard limits from soft ones?
+    - Is there an answer to slow, missing and old for each piece of data?
+    - Is the most important thing there first?
+    - Does the test have one question and an end?
+  example: |-
+    **Limits (Clinic Queue).** Hard: no app, no names on screens. The appointment system answers only every five minutes (assumption). Text messages cost 7 cents each. Soft: "The letter can't be changed." Petra says the text can, but not the envelope.
+
+    **Data.** *Waiting time.* Slow: the last value with "as of 10:05". Missing: "We don't have a time at the moment. You will be called." Older than 15 minutes: not shown any more, because then it is guesswork. *New appointments.* Slow: "We're looking, about 5 seconds." Missing: "No free time this week. Call us or get a text when one opens up." In between taken by someone else: "This one has just gone. The next one is …"
+
+    **After one second.** Your number and your time. Both are already in the link.
+
+    **Test.** Can the system hold an appointment for ten minutes? If so, nobody is afraid of losing it. If not, I need the "keep the old one" solution.
+
+    **Change.** The time is always displayed with "as of".
+  exampleWhy: '"Older than 15 minutes: not shown any more" is a real design decision about truth. The test question is linked to the fear found in Module 10.'
+fieldTask:
+  prompt: Switch your phone to a slow connection, or use it in the basement. Open three apps. Which one shows something useful at once, and which leaves you alone?
+  minutes: 10
+videos:
+  - id: F0NYT7DIlDQ
+    title: Understanding performance with Core Web Vitals
+    channel: Chrome for Developers
+    minutes: 8.8
+    why: What the three speed measures mean, explained by the Chrome team.
+    watchFor: Which of the three can you influence most by your design?
+    checkedOn: 2026-12-26
+  - id: 4GWqJEfzvmg
+    title: Skeleton Screens vs. Progress Bars vs. Spinners
+    channel: NNgroup
+    minutes: 3.5
+    why: "Placeholder, bar or spinner: which one when?"
+    watchFor: From how many seconds on do you need a bar that shows progress?
+    checkedOn: 2026-12-26
+readings:
+  - title: Web Vitals
+    url: https://web.dev/articles/vitals
+    publisher: web.dev
+    why: The three measures and their limits, straight from the source.
+    checkedOn: 2026-12-26
+  - title: "Response times: the 3 important limits"
+    url: https://www.nngroup.com/articles/response-times-3-important-limits/
+    publisher: Nielsen Norman Group
+    why: A tenth of a second, one second, ten seconds. Known for decades and still valid.
+    checkedOn: 2026-12-26
+  - title: Skeleton screens 101
+    url: https://www.nngroup.com/articles/skeleton-screens/
+    publisher: Nielsen Norman Group
+    why: When gray placeholders help, and when they only decorate.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: An engineer says "That's not possible". What do you ask?
+    a: '"What would have to be true for it to work?" and "What would be possible in three days?" This is how you separate hard limits from soft ones.'
+  - q: Which three cases do you design for each piece of data?
+    a: It is slow, it is missing, it is old or wrong.
+  - q: Live data is missing for a bus. Do you show a calculated position?
+    a: "No, or only clearly marked as an estimate. Better: the timetable, and the sentence that there is no live data."
+  - q: Nobody knows whether an idea is feasible. What do you suggest?
+    a: "A spike: one person, one or two days, one question, code for the trash."
+  - q: Why does the size of a picture concern you as a designer?
+    a: It determines how long people wait. In a drawing you do not see it, on a cheap phone you do.
+---
+
+A constraint is something that you cannot change and that has an influence on your design. Bad designers find out about them at the end. Good ones ask on the first day, because constraints do not just forbid things. They show you where the problem really lies.
+
+## Five kinds of limits
+
+<Table caption="Five kinds, each with the question that uncovers it." head={["Kind", "Question for the engineers", "What it can mean for you"]} rows={[["Technology", "What are we building on, and what is it bad at?", "Use existing parts"], ["Platform", "What does the phone or browser allow?", "Notifications only with permission"], ["Data", "Where does it come from, how old, how often is it missing?", "'As of 10:05', gaps"], ["Speed", "How long does it take on a bad day?", "Loading states, saving in advance"], ["Money and rules", "What does each request cost? What is forbidden?", "Fewer requests, less data"]]} />
+
+An **API** is a counter at which one program asks another for something. You don't need to be able to program one. But you should ask to see one real answer. It often tells you more than an hour of conversation: which fields exist, which are empty, and what the names look like.
+
+## Designing for data that is not ideal
+
+Your drawing shows the ideal: complete, up to date, instantly there. For every piece of data, ask three questions.
+
+**What if it is slow?** Up to about a tenth of a second feels immediate. After one second you notice the waiting. After about ten, people start doing something else. Show what you know already, and load the rest afterwards. The timetable is on the phone. The position comes later.
+
+**What if it is missing?** Say so, and say what to do now. "No live position. According to the timetable: 10:12." Never an empty space, and never an invented value.
+
+**What if it is wrong or old?** Show how old it is. "1 minute ago" is honest. A smoothly moving bus that is in fact a guess is not.
+
+<Flow caption="Three layers. Each one is useful even if the next one never arrives." items={[["At once", "Timetable, saved on the phone"], ["After a few seconds", "Delay in minutes"], ["If available", "Position on the map"]]} />
+
+This is a useful pattern in general: begin with what is always true, and improve it with what may come.
+
+## Speed is a design topic
+
+You decide about speed too: with every large picture, every font, every element that moves. Three measures are widely used for web pages. **LCP**: when is the largest content visible? Good is up to 2.5 seconds. **INP**: how quickly does the page react to a tap? Good is up to 0.2 seconds. **CLS**: does the content jump while it is loading? You know the last one from tapping on the wrong thing because an advertisement appeared.
+
+So give engineers a budget: "This page must be readable after two seconds on a cheap phone." And draw the page as it looks after one second.
+
+## Is it feasible at all?
+
+If nobody knows, do not discuss it. Have someone try it. A **spike** is a small, time-limited experiment: one engineer, one or two days, one question. "Can we get the delay for one stop in less than two seconds?" The result is an answer and not a product. The code is thrown away.
+
+Ask for three versions with the effort: what can be done in three days, in two weeks, in two months? Often the three-day version contains the greatest part of the benefit.
+
+## When not to adapt
+
+Sometimes it is right to push at the limit. If the research says that people are standing in the rain and only need one piece of information, then "The server is slow" is not the end but the task.
+
+And do not limit yourself in advance. In the first round of ideas you may dream. But take an engineer along. They often know possibilities that you would never have dared to draw.

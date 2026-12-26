@@ -1,0 +1,241 @@
+---
+id: "11.2"
+title: Design systems
+module: 11
+order: 2
+minutes: 40
+topics:
+  - design-systems
+  - design-tokens
+summary: Give values names, build a shared set of parts, and change a color once and not two hundred times.
+objectives:
+  - Explain what a design system contains and whom it serves
+  - Name tokens by their job, not by their looks
+  - Replace hard-coded values and switch a theme
+  - Decide what belongs in the system and what does not
+situation: |-
+  "We need a dark version," says the boss on Monday. "By Friday. It's only colors, isn't it?"
+
+  You open the file. The text is #1C2B2A. On another page, #1D2B2A. On the invoices, #222. Somebody has used the blue of the logo for links, for the active tab, for the frame of the fields and for a picture of the sea.
+
+  Pavel, the engineer, searches in the code. "Your blue appears 214 times," he says. "In 31 places it should become lighter in the dark version. In others it has to stay as it is. Which ones?"
+
+  You look at the first. A blue line. Is it a link? A border? The sea?
+
+  There are 213 left. It is Monday, 11:20. What would you have to have done two years ago so that Friday would be possible?
+firstTry:
+  component: Sort
+  title: A name for the job
+  intro: Eight names for colors. Which ones still fit when the page turns dark or the brand turns green?
+  data:
+    groups:
+      - id: job
+        label: Says what it is for
+      - id: look
+        label: Says what it looks like
+    cards:
+      - id: a
+        text: text-main
+        answer:
+          - job
+        why: In the light it is dark, in the dark it is light. The name is always right.
+      - id: b
+        text: dark-gray
+        answer:
+          - look
+        why: In the dark version, "dark-gray" would be almost white. Then the name is lying.
+      - id: c
+        text: border-field
+        answer:
+          - job
+        why: You know at once where it belongs.
+      - id: d
+        text: blue-600
+        answer:
+          - look
+        why: A good name for a paint pot, but it does not tell you where to use it.
+      - id: e
+        text: action
+        answer:
+          - job
+        why: For everything you can press. If the brand turns green, only the value changes.
+      - id: f
+        text: logo-blue-2
+        answer:
+          - look
+        why: And where is number 1?
+      - id: g
+        text: danger-text
+        answer:
+          - job
+        why: Clear for everybody, also for the new colleague.
+      - id: h
+        text: light-bg
+        answer:
+          - look
+        why: In the dark version it will be a dark "light-bg".
+    debrief: 'Names for the look are not wrong. They belong one level lower: "blue-600" is the pot, and "action" says what we paint with it. You will need both.'
+case:
+  company: "IBM Carbon: names that never change"
+  story: |-
+    IBM has hundreds of products. Many of them are built from the same system, called Carbon. It comes in four themes: White, Gray 10, Gray 90 and Gray 100, in other words two light ones and two dark ones.
+
+    The trick lies in the division of tasks. A *token* has a *role*, for example "background" or "text, secondary". The role is the same in all themes. Only the *value* changes, meaning the actual color.
+
+    According to the documentation, developers can adapt all components by changing one set of values, without touching a single component. A product that needs a different look creates its own theme, and the parts remain the same.
+  question: "Which decision has to be made first: the colors of the dark theme, or the list of roles? What happens the other way round?"
+  takeaway: |-
+    The roles. They are the contract to which everybody adheres: designers, engineers, 100 teams. The colors can be replaced, even years later.
+
+    The other way round, you get a beautiful dark page and 214 places at which someone has to guess. For your project this means: before you choose a second color for anything, write down what the first one is *for*. If you can't, you have a paint pot but not yet a role.
+  caveat: This is the documentation of the makers. It describes how the system is intended. How consistently all the teams at IBM stick to it is not stated there.
+  sources:
+    - title: "Themes: Overview, Carbon Design System"
+      url: https://www.carbondesignsystem.com/building-blocks/foundations/themes/overview
+      checkedOn: 2026-12-26
+    - title: Color tokens, Carbon Design System
+      url: https://www.carbondesignsystem.com/building-blocks/foundations/color/tokens
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: From value to name
+    intro: A fictional screen with hard-coded values. Replace them with tokens, and then switch to the dark theme. If you have missed something, you will see it at once.
+    data:
+      variant: tokens
+      brief: 'First switch to dark, without changing anything. Look at what breaks. Then go back and give each value a role. For each one, ask: "What is it for here?" and not "Which one looks the same?".'
+      debrief: "The nasty errors are the ones that look right in the light version. A wrong role with the same color is only noticed in the dark. That is why it is worth switching back and forth now and then, even if you do not plan a dark version: it is the best test for your names."
+projectStep:
+  prompt: |-
+    Turn your style guide from lesson 7.6 into tokens. Two levels are enough: palette and role. Then write a second list of values for a dark theme, or for a different brand.
+
+    Check the contrast in both of them, as in lesson 7.4.
+  artifact:
+    type: tokens
+    title: Tokens
+  buildsOn:
+    - "7.4"
+    - "7.6"
+  fields:
+    - id: palette
+      label: Palette
+      hint: Name = value
+      rows: 5
+    - id: roles
+      label: Roles
+      hint: Role = palette, and what it is for
+      rows: 7
+    - id: second-theme
+      label: Second theme
+      hint: Role = other value, with contrast
+      rows: 5
+    - id: spacing-corners-type
+      label: Spacing, corners, type
+      rows: 3
+    - id: what-i-leave-out-on-purpose
+      label: What I leave out on purpose
+      rows: 2
+  rubric:
+    - Do the role names say what they are for?
+    - Does each role have exactly one job?
+    - Does the second theme work without renaming anything?
+    - Did you measure the contrast in both?
+  example: |-
+    **Palette (Paid).** ink-900 #1C2B2A · paper-0 #FFFFFF · paper-50 #F6F4EF · green-700 #1F6B4F · green-300 #8FD3B4 · clay-700 #A2401F · clay-300 #F0A98C
+
+    **Roles.** text-main = ink-900 (everything you read) · text-quiet = #55625F (date, notes) · surface = paper-50 (page) · surface-raised = paper-0 (cards) · action = green-700 (everything you can press, nothing else) · overdue = clay-700 (only late invoices, never errors) · border-field = #7A8683
+
+    **Dark theme.** text-main = #EDEFEA on surface #16201F: 14.6:1 · action = green-300: 9.7:1 · overdue = clay-300: 8.6:1. No name has changed.
+
+    **Spacing.** space-s 8, space-m 16, space-l 32. corner 6. type-body 17/26, type-title 24/30.
+
+    **Left out.** A role for the green of "paid". At first I used "action" for it. But then paid invoices look as if you could press them. Now it is text-main with a tick.
+  exampleWhy: 'The last paragraph shows what roles are good for: they reveal that one color had two jobs. "Never errors" is a rule that prevents a future mistake.'
+fieldTask:
+  prompt: Take screenshots of all the buttons in an app that you use a lot. Put them next to each other. How many different ones do you count, and which differences have a reason?
+  minutes: 15
+videos:
+  - id: wtTstdiBuUk
+    title: "What the #&%$ are Design Tokens?"
+    channel: UX Lord / Simplifying Design & Productivity
+    minutes: 6.6
+    why: What tokens are, explained simply.
+    watchFor: Which level of tokens does the speaker consider the most important?
+    checkedOn: 2026-12-26
+  - id: 3TpiNrZlzt4
+    title: Design Systems and Their Benefits
+    channel: NNgroup
+    minutes: 3
+    why: What a design system brings a team, and what belongs to it.
+    watchFor: Which benefit would convince your boss?
+    checkedOn: 2026-12-26
+readings:
+  - title: Design systems 101
+    url: https://www.nngroup.com/articles/design-systems-101/
+    publisher: Nielsen Norman Group
+    why: Parts, roles and three ways to start.
+    checkedOn: 2026-12-26
+  - title: Design tokens
+    url: https://designsystem.digital.gov/design-tokens/
+    publisher: U.S. Web Design System
+    why: A public system with clear explanations. See how few values they allow.
+    checkedOn: 2026-12-26
+  - title: Design token-based UI architecture
+    url: https://martinfowler.com/articles/design-token-based-ui-architecture.html
+    publisher: Martin Fowler's site
+    why: Written for engineers. Read the part about the layers, and you will be able to talk to each other.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: The page is supposed to get a dark version. Which names for colors help, and which do not?
+    a: Names for the job (text-main, action) stay right. Names for the look (dark-gray) will be wrong.
+  - q: What is the difference between "blue-600" and "action"?
+    a: The first is a value in the palette, the second a role. Pages use the role, so that the value can be changed in one place.
+  - q: How do you start with a design system?
+    a: With an inventory of what exists. Then improve the most frequent part and replace it on one page.
+  - q: A colleague builds their own button, although there is one in the system. What do you do?
+    a: Ask why. Perhaps a state is missing, or the part is hard to use. It is feedback on the system.
+  - q: When does something belong in the system?
+    a: When it is needed for about the third time, and with the same job.
+---
+
+A **design system** is the shared set of parts, rules and values from which a team builds its product. You began one in lesson 7.6: buttons with states, spacing, type. The difference is that a system exists **for several people** and **in the code as well**.
+
+<Stack caption="From the value to the page. Whoever changes something at the bottom changes everything above." items={[["Pages", "Booking, invoice, settings"], ["Patterns", "How we do forms, errors, empty lists"], ["Components", "Button, field, card, with all states"], ["Tokens", "Named values: color, spacing, type, time"]]} />
+
+In addition, there are the rules, which are often forgotten: *when* do I use what, who decides, how do I report a mistake?
+
+## Tokens: values with a name
+
+A **design token** is a decision that has been given a name. Not "#0A5CD6" is written in the code, but "action". It works on two levels, sometimes on three:
+
+<Table caption="Three levels. Pages only use the second one, or the third." head={["Level", "Example", "Answers"]} rows={[["1. Palette", "blue-600 = #0A5CD6", "Which colors do we have?"], ["2. Role", "action = blue-600", "What is it for?"], ["3. Component", "button-fill = action", "Exceptions for one part"]]} />
+
+The dark version is then a second list: "action = blue-300". The pages remain untouched. Pavel changes one line and not 214 places. And the picture of the sea stays as it is, because it was never "action".
+
+The same applies to spacing ("space-m"), corners, type, shadows and durations. Begin with color and spacing. They cause the most confusion.
+
+## Good names
+
+- **Job before looks:** "text-quiet" and not "gray-light".
+- **From large to small:** "border-field-error". That way related things are found together.
+- **As few as possible:** if nobody can explain the difference between "surface-2" and "surface-3", you need only one.
+- **The same in the design and in the code.** Otherwise you will be translating forever.
+
+## What a component has to bring along
+
+A button in a system is more than a drawing. It includes all its states (normal, pressed, focus, waiting, switched off), its limits (how long may the text be?), its behavior with the keyboard, and one sentence each on when to use it and when *not* to. "For the most important action on a page. Not twice on the same page." This one sentence prevents more chaos than any color rule.
+
+## How a system grows
+
+Not on a drawing board. First, take an **inventory**: collect all buttons that exist in the product, and put them next to each other. In most companies you will find ten or more. This page is the best argument that you can show your boss.
+
+Then choose what is used often and costs the most: button, field, message. Build it properly, with all states, accessible, with code. Replace the old ones on one page. Then the next.
+
+Name one person who looks after it, even if it is only two hours a week. Without a contact, every system becomes a museum. A system is a product, and its users are your colleagues. If it is difficult to use, they will build their own button. So measure how much it is used, and listen to why it isn't.
+
+## When not to build one
+
+If you are three people with one product, a page with tokens and ten components is enough. A large system would keep you busy with itself.
+
+Do not put anything in that is needed only once. Wait until something occurs for the third time. And do not confuse uniform with good. If a rule gets in the way of a good solution, first ask if the rule is still right. Exceptions are news from reality. Collect them.
+
+Large, public systems such as those by IBM or the American government are excellent for learning. But copying them completely means carrying the answers to questions that you do not have.

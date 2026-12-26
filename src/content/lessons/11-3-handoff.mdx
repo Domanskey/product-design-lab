@@ -1,0 +1,307 @@
+---
+id: "11.3"
+title: Handoff
+module: 11
+order: 3
+minutes: 38
+topics:
+  - design-handoff
+  - specs
+  - figma-dev-mode
+  - zeplin
+summary: Hand over a design so that nobody has to guess what happens when things go wrong.
+objectives:
+  - Write a spec that describes behavior as well as looks
+  - Find the gaps in a handoff before an engineer does
+  - Use Dev Mode or Zeplin for what they are good at
+  - Set up a handoff that begins before the design is finished
+situation: |-
+  Friday, 17:10. You put the link in the channel: "Design is ready 🎉". Forty screens, neatly named. You close your laptop.
+
+  Monday, 9:00. Eleven questions from Mila, the engineer.
+
+  "What happens if the name has 40 characters?"
+
+  "What does the button look like while it's saving?"
+
+  "Is 'Delete' final?"
+
+  "What does the page look like without any entries?"
+
+  "On the phone, does the table become a list?"
+
+  By the time you answer, it is Tuesday. Mila has not waited. For the empty page, she has written "No data". For the long name: it is cut off after 20 characters. That is a pity for Alexandra Papadopoulou-Winterbottom.
+
+  You are annoyed for a moment. Then you search your file for the long name. It isn't there. Who made this decision?
+firstTry:
+  component: Sort
+  title: What did the spec leave open?
+  intro: A form in which you enter your address. The design shows it filled in and correct. Which points does Mila have to know before she begins, and which ones can she see for herself?
+  data:
+    groups:
+      - id: say
+        label: Has to be in the spec
+      - id: see
+        label: Visible in the file
+    cards:
+      - id: a
+        text: The color of the button
+        answer:
+          - see
+        why: She can click on it and see the token.
+      - id: b
+        text: What happens after pressing "Save"
+        answer:
+          - say
+        why: A picture does not show time.
+      - id: c
+        text: The distance between two fields
+        answer:
+          - see
+        why: The tool measures it.
+      - id: d
+        text: Whether the postcode is checked while typing or afterwards
+        answer:
+          - say
+        why: A decision about behavior. Both are possible, and they feel very different.
+      - id: e
+        text: What appears if the connection is lost
+        answer:
+          - say
+        why: The classic. Without a specification, it will be nothing.
+      - id: f
+        text: The font size of the title
+        answer:
+          - see
+        why: In the file, as a type style.
+      - id: g
+        text: What a screen reader says at the error message
+        answer:
+          - say
+        why: You can't see it, so nobody will think of it.
+      - id: h
+        text: What happens on a narrow phone
+        answer:
+          - say
+        why: Unless you have drawn it. Then mention where.
+    debrief: "What can be measured is taken over by the tool. Your job is what cannot be seen: time, rules, errors, reasons."
+case:
+  company: "GitLab: the design does not end at the handoff"
+  story: |-
+    GitLab builds software for developers, and almost everybody works from a distance. So a lot is written down there. The company's handbook is public, including the way designers work.
+
+    In it there is a remarkable sentence: a design does not end with the handoff. Designers are involved in building until the end. They start with the simplest form that communicates the idea and move to a working prototype early. This is developed further into the product, and is not redrawn as a specification for somebody else.
+
+    Engineers are involved early, for the question of what is feasible, but also for their view of the design. And together with product management, they decide what is a "must" for the first version. The rest is noted down for later.
+  question: If everybody works on the same prototype, do you still need a spec at all?
+  takeaway: |-
+    Yes, but a different one. Measurements and looks are in the prototype, and nobody has to write them down a second time. What remains is what you cannot see in it: why it is like this, what happens at the edges, what was deliberately left out.
+
+    The way of working has a condition. Designers have to be able to work close to the code, and the team has to be stable. If you hand over to an outside company in another time zone, you will need more in writing. So choose the amount of spec by the distance between people.
+  caveat: A handbook describes how a company wants to work. Whether each team does it like that every day cannot be seen from the outside. It is also changed often. This is the state of December 2026.
+  sources:
+    - title: Product Designer Workflow, The GitLab Handbook
+      url: https://handbook.gitlab.com/handbook/upstream-studios/product-design/workflow/
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: Fill the gaps
+    intro: A spec has been started for a fictional parcel service. Mila begins tomorrow at 9:00, and you will be on a plane.
+    data:
+      context: |-
+        **Screen: "Leave the parcel with a neighbor" (Fictional practice data)**
+
+        *Why:* one in six parcels is not delivered at the first attempt.
+
+        *Layout:* Title "Who can accept it?". Field "Name of the neighbor". Field "House number". Button "Save".
+
+        *When it works:* green message "Done!".
+
+        *Notes by the designer:* "Handle errors nicely. Should also work on mobile. Animation: smooth."
+
+        **What Mila knows:** saving takes between 0.5 and 8 seconds. After the driver has loaded the parcel (about 7:00), nothing can be changed any more. Some names are very long. The server only accepts house numbers in the same street.
+      task: Write the missing behavior so that Mila does not have to ask or guess. If, then. With the exact words that people will see.
+      fields:
+        - id: states
+          label: States
+          rows: 5
+          hint: Empty, saving, saved, failed
+        - id: rules-and-limits
+          label: Rules and limits
+          rows: 5
+          hint: Name, house number, time
+        - id: all-messages-word-for-word
+          label: All messages, word for word
+          rows: 5
+        - id: small-phone-keyboard-screen
+          label: Small phone, keyboard, screen reader
+          rows: 3
+        - id: what-i-leave-to-mila
+          label: What I leave to Mila
+          rows: 2
+      rubric:
+        - Can you find an answer for the case of 8 seconds?
+        - Is it clear what happens after 7:00?
+        - Does each error message say what to do now?
+        - Is there anything left like "nicely" or "smooth"?
+        - Do you say what may be decided freely?
+      example: |-
+        **States.** *Empty:* both fields empty, button active (if you press it, the messages appear at the fields). *Saving:* from 0.5 seconds on, the button shows "Saving …" and does not react. From 5 seconds on, below it: "This is taking longer than usual." *Saved:* the form disappears. In its place: "Mrs. Adler, number 14, will accept it." and "Change". *Failed:* everything stays filled in, message above the button.
+
+        **Rules.** Name: 2 to 80 characters, wraps, is never cut off. House number: digits and a letter, checked when leaving the field. After loading: the form is not shown at all, only the sentence below.
+
+        **Messages.** "Please enter the name on the doorbell." · "We can only leave it in your street. Please check the number." · "Not saved. Check your connection and try again." · "Your parcel is already on its way. Please put a note on the door for the driver."
+
+        **Everyone.** Below 600 pixels the fields are below each other. Order: name, number, button. "Saved" is announced, the focus goes to "Change". No movement except a 150 ms fade.
+
+        **To Mila.** How often the app tries again in the background. And if 5 seconds is a bad threshold, take a better one and tell me.
+      exampleWhy: '"Button active although empty" is a decision that would otherwise have been guessed. The message after 7:00 gives people a way out in the real world, a note on the door. And the last part shows trust.'
+projectStep:
+  prompt: |-
+    Write the spec for your key screen and the two states that follow it. Use the seven questions, and take the tokens from the last lesson and the states from 6.5.
+
+    Then let someone read it who does not know the project. Ask: "What would you build?"
+  artifact:
+    type: spec
+    title: Handoff spec
+  buildsOn:
+    - "6.5"
+    - "8.1"
+    - "11.1"
+    - "11.2"
+  fields:
+    - id: why
+      label: Why
+      rows: 1
+    - id: states
+      label: States
+      hint: What does each look like, and when does it appear?
+      rows: 6
+    - id: behavior
+      label: Behavior
+      hint: If, then
+      rows: 6
+    - id: limits
+      label: Limits
+      hint: Length, number, time
+      rows: 3
+    - id: all-texts
+      label: All texts
+      rows: 5
+    - id: adapting-and-access
+      label: Adapting and access
+      rows: 3
+    - id: open-and-yours-to-decide
+      label: Open, and yours to decide
+      rows: 2
+  rubric:
+    - Could somebody begin tomorrow without you?
+    - Are all sentences about behavior written as "if, then"?
+    - Are slow, missing and failed covered?
+    - Did you use tokens and not values?
+    - Did the test reader find a gap?
+  example: |-
+    **Why (Clinic Queue).** Whoever is late says so, instead of staying away.
+
+    **States.** *Normal:* number, waiting time, two buttons. *Loading:* number at once (it is in the link), below "Looking up the waiting time …". *No time available:* "You will be called. Please stay close by." *Changed:* new time, large, old one struck through.
+
+    **Behavior.** If someone presses "I'll be late", then three times follow. If a time is chosen, then it is held for ten minutes. If the ten minutes pass, then: "The time has been released. Your old appointment still applies." If the network fails, then nothing is changed, and it says so.
+
+    **Limits.** Waiting time in steps of 5 minutes. Over 90: "more than 90 minutes". Code: 8 characters, hyphen optional.
+
+    **Texts.** (Table, 14 lines, four languages.)
+
+    **Access.** Heading, time, buttons, in this order. New waiting time is announced at most every 5 minutes. Buttons space-m apart, at least 48 high.
+
+    **Yours.** How the ten minutes are measured. My reader asked, "And what if I'm called up during that time?" I had not thought of that. Now: the call takes precedence, the choice is closed.
+  exampleWhy: The reader's question was worth the whole effort. "Hyphen optional" comes from the second test in lesson 10.6, so the findings really flow into the spec.
+fieldTask:
+  prompt: Explain to someone by phone or in writing how to make your favorite sandwich. The person may only do exactly what you say. What did you leave out because it was a matter of course for you?
+  minutes: 15
+videos:
+  - id: __ABPkb0aF8
+    title: "Figma tutorial: Intro to Dev Mode"
+    channel: Figma
+    minutes: 4.4
+    why: A short introduction to Figma's mode for developers.
+    watchFor: Which questions of your spec does it answer, and which not?
+    checkedOn: 2026-12-26
+  - id: T_SuiMdNUNI
+    title: "Design to Development Handoff: How to Get It Right"
+    channel: Eleken
+    minutes: 3.7
+    why: A design agency shows how it hands over.
+    watchFor: Which of its steps takes place before the design is finished?
+    checkedOn: 2026-12-26
+readings:
+  - title: Guide to Dev Mode
+    url: https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode
+    publisher: Figma Help Center
+    why: What developers see. Look at your own file that way once.
+    checkedOn: 2026-12-26
+  - title: Zeplin Help Center
+    url: https://support.zeplin.io/en/
+    publisher: Zeplin
+    why: "If your team uses Zeplin: publishing, styles and versions."
+    checkedOn: 2026-12-26
+  - title: Guide to developer handoff
+    url: https://www.figma.com/best-practices/guide-to-developer-handoff/
+    publisher: Figma
+    why: How to organize a file so that others can find their way around.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: What does Dev Mode or Zeplin tell an engineer, and what not?
+    a: "Measurements, styles, assets and what is ready. Not: what happens on errors, when it is slow, and why it is like this."
+  - q: How do you write behavior in a spec?
+    a: As if, then, with exact words and limits. "If saving takes longer than one second, then …"
+  - q: 'Your note says: "Handle errors nicely". What is missing?'
+    a: Which errors there are, what appears where, word for word, and what remains of the entries.
+  - q: The engineer builds something different from what you meant. What do you check first?
+    a: Whether it was in the spec. A misunderstanding is usually a gap in it.
+  - q: How long does a spec need to be?
+    a: Long enough that the other person can begin tomorrow without you. The closer you work together, the shorter.
+---
+
+**Handoff** is the point at which a design passes to the people who build it. The name is misleading. It sounds like a relay race: I run, I hand over the baton, I am done. In reality it is more like a kitchen, in which the cook and the waiter talk all evening long.
+
+## What belongs in a spec
+
+A **spec** answers the questions that a picture cannot answer. Seven are almost always enough:
+
+<Table caption="Seven questions for each screen. If you cannot answer one, the design is not finished." head={["Question", "Example"]} rows={[["1. Why does it exist?", "So that parcels arrive at the first attempt"], ["2. Which states?", "Empty, loading, error, done, too much"], ["3. What happens when?", "Check the postcode when leaving the field"], ["4. What are the limits?", "Name up to 80 characters, wraps, never cut off"], ["5. What does it say?", "Every message, word for word"], ["6. How does it adapt?", "Below 600 pixels: a list"], ["7. For everyone?", "Order of focus, labels, announcements"]]} />
+
+The first one is the most important. If Mila knows *why*, she will answer the twentieth question correctly without you.
+
+## Writing down behavior
+
+Write behavior as **if, then**: "If saving takes longer than one second, the button shows 'Saving …' and cannot be pressed. If it fails, the entries remain and the message appears above the button."
+
+Give numbers wherever you would otherwise write an adjective. "Fast" becomes "150 milliseconds". "Not too long" becomes "80 characters". And test your spec with the worst case: the longest name, the slowest connection, the emptiest list, the smallest phone. If the design survives these four, it will survive everyday life.
+
+Also write down what you have *not* designed. "Sorting is missing on purpose, comes in version two" saves a question, and stops anybody from inventing something helpful.
+
+## What tools are for
+
+**Figma** has a mode for developers, *Dev Mode*. In it you can see measurements, tokens and code suggestions for each element. You can mark parts as "ready for development", leave notes on the spot and compare a version with an earlier one. **Zeplin** works in a similar way as a separate place: you publish finished screens there, engineers find sizes, assets and styles, and the state remains fixed even if you go on drawing.
+
+Both of them solve the same problem: *What exactly applies, and how large is it?* They do not solve: *What happens if …?* You have to write that down yourself, directly next to the screen.
+
+Three habits that help with every tool:
+
+- **One place that applies.** Not "final_2_new". Mark what is ready and move the rest away.
+- **Real names.** Layers and components are called what they are called in the code.
+- **A log of changes.** "March 12: error message moved above the button, because of small phones."
+
+## The handoff begins at the start
+
+<Flow caption="Handing over in small pieces. There are no surprises at the end, as everybody has seen everything already." items={[["Sketch", "Engineer sees it: 'What is hard about it?'"], ["Draft", "Settle data and states together"], ["Spec", "Go through it for 20 minutes, look for gaps"], ["Building", "Look at it together every few days"], ["Finished", "Try it on a real phone"]]} />
+
+In the conversation, do not present. Ask: "Explain to me what you would build." What Mila says differently from what you meant is a gap in the spec and not a mistake by Mila.
+
+And when it is built, look at it on a device. Sort what you notice: *prevents people from doing something* (now), *noticeable* (this week), *only I can see it* (collect it, or let it go).
+
+## When you do not need much spec
+
+If you sit next to each other and build a small thing, a sketch and a conversation are enough. A prototype often explains movement better than a page of text.
+
+A 40-page document that nobody reads is not careful. It is a way of protecting yourself. Write as much as the other person needs in order to begin tomorrow without you.

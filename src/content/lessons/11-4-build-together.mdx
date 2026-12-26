@@ -1,0 +1,326 @@
+---
+id: "11.4"
+title: Build together
+module: 11
+order: 4
+minutes: 36
+topics:
+  - engineering-collaboration
+  - developer-collaboration
+summary: Work with engineers from the start, and cut the scope so that something good is finished on time.
+objectives:
+  - Negotiate scope without giving up the core
+  - Separate must-haves from nice-to-haves
+  - Set up a shared rhythm with engineers
+  - Give feedback on something that has been built without a fight
+situation: |-
+  Wednesday. On Friday the new page for donations goes online, because the campaign on television starts then. The date is fixed.
+
+  Joana, the engineer, stops at your desk. She has not slept well, you can see that. "We won't manage it," she says. "I have three days of work left and two days of time."
+
+  You feel your stomach. Six weeks of work. On the list there are still: the choice of amount with the small illustrations, the receipt by email, the field for a dedication, the error messages, Apple Pay, and the animated heart at the end.
+
+  "What can we leave out?" Joana asks.
+
+  You would like to say: nothing. Then you would like to say: the heart. Joana looks at you. "The heart is half an hour," she says.
+
+  So the obvious thing will not help. What do you ask her?
+firstTry:
+  component: Decide
+  title: The first sentence
+  intro: Joana is standing in front of you, tired and honest. What do you say?
+  data:
+    scenes:
+      - id: a
+        text: '"What can we leave out?"'
+        choices:
+          - text: "\"Nothing, really. Can't you work a bit longer today?\""
+            verdict: weak
+            feedback: Perhaps it gets done. With mistakes on a page where people enter their money, and with an engineer who will tell you earlier next time, or not at all.
+          - text: '"The heart, the illustrations and the dedication."'
+            verdict: partial
+            feedback: Quickly decided, but without knowing what costs how much. You could be giving up something that takes an hour.
+          - text: "\"Let's write down everything that is still open, and how long each thing takes. Then we ask for each one: can someone donate without it?\""
+            verdict: strong
+            feedback: "After ten minutes you both see it: Apple Pay alone is one and a half days. Without it, people can still donate."
+          - text: '"Then we have to postpone."'
+            verdict: weak
+            feedback: The television campaign is running. Whoever sees it on Friday finds no page. The worst of all the solutions.
+    debrief: You did not have to know anything about programming. You asked what costs how much, and what it is good for. That is all there is to negotiating scope.
+case:
+  company: Basecamp and the circuit breaker
+  story: |-
+    The software company Basecamp works in periods of six weeks. In its book *Shape Up* it describes how the length is not estimated but determined: how much time is this problem *worth* to us? They call this the appetite. An estimate begins with a design and ends with a number. An appetite begins with a number and ends with a design.
+
+    A small team of design and programming gets the time and decides for itself what goes into it. Whatever is only nice gets a "~" in front of it. According to the book, most of these things are never built.
+
+    There is a hard rule in addition. If it is not finished after six weeks, there is normally no extension. The project is over, for now. They call it a circuit breaker.
+  question: No extension sounds harsh. What does this rule change in the first week?
+  takeaway: |-
+    On the first day everybody knows that nobody will rescue them at the end. So they ask early on what the core is, and begin with the uncertain part. Without the rule, the difficult question comes up in the last week, when there are no more good answers.
+
+    You can use this on a small scale. Set a fixed time for your next step, such as two evenings, and decide in advance what you will leave out if it gets tight. You will notice that the list was longer than necessary.
+  caveat: The book was written by the company itself and describes a small, experienced team with its own products. Those who have fixed contracts or legal requirements can rarely "simply stop". But the question of what the core is helps there too.
+  sources:
+    - title: "Shape Up, Chapter 3: Set Boundaries, Basecamp"
+      url: https://basecamp.com/shapeup/1.2-chapter-03
+      checkedOn: 2026-12-26
+    - title: "Shape Up, Chapter 14: Decide When to Stop, Basecamp"
+      url: https://basecamp.com/shapeup/3.5-chapter-14
+      checkedOn: 2026-12-26
+    - title: "Shape Up, Chapter 8: The Betting Table, Basecamp"
+      url: https://basecamp.com/shapeup/2.2-chapter-08
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Two days until Friday
+    intro: "Fictional practice data. You and Joana go through the list. Two values are running along: hours left (you have 16), and how good the page is for donors."
+    data:
+      meters:
+        - id: time
+          label: Hours left
+          start: 16
+        - id: good
+          label: Good for donors
+          start: 50
+      scenes:
+        - id: s1
+          text: "Apple Pay: 12 hours. The boss has mentioned it twice. Payment by card and bank transfer already works."
+          choices:
+            - text: "Cut it. We tell the boss today, with a date for the decision: after we see how many give up at the card form."
+              verdict: strong
+              feedback: She is not delighted. But she is glad to hear it on Wednesday and not on Friday.
+              next: s2
+              effects:
+                time: 0
+                good: -3
+            - text: Build it. She wants it.
+              verdict: weak
+              feedback: Joana builds until late at night. Four hours are left for everything else.
+              next: s2
+              effects:
+                time: -12
+                good: 8
+            - text: Cut it, and mention it on Friday.
+              verdict: partial
+              feedback: The time is saved. On Friday the boss looks for the button during the live test. That costs more trust than the button is worth.
+              next: s2
+              effects:
+                time: 0
+                good: -3
+        - id: s2
+          text: 'Error messages: 6 hours. At the moment it only says "Error" if a card is declined.'
+          choices:
+            - text: "That stays. But we write just three: card declined, details wrong, connection lost. Everything else gets a general one with a phone number."
+              verdict: strong
+              feedback: Three messages cover almost everything. 3 hours instead of 6.
+              next: s3
+              effects:
+                time: -3
+                good: 20
+            - text: All of them, as designed.
+              verdict: partial
+              feedback: Good for people. But 6 hours, for cases that almost never occur.
+              next: s3
+              effects:
+                time: -6
+                good: 22
+            - text: Leave it at "Error". It rarely happens.
+              verdict: weak
+              feedback: On television it happens every minute. People do not know if they have paid, and pay twice or not at all.
+              next: s3
+              effects:
+                time: 0
+                good: -30
+        - id: s3
+          text: "Receipt by email: designed as a beautiful page with a picture, 7 hours. Many need it for their taxes."
+          choices:
+            - text: Plain text with name, amount, date and number. The pretty one comes in two weeks.
+              verdict: strong
+              feedback: Everything that the tax office wants is in it. 2 hours. Nobody complains about the missing picture.
+              next: s4
+              effects:
+                time: -2
+                good: 15
+            - text: We send it by hand next week.
+              verdict: partial
+              feedback: Possible with 50 donations. After a television spot there may be 5,000.
+              next: s4
+              effects:
+                time: 0
+                good: -10
+            - text: Leave it out.
+              verdict: weak
+              feedback: On Monday the telephone does not stop ringing.
+              next: s4
+              effects:
+                time: 0
+                good: -25
+        - id: s4
+          text: "It is Thursday afternoon. Joana says: \"I only just noticed: on small phones the button is covered by the keyboard. 3 hours. Or I'll do the choice of amount with the illustrations, also 3.\""
+          choices:
+            - text: "\"The button. People who can't see it can't donate.\""
+              verdict: strong
+              feedback: The amounts remain simple numbers. On the television sofa, most people have a phone in their hand.
+              next: end
+              effects:
+                time: -3
+                good: 25
+            - text: '"The illustrations. They are the heart of the campaign."'
+              verdict: weak
+              feedback: They are beautiful. Whoever has a small phone will see them and will not find the button.
+              next: end
+              effects:
+                time: -3
+                good: -25
+            - text: "\"Can't you do both?\""
+              verdict: partial
+              feedback: She can. It will be 1:30 a.m., and on Friday morning she overlooks a mistake.
+              next: end
+              effects:
+                time: -6
+                good: 10
+      ends:
+        - id: end
+          title: Friday, 20:15
+          text: The spot is on the air. Look at your values. Is there time left? Then Joana went home on Thursday, and there was a reserve for the unexpected. Is the value for donors above 90? Then you cut without anyone at home on the sofa noticing. Nobody will ask about Apple Pay tonight. Almost nobody would have been able to donate without the button.
+      debrief: "Three patterns helped you: tell people early, look for the smaller version, protect what is invisible. Two of the three are sentences and not hours of work."
+projectStep:
+  prompt: |-
+    Imagine that only half the time is left for your project. Cut it down with the four questions, together with someone who programs, if you can.
+
+    Then write the agreement: how would you like to work with the engineers from now on?
+  artifact:
+    type: scope
+    title: Scope and agreement
+  buildsOn:
+    - "5.6"
+    - "11.1"
+    - "11.3"
+  fields:
+    - id: time
+      label: Time
+      hint: How much is it worth?
+      rows: 1
+    - id: must
+      label: Must
+      hint: Nobody reaches the goal without it
+      rows: 4
+    - id: nice
+      label: Nice (~)
+      rows: 3
+    - id: smaller-versions
+      label: Smaller versions
+      hint: From, to
+      rows: 4
+    - id: never-cut
+      label: Never cut
+      rows: 2
+    - id: how-we-work
+      label: How we work
+      hint: Three habits
+      rows: 3
+  rubric:
+    - Does each must stand up to the question "Can someone reach the goal without it?"
+    - Are there at least two clever smaller versions?
+    - Are the invisible things protected?
+    - Are the habits so concrete that they could begin on Monday?
+  example: |-
+    **Time (Leftovers).** Three weeks, two people. If it takes longer, the idea is too big.
+
+    **Must.** Enter at least three things. One dish out of them. "Not this one." Works without an account.
+
+    **Nice (~).** Photos of the dishes. Sharing with the flat. Saving what I liked.
+
+    **Smaller versions.** *From* recognizing things by photo *to* typing with suggestions. *From* 5,000 recipes *to* 80 selected by hand, for the 30 most frequent leftovers. *From* the reminder at a chosen time *to* one time for everybody: 17:30, can be switched off.
+
+    **Never cut.** The note "If in doubt, throw it away" for meat and fish. Large touch areas, because people have wet hands.
+
+    **How we work.** Tuesday and Thursday, 15 minutes at the same screen. Show sketches on the day on which they are made. An engineer comes along to every second interview.
+  exampleWhy: '80 recipes selected by hand are a clever smaller version: probably better than 5,000, and possible in a week. "17:30" comes from the research about the decision in the evening.'
+fieldTask:
+  prompt: Take a task that you have to finish this week. Halve the time in your head. What would you leave out? Then ask yourself whether you should not do so anyway.
+  minutes: 10
+videos:
+  - id: LwV2-9fnQFw
+    title: "Design + Development: 5 Tips for Working Together"
+    channel: NNgroup
+    minutes: 3.4
+    why: Five tips for working with developers.
+    watchFor: Which of them could you put into practice tomorrow?
+    checkedOn: 2026-12-26
+  - id: sk0_uaPZjoA
+    title: What Is The Shape Up Method?
+    channel: Everyday Agile
+    minutes: 3.6
+    why: Shape Up explained in a few minutes.
+    watchFor: What happens with ideas that were not chosen?
+    checkedOn: 2026-12-26
+readings:
+  - title: Set boundaries
+    url: https://basecamp.com/shapeup/1.2-chapter-03
+    publisher: Basecamp, Shape Up
+    why: The chapter about appetite and fixed time. Ten minutes.
+    checkedOn: 2026-12-26
+  - title: Decide when to stop
+    url: https://basecamp.com/shapeup/3.5-chapter-14
+    publisher: Basecamp, Shape Up
+    why: How to compare with today and not with the ideal.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: "Time is running out. Which of the three can give way: time, quality, scope?"
+    a: Almost always the scope. Less but good is of more use than late or sloppy.
+  - q: How do you recognize a must-have?
+    a: Nobody reaches the goal without it, and you would stop the release because of it.
+  - q: What do you never cut, even if nobody would notice it in the presentation?
+    a: "What protects people: error messages, accessibility, honest costs, data security."
+  - q: 'An engineer says: "That would take 7 hours." What do you ask?'
+    a: '"Is there a version in 2 hours that serves the same purpose?"'
+  - q: What has been built looks different from your design. How do you begin?
+    a: Ask whether there was a reason. Then describe the effect on people and not the deviation in pixels.
+---
+
+When time runs out, three things can give way: the **time** (later), the **quality** (sloppier) or the **scope** (less). Almost always, scope is the right answer. Late means that nobody has anything. Sloppy means that everybody pays for it for a long time. Less, but good, means that people can use it tomorrow.
+
+This way of thinking is called **fixed time, variable scope**. The date is fixed, and what we fit into it is negotiated, from the first day and not only on the last.
+
+## Must or nice?
+
+For each open thing, ask:
+
+1. **Can someone reach the goal without it?** If not: must.
+2. **What do people do today without it?** Compare with today and not with your perfect picture.
+3. **Would we stop the release because of it?** If not, it is not a must.
+4. **Is there a smaller version?** A link instead of a page. An email written by hand to the first 20.
+
+Mark everything that is nice with a small sign, such as "~". It will be built if there is time. Most of it never will be, and usually nobody notices.
+
+<Quad caption="The donation page. Cut at the bottom right first. The heart stays, as it costs next to nothing." x={["Little work", "A lot of work"]} y={["Donating fails without it", "Works without it"]} cells={[["Do it", "Error messages"], ["Smaller version", "Receipt: plain text now"], ["If there is time", "Heart, dedication"], ["Cut", "Apple Pay"]]} hot={3} />
+
+**Never cut** what protects people: error messages, accessibility, honesty about costs, the safety of their data. These things are invisible in a presentation, and so they are the first to be sacrificed. Defend them aloud.
+
+## Working together from the beginning
+
+Good cooperation does not come about in the crisis. It lives on small habits:
+
+- **An engineer is there when the problem is discussed**, not only the solution. Take one along to an interview. Nothing persuades people as strongly as watching.
+- **Show unfinished things.** A sketch on Tuesday saves an argument on Friday.
+- **Begin with the part that nobody understands yet.** What is unknown comes first, polishing last.
+- **Build one small piece completely**, from the button to the database, instead of building everything halfway.
+- **Meet briefly and often.** Fifteen minutes at the screen are better than two hours of meeting.
+
+Ask the same question again and again: "What about this is more work than it looks?" The answer regularly saves days.
+
+## Talking about what has been built
+
+Something looks different from your design. Before you write a list of 30 points: perhaps there was a reason. Ask first. Then describe the effect and not the deviation. "At this size my mother can't hit the button" helps. "8 pixels too small" sounds like a school report.
+
+Sort by severity as in lesson 10.2. And say what turned out well. It is seldom that anyone tells an engineer that something *feels* good.
+
+If you argue, go back to the person you are building for. You both want the same thing. If you still can't agree, try the smaller version, and look at what happens.
+
+## When cutting is not enough
+
+If the core itself does not fit into the time, cutting will not help. Then you need a different, smaller idea. And if you have to cut at the last minute *every time*, the problem is not in the team but in the planning. Bring it up when things are calm.
+
+And be careful with "We'll do it later". Later has no date. If it is important, write down who will decide when.
