@@ -1,0 +1,329 @@
+---
+id: "2.2"
+title: Vision and strategy
+module: 2
+order: 2
+minutes: 37
+topics:
+  - product-vision
+  - product-strategy
+summary: Tell vision, strategy, goals and tactics apart, and write a strategy that says what you will not do.
+objectives:
+  - Sort a pile of statements into vision, strategy, goal and tactic
+  - Rewrite a vague strategy so that it rules something out
+  - Use strategy to settle a design disagreement
+situation: |-
+  It is the yearly kick-off at a company that makes software for small gyms. The slide says "Our strategy" and lists seven points. Become the leading platform. Delight our customers. Launch a mobile app. Grow by 30 percent. Use AI. Expand to yoga studios. Improve quality.
+
+  People clap. On Monday you sit with two product managers. One wants you to start on the mobile app. The other says that yoga studios come first, because "it is in the strategy". Both are right. Both point to the same slide.
+
+  You have time for one of them. You look at the seven points again and look for a reason to choose. There is none. What is this list missing?
+firstTry:
+  component: Sort
+  title: Seven points, one slide
+  intro: Sort the points from the slide by what they really are. Use your own feeling for the words.
+  data:
+    groups:
+      - id: dream
+        label: A future we want
+      - id: number
+        label: A result to reach
+      - id: todo
+        label: Something to build
+      - id: nothing
+        label: Says almost nothing
+    cards:
+      - id: lead
+        text: Become the leading platform
+        answer:
+          - nothing
+          - dream
+        why: It sounds like a future, but nobody could tell you what is different for a gym on that day. Every competitor could print the same line.
+      - id: delight
+        text: Delight our customers
+        answer:
+          - nothing
+        why: No company plans the opposite. If the opposite is silly, the sentence does not decide anything.
+      - id: app
+        text: Launch a mobile app
+        answer:
+          - todo
+        why: A thing to build. It does not say for whom or why now.
+      - id: grow
+        text: Grow by 30 percent
+        answer:
+          - number
+        why: A result. Useful, but it does not say how.
+      - id: ai
+        text: Use AI
+        answer:
+          - todo
+        why: A tool. It is an answer waiting for a question.
+      - id: yoga
+        text: Expand to yoga studios
+        answer:
+          - todo
+          - dream
+        why: "The closest to a real choice on the list, because it picks a customer. It still needs a reason and a price: what do we stop doing?"
+    debrief: A list like this cannot help you choose, because nothing on it says no to anything else. That is the test you will use for the rest of this lesson.
+case:
+  company: Slack, two weeks before the first preview
+  story: |-
+    At the end of July 2013 a small team was about to show its new messaging product to outsiders. Stewart Butterfield, one of the founders, wrote them a memo with the title "We Don't Sell Saddles Here".
+
+    He asked them to imagine a company that makes saddles. It could talk about its leather and its prices. Or it could sell horseback riding, and make more people want to ride at all.
+
+    Slack was in a similar position. Almost nobody was looking for a "group chat for teams". So, he argued, talking about chat features would not help. What the team was really offering was a better way for an organization to work. The software was only the part they could build and ship.
+  question: How does this idea change what a designer at that company would work on in the last two weeks?
+  takeaway: |-
+    If you sell chat, you polish the chat window. If you sell a new way of working, the hard part is the first day of a team that has never worked like this: what they see when nothing is there yet, how they bring colleagues along, why they should stop sending email.
+
+    That is what a clear vision does. It moves attention to a different part of the product. The memo is also a good example of form: it is written as an argument, for a small team, before the launch, when it could still change something.
+  caveat: The memo shows what the founder wanted. It does not prove that the memo caused the success that followed. Many companies with inspiring memos have disappeared.
+  sources:
+    - title: "Letter #155: Stewart Butterfield (2013), with the text of the memo"
+      url: https://aletteraday.substack.com/p/letter-155-stewart-butterfield-2013
+      checkedOn: 2026-12-26
+practice:
+  - component: Sort
+    title: Vision, strategy, goal or tactic?
+    intro: Twelve statements from a fictional company called Harbor. It makes software for small boat rentals. Sort them, and mind the ones in disguise.
+    data:
+      groups:
+        - id: vision
+          label: Vision
+          hint: A future for customers
+        - id: strategy
+          label: Strategy
+          hint: A choice that excludes something
+        - id: goal
+          label: Goal
+          hint: A result you can check
+        - id: tactic
+          label: Tactic
+          hint: Something to do next
+      cards:
+        - id: v1
+          text: A family decides at breakfast and is on the water by ten
+          answer:
+            - vision
+          why: You could film it. It is about customers and says nothing about how.
+        - id: v2
+          text: Nobody turns back at the pier because of paperwork
+          answer:
+            - vision
+          why: A future state for people. It would still be true with a different technology.
+        - id: s1
+          text: We serve rentals with fewer than 20 boats, even if larger ones ask
+          answer:
+            - strategy
+          why: It picks a customer and turns another one away.
+        - id: s2
+          text: We win on the first ten minutes at the pier, not on fleet accounting
+          answer:
+            - strategy
+          why: It says where to be better and where to accept being ordinary.
+        - id: s3
+          text: This year we improve what exists and enter no new country
+          answer:
+            - strategy
+          why: It is about saying no for a year. Somebody in sales will be unhappy, which is a good sign.
+        - id: g1
+          text: Seven of ten renters finish the papers before they arrive, by August
+          answer:
+            - goal
+          why: A number, a behavior and a date.
+        - id: g2
+          text: The average wait at the desk falls from 14 to 6 minutes
+          answer:
+            - goal
+          why: A change in the world that you can measure. It does not say how.
+        - id: g3
+          text: Fewer than 2 percent of bookings need a phone call
+          answer:
+            - goal
+          why: A result. Many different tactics could lead to it.
+        - id: t1
+          text: Add a checklist to the booking email
+          answer:
+            - tactic
+          why: One concrete thing to try. If it fails, try another.
+        - id: t2
+          text: Visit three piers on a Saturday in May
+          answer:
+            - tactic
+          why: Research is also something you do.
+        - id: t3
+          text: Launch an app for renters
+          answer:
+            - tactic
+          why: It often stands on strategy slides. But it is a thing to build, and it does not say for whom or why.
+        - id: t4
+          text: Interview owners who left us last year
+          answer:
+            - tactic
+          why: An action for the next weeks.
+      debrief: 'The most common mistake is to promote a tactic such as "launch an app" to a strategy. Ask of each sentence: what does this forbid? A tactic forbids nothing. A strategy does.'
+  - component: Write
+    title: Rewrite three weak lines
+    intro: These three lines come from Harbor's old slide. Make each one do a job.
+    data:
+      task: |-
+        Rewrite each line at the level it claims to be. Invent sensible details for Harbor where you need them.
+
+        1. Vision: "To be the number one platform for the maritime leisure industry."
+        2. Strategy: "Focus on innovation, quality and customer happiness."
+        3. Goal: "Improve the check-in."
+      fields:
+        - id: vision
+          label: Vision
+          rows: 2
+          hint: A scene that you could film
+        - id: strategy
+          label: Strategy
+          rows: 4
+          hint: Name the insight, the focus and what you give up
+        - id: goal
+          label: Goal
+          rows: 2
+          hint: Who does what, how much, by when
+      rubric:
+        - Could you film your vision, and is a customer in it?
+        - Would somebody at Harbor be disappointed by your strategy?
+        - Is the opposite of your strategy a sensible plan for another company?
+        - Could two people check the goal and get the same answer?
+      example: |-
+        **Vision.** On the first warm Saturday of the year, the owner stands on the pier and helps people into boats. Nobody stands at the desk.
+
+        **Strategy.** We learned that small rentals lose bookings at the desk on busy days, while products for large fleets concentrate on accounting. So we serve rentals with fewer than 20 boats and we win the ten minutes at the pier. We give up fleet reports, and we send larger customers to a competitor.
+
+        **Goal.** By the end of August, seven of ten renters arrive with their papers finished. Today it is two of ten.
+      exampleWhy: The strategy starts with something learned, and its last sentence would hurt a salesperson. The goal has a starting point, so everybody can see the distance.
+projectStep:
+  prompt: |-
+    Write the first half of your strategy one-pager: a vision and a strategy for your project. Use the company brief for the constraints and your business map for the money.
+
+    You have not done the research yet. That is fine. Mark the insight as a guess and say what would change it.
+  artifact:
+    type: strategy
+    title: Vision and strategy
+  buildsOn:
+    - "1.4"
+    - "2.1"
+  fields:
+    - id: vision
+      label: Vision
+      hint: A scene from three years ahead, with a person in it
+      rows: 4
+    - id: insight
+      label: Insight
+      hint: What do we know or believe that others ignore? Mark guesses.
+      rows: 4
+    - id: focus
+      label: Focus
+      hint: Who and which problem come first
+      rows: 4
+    - id: what-we-give-up
+      label: What we give up
+      hint: Name something real that somebody will miss
+      rows: 4
+    - id: this-strategy-is-wrong-if
+      label: This strategy is wrong if
+      hint: What would we have to see?
+      rows: 4
+  rubric:
+    - Can you picture the vision as a short film?
+    - Does the strategy pick one group of people over another?
+    - Did you give up something that a person in the brief wants?
+    - Is it clear what evidence would change your mind?
+  example: |-
+    **Vision (Leftovers).** It is half past five and everyone is hungry. Someone opens the fridge, sees three odd things, and twenty minutes later there is dinner. Nobody feels guilty.
+
+    **Insight (a guess).** People know what is in the fridge. What they lack is an idea at the moment they have to cook.
+
+    **Focus.** Households that cook on weekdays with little time. The half hour before dinner comes first.
+
+    **We give up.** A complete list of everything at home. This will hurt, because the scanner took four months to build.
+
+    **Wrong if.** The interviews show that people really forget what they own, or that they decide on dinner the day before.
+  exampleWhy: The vision has a time and a mood. The sacrifice is painful for a named reason, so it is a real one. The last line gives Module 3 something to test.
+fieldTask:
+  prompt: Find the public "mission" or "about" page of a product you use. Turn each sentence around. Count how many still say something when their opposite is absurd.
+  minutes: 15
+videos:
+  - id: zQBdkeeW6X8
+    title: Field Guide to Explaining UX Strategy
+    channel: NNgroup
+    minutes: 5.8
+    why: Explains what a UX strategy contains and how it connects to daily work.
+    watchFor: Which three parts does the speaker name, and which one does your one-pager lack?
+    checkedOn: 2026-12-26
+readings:
+  - title: Vision vs. strategy
+    url: https://www.svpg.com/vision-vs-strategy/
+    publisher: Silicon Valley Product Group
+    why: A short and firm explanation of the difference, by an author many product managers have read.
+    checkedOn: 2026-12-26
+  - title: "UX strategy: definition and components"
+    url: https://www.nngroup.com/articles/ux-strategy/
+    publisher: Nielsen Norman Group
+    why: How a design team writes its own strategy inside a larger one.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: 'A slide says: "Strategy: delight customers." How do you test it?'
+    a: Turn it around. If no company would choose the opposite, the sentence does not decide anything.
+  - q: Two product managers use the same strategy to argue for different projects. What do you do?
+    a: Bring both readings to the person who owns the strategy and ask which one was meant. If both fit, it is missing a choice.
+  - q: '"Launch a mobile app" is on the strategy slide. What is wrong?'
+    a: It is a tactic. Ask which customer and which problem it serves. Then it can be compared with other ways.
+  - q: What are the three parts of a small product strategy?
+    a: An insight, a focus that follows from it, and something you give up.
+  - q: A good idea does not fit this year's strategy. How do you say no?
+    a: Name the agreed focus, keep the idea for a dated review, and stay open to evidence that the strategy is wrong.
+---
+
+The four words on such slides are used as if they were the same. They answer different questions.
+
+<Table caption="Four levels for the gym software company. Each level explains the one below it." head={["Level", "Question", "Example", "Changes"]} rows={[["Vision", "What will be different for people if we succeed?", "A gym owner spends the evening with members, not with paperwork", "Every few years"], ["Strategy", "Where do we focus, how do we win, and what do we leave out?", "First, gyms with one owner and no office staff. We win by taking over the monthly billing. No features for chains.", "About once a year"], ["Goal", "How will we know it is working?", "Half of our gyms run billing without touching it, by June", "Every quarter"], ["Tactic", "What do we do next?", "Import members from a spreadsheet", "Every few weeks"]]} />
+
+## Vision: a picture, not a slogan
+
+A **product vision** describes the future you want to create for your customers. You should be able to film it. "Be the leading platform" cannot be filmed. "A gym owner closes the laptop at seven because the bills went out on their own" can.
+
+A good vision is about them, not about you. It survives a change of technology, and it is far enough away that you cannot finish it this year. Designers are often the best people to make it visible. A short story, or a rough sequence of screens from three years ahead, does more than a paragraph.
+
+## Strategy: choices that hurt a little
+
+A **product strategy** is the route. It says which customers and which problem come first, why you can win there, and what you will leave alone. It rests on something you know that others ignore.
+
+Three parts are enough:
+
+1. **Insight.** What have we learned that matters? "Owners lose a whole evening each month to billing, and the big products assume there is an office."
+2. **Focus.** So who and what do we choose? "Gyms with one owner. Billing before everything else."
+3. **What we give up.** "No class booking for now, although people ask for it. No chains."
+
+The third part is the test. **If nobody is disappointed, you have a wish list.** Turn the sentence around. If the opposite sounds stupid ("we will annoy our customers"), you have said nothing. If the opposite is a sensible plan for another company ("we serve only chains"), you have made a choice.
+
+<Pair caption="Both are called a strategy. Only one could settle Monday's argument." weak="Wish list" strong="Strategy" a={["Delight our customers", "Mobile app and yoga studios and AI", "Nobody is disappointed", "Every idea fits"]} b={["Owners without staff come first", "Billing before class booking, for this year", "Chains will have to wait, and sales knows it", "Most ideas do not fit"]} />
+
+## Goals and tactics
+
+Goals tell you if the strategy is working. The next lessons go deep into them. Tactics are the things you do this month. They should change often and easily. If a tactic fails, try another. If five good tactics fail, look at the strategy again.
+
+Problems start when levels are swapped. "Launch a mobile app" on a strategy slide is a tactic that got promoted. Nobody can question it any more, even if owners do their billing on a laptop in the evening.
+
+## What a designer does with it
+
+You will rarely write the company strategy. You will use it every week.
+
+- **To choose.** The strategy picks owners without staff, so the empty state must work without training.
+- **To say no kindly.** "Class booking is a good idea. This year we agreed on billing first. Shall we keep it for the review in the autumn?"
+- **To ask.** If two people read the strategy in different ways, that is not your failure. Bring both readings to the person who owns it: "Which of these did we mean?"
+
+And you feed it. The insight at the center of a strategy often comes from research. You are the one who sat in the gym at nine in the evening.
+
+## When not to write one
+
+A team of three that is still looking for its first ten happy customers does not need a three-year vision document. One sentence about who it is for and what problem comes first is enough, and it may change next month.
+
+Do not use strategy as a wall either. If customers behave in a way the strategy did not expect, that is news, not disobedience. A strategy is a bet that somebody wrote down so that it could be checked.

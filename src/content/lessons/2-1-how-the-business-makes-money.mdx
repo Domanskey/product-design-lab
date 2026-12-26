@@ -1,0 +1,292 @@
+---
+id: "2.1"
+title: How the business makes money
+module: 2
+order: 1
+minutes: 36
+topics:
+  - business-understanding
+  - business--user-needs
+summary: Read how a company earns and spends money, and find designs that serve the business without working against the people who use it.
+objectives:
+  - Trace how a design change moves money in or out of a business
+  - Separate a shared win from a gain that users pay for
+  - Argue against a harmful idea in terms a business listens to
+situation: |-
+  You work on a streaming service for language courses. The head of growth, Bea, shows a slide: 5,200 people cancelled last month. Next to it is a proposal. Hide the cancel link inside the help center and add two extra pages with offers. "A competitor did this and saved a third of their cancellations," she says.
+
+  The room likes it. The change is small, the number is big, and the quarter ends in five weeks. An engineer says it takes three days.
+
+  You feel that something is wrong. But "it is not nice to users" sounds weak next to 5,200 lost customers. Bea turns to you and asks, quite friendly: "Any design concerns?"
+firstTry:
+  component: Decide
+  title: Thirty seconds to answer
+  intro: Bea is waiting. What do you say?
+  data:
+    scenes:
+      - id: a
+        text: Everyone looks at you. The slide says that saving a third of cancellations is worth about €21,000 a month.
+        choices:
+          - text: '"We should not do this. It is a dark pattern, and it is unethical."'
+            verdict: weak
+            feedback: You are right, and you will probably lose. Nobody in the room learned what it would cost them. They heard an objection to a number, without another number.
+          - text: '"What do we know about why these 5,200 people leave? If we block the door, we keep the reason. And I would like to add refunds, complaints and legal risk to that €21,000."'
+            verdict: strong
+            feedback: You take the goal seriously and widen the calculation. Now the discussion is about the whole cost, and about a cause nobody has looked at.
+          - text: '"Can we test it on ten percent first?"'
+            verdict: partial
+            feedback: "A test sounds careful. But it will measure cancellations, which will fall. The harm shows up later and somewhere else: in chargebacks, reviews and people who never return."
+          - text: '"No concerns. I will make it look good."'
+            verdict: weak
+            feedback: You can make it look good. It will still trap people, and now your name is on it.
+    debrief: A design argument gets stronger when it includes the money. Not because money matters most, but because it is the part the others can already see. Your job is to show them the part they cannot.
+case:
+  company: Amazon Prime and the cancel button
+  story: |-
+    In 2023 the US Federal Trade Commission took Amazon to court over its Prime subscription. It said that people were signed up without clearly agreeing, and that leaving was made hard on purpose. According to the complaint, a customer first had to find the cancellation flow and was then led through several pages: offers at a lower price, the option to switch off renewal, the option to stay. Press reports said that the process was named after the Iliad, Homer's very long poem about a very long war.
+
+    The complaint also said that leaders slowed or rejected changes that would have made cancelling easier, because those changes hurt the company's results.
+
+    In September 2025 the case was settled.
+  question: Seen from inside the company, each extra page probably "worked". Which costs were missing from that calculation?
+  takeaway: |-
+    The settlement came to 2.5 billion dollars: a civil penalty of 1 billion and 1.5 billion in refunds. Amazon also had to change how people sign up and cancel. The FTC estimated that 35 million people were affected.
+
+    Each page may have looked like a success on a dashboard for cancellations. The bill arrived years later, in a different department. When a change makes a number better by making something harder for people, ask where the cost will appear and who will see it.
+  caveat: These were claims by the regulator, settled before a court decided on all of them. We do not know what the flow earned, so we cannot say whether it paid off in money.
+  sources:
+    - title: FTC Secures Historic $2.5 Billion Settlement Against Amazon
+      url: https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon
+      checkedOn: 2026-12-26
+    - title: FTC Takes Action Against Amazon, June 2023
+      url: https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-takes-action-against-amazon-enrolling-consumers-amazon-prime-without-consent-sabotaging-their
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: A change that earns money
+    intro: You design for Pantry, a fictional weekly grocery box. The company needs €30,000 more a month by summer. Three ideas come your way.
+    data:
+      meters:
+        - id: money
+          label: Business result
+          start: 3
+        - id: trust
+          label: Customer trust
+          start: 4
+      scenes:
+        - id: one
+          text: Idea 1. Marketing wants to switch every new customer from "one box" to "weekly box" by default. The small print says so. In a trial, revenue per new customer rose by 18 percent.
+          choices:
+            - text: Accept it. The trial shows that it works.
+              verdict: weak
+              feedback: The trial ran for four weeks and measured revenue. It did not measure people who are surprised by a second box.
+              next: surprise
+              effects:
+                money: 1
+                trust: -2
+            - text: Refuse it, and keep "one box" as the default.
+              verdict: partial
+              feedback: You protect new customers. But the need for steadier income is real and now nobody is working on it.
+              next: goal
+              effects:
+                money: -1
+                trust: 1
+            - text: Offer both side by side, with the weekly price and "skip or stop any week" next to it.
+              verdict: strong
+              feedback: People who want a weekly box can see why it is better for them. Fewer choose it than with the trick, and those who do mean it.
+              next: goal
+              effects:
+                money: 1
+                trust: 1
+        - id: surprise
+          text: 'Six weeks later, support receives 400 messages with the same question: "Why did I get another box?" Each refund also loses the food inside.'
+          choices:
+            - text: Bring the refund cost, the wasted food and the messages to marketing, and propose a visible choice.
+              verdict: strong
+              feedback: Together you find that after refunds the 18 percent is close to zero. The visible choice gets approved because of the numbers, not because of a principle.
+              next: goal
+              effects:
+                money: 1
+                trust: 1
+            - text: Make the small print larger.
+              verdict: weak
+              feedback: A little more honest, still a surprise. People do not read text that they do not expect to matter.
+              next: goal
+              effects:
+                trust: -1
+        - id: goal
+          text: Idea 2. The founder wants a €2 "service fee" on the last page, after people have entered their address. "Everybody does it."
+          choices:
+            - text: Show the full price from the start, and test whether a slightly higher box price does better than a late fee.
+              verdict: strong
+              feedback: You keep the €2 and remove the ambush. You also create a fair comparison in place of an argument.
+              next: last
+              effects:
+                money: 1
+                trust: 1
+            - text: Put the fee on the page but explain what it is for.
+              verdict: partial
+              feedback: Explained is better than unexplained. It still appears when leaving is hardest, and people notice that.
+              next: last
+              effects:
+                money: 1
+                trust: -1
+            - text: Add it. It is only €2.
+              verdict: weak
+              feedback: For a customer it is not about €2. It is the moment they learn that the price on the first page was not the price.
+              next: last
+              effects:
+                money: 1
+                trust: -2
+        - id: last
+          text: 'Idea 3 is yours. You have read 60 cancellation messages. The most common reason: "We could not cook it all and it went bad." What do you propose?'
+          choices:
+            - text: A smaller box and an easy way to skip a week, announced two days before each delivery.
+              verdict: strong
+              feedback: It answers the reason people leave. Some weeks you sell less. You keep customers you would have paid to win again.
+              next: end
+              effects:
+                money: 2
+                trust: 2
+            - text: A discount for people who try to cancel.
+              verdict: partial
+              feedback: Some stay. But a cheaper box still goes bad in the fridge. You are paying people to keep the problem.
+              next: end
+              effects:
+                money: 0
+            - text: A form that asks for the reason before people can cancel.
+              verdict: weak
+              feedback: "You already know the reason: 60 people wrote it down. The form delays them and teaches you nothing new."
+              next: end
+              effects:
+                trust: -1
+      ends:
+        - id: end
+          title: Summer
+          text: Look at your two numbers. A high business result with little trust is a loan. It will be due in a quarter in which you no longer remember this decision.
+      debrief: |-
+        All three ideas started with a real need: steadier income, higher margin, fewer people leaving. None of the needs was wrong. The first versions simply moved the cost to the customer and out of sight.
+
+        Notice what made your best arguments work. You did not say that customers are more important than the business. You showed that the calculation was missing a line.
+projectStep:
+  prompt: |-
+    Map the business behind your project. Use the company brief in the practice pack. Where it says nothing, make an estimate and mark it as one.
+
+    Then find one place where the business and the users seem to want different things.
+  artifact:
+    type: business-map
+    title: How the business works
+  buildsOn:
+    - "1.1"
+    - "1.4"
+  fields:
+    - id: who-pays-and-for-what
+      label: Who pays, and for what
+      hint: Is the payer also the user?
+      rows: 4
+    - id: what-costs-money-or-leaks-mo
+      label: What costs money or leaks money
+      hint: Leaving, support, empty time, licenses
+      rows: 4
+    - id: a-shared-win
+      label: A shared win
+      hint: Something that helps a person and moves one business number. Name both.
+      rows: 4
+    - id: a-loan-to-refuse
+      label: A loan to refuse
+      hint: An idea that would earn today and cost trust. Who would propose it, and why?
+      rows: 4
+    - id: what-i-would-offer-in-its-pl
+      label: What I would offer in its place
+      rows: 4
+  rubric:
+    - Is it clear who pays and what for?
+    - Did you name a real cost from the brief, not only income?
+    - Does the shared win name one person and one number?
+    - Does your counter-offer still meet the need behind the harmful idea?
+  example: |-
+    **Who pays (Paid).** Freelancers pay €9 a month. Their clients pay nothing, but they receive every invoice and reminder, so they are users too.
+
+    **Leaks.** About 7 percent of paying customers leave every month, many in a quiet month without invoices. Two support people answer everything.
+
+    **Shared win.** A freelancer hears about a wrong address on the invoice before sending it. Their client pays sooner. We should see fewer late invoices, and fewer messages to support.
+
+    **A loan.** Viktor wants fully automatic reminders. More would be sent. But if the bank data is a day old, a client who has paid gets a warning, and our user looks careless.
+
+    **Offer.** Prepare the reminder, show when the bank was last checked, and let the freelancer send it with one tap.
+  exampleWhy: "It treats the clients as users although they never pay. The loan is specific: it names who benefits first, who is hurt and the technical reason. The offer keeps what Viktor really wants, which is more reminders."
+fieldTask:
+  prompt: Try to cancel or pause one subscription you really have. Stop before the last step if you want to keep it. Count the screens, and write down which ones helped you and which ones helped only the company.
+  minutes: 20
+videos:
+  - id: 2pou-FnTaFM
+    title: "How to Sell UX: Translating UX to Business Value"
+    channel: NNgroup
+    minutes: 3.9
+    why: A short introduction to connecting design work with what the company needs.
+    watchFor: Which business question from the video could you ask in your next meeting?
+    checkedOn: 2026-12-26
+  - id: HALd9OsQw_A
+    title: UX Strategy Components
+    channel: NNgroup
+    minutes: 3.5
+    why: Shows how to talk about design in terms that colleagues outside design care about.
+    watchFor: Which of your usual design words would you replace, and with what?
+    checkedOn: 2026-12-26
+readings:
+  - title: Balancing business needs and user needs in a product
+    url: https://www.uxdesigninstitute.com/blog/business-needs-and-user-needs/
+    publisher: UX Design Institute
+    why: Practical ways to handle the conflict you just worked on, with examples.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A change will lift revenue by making cancelling harder. What do you bring to the meeting?
+    a: The need behind it (fewer people leaving), the likely cause, the costs missing from the calculation, and a version that serves both sides.
+  - q: You join a company. Which four questions explain its business?
+    a: Who pays? What do they pay for? What does it cost to serve them? Where does money leak?
+  - q: An idea earns money and is bad for users. Why call it a loan?
+    a: It earns today and is paid back later through refunds, complaints, lost trust or legal cost, usually on another team's report.
+  - q: You need a business argument but have no data. What do you do?
+    a: Ask for the numbers, then make a rough estimate and show your assumptions. Never invent precision.
+  - q: When should you not ask for a business case?
+    a: When the question is honesty, safety or accessibility, or when the fix costs less than the discussion.
+---
+
+You do not need a business degree to design well inside a company. You need to answer four questions about the place you work for.
+
+## Four questions
+
+<Table caption="Ask these in your first week. A streaming service for language courses is the example." head={["Question", "What you are looking for", "Example"]} rows={[["Who pays?", "The payer is not always the user", "Learners pay, but some seats are bought by employers"], ["What do they pay for?", "One sale, a subscription, a share of each sale, attention", "€12 a month, renewed until cancelled"], ["What does it cost to serve them?", "Support, content, servers, returns", "Licensed lessons, two support people"], ["What makes money leak?", "Leaving, refunds, unpaid bills, empty capacity", "People stop learning in week three"]]} />
+
+The way money comes in shapes the design more than most people admit. In a shop, a visitor who buys once and is happy is a success. In a subscription, the first payment is only a start, because it costs money to win a customer and that cost comes back slowly. The word for people leaving is **churn**. In a product paid for by ads, attention is what is sold, so there is a constant pull toward showing more and asking less whether it helped.
+
+Two ideas help you follow any conversation about money:
+
+- **What it costs to win a customer.** Advertising, free trials, sales calls.
+- **What a customer brings over time.** Payments minus the cost of serving them, for as long as they stay.
+
+If the second number is smaller than the first, the company loses money with every new customer, however lovely the sign-up screen is.
+
+## Where user needs and business needs meet
+
+People often picture users and the business as two ends of a rope. Sometimes that is true. More often the two want the same thing over different lengths of time.
+
+<Quad caption="Place an idea here before you discuss it. Most fights are about the bottom right." x={["Bad for the business", "Good for the business"]} y={["Good for users", "Bad for users"]} cells={[["A gift", "Nice, but it needs a sponsor or a cheaper version"], ["A shared win", "Look here first, and look longer than feels necessary"], ["Waste", "Stop doing it"], ["A loan", "It earns today and is paid back later, with interest"]]} hot={1} />
+
+The bottom right cell deserves its name. Hiding a cancel link works. The number goes up. Then come the refunds, the angry reviews, the support messages, the people who warn their friends, and sometimes a regulator. These costs appear on another team's report, months later, so nobody connects them with the change.
+
+When you meet a loan, do three things. **Name the need behind the idea.** Bea does not need a hidden link. She needs fewer people to leave. **Look for the cause.** Why do they leave in week three? **Offer a version that pays both sides**, such as pausing a subscription for a busy month.
+
+## Say it in both languages
+
+A useful sentence has two halves: what changes for the person, and what that does for the business. "If people can pause, those with a busy month do not have to leave. We keep them without paying to win them again." You are not decorating a user need with money. You are explaining how one produces the other.
+
+When you do not know the numbers, ask for them. "What does one support call cost us?" is a perfectly normal question, and most colleagues are pleased that a designer wants to know. Then estimate in the open: "Around 300 calls a month at roughly €6. So this unclear page may cost us €1,800 a month." An honest rough number with its assumptions beats a precise one from nowhere.
+
+## When the business view is not enough
+
+Some things do not need a business case. Do not calculate whether it pays to be accessible, safe or honest. If a design misleads someone about their money or health, the answer is no, even if the loan would never be called in.
+
+It is also wrong to wait for the money to settle every small choice. If a clearer label costs ten minutes, change the label.
+
+And be careful with shared wins that you have only imagined. "Happy users bring revenue" is a hope until somebody has looked. Say which number should move and by when. If it does not move, you have learned something about the business that the slide did not say.

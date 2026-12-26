@@ -1,0 +1,330 @@
+---
+id: "2.3"
+title: Value and market fit
+module: 2
+order: 3
+minutes: 38
+topics:
+  - value-proposition
+  - product-market-fit
+summary: State what a product is worth to someone, and read a survey that shows if enough people would miss it.
+objectives:
+  - Write a value proposition that names the alternative people use today
+  - Read a product-market fit survey by segment
+  - Decide whom to listen to when feedback conflicts
+situation: |-
+  Your team built Tidewater, an app where small choirs plan rehearsals and share sheet music. After eight months it has 900 active users. The founder has one question for you: "Is it working?"
+
+  You look for an answer. Ratings are 4.4 stars. People write "nice app!" and "love the colors". About 40 people sign up every week, and about 35 leave. The newsletter is opened by almost everyone.
+
+  Then a choir leader sends you an email because the app was down for two hours on a Tuesday evening. It has four paragraphs, two of them in capital letters.
+
+  The founder reads it and says: "Great. An angry customer." You are not so sure that this is bad news.
+firstTry:
+  component: ReadData
+  title: Which signal would you trust?
+  intro: Here is all you know about Tidewater. Decide what counts as evidence that people need it.
+  data:
+    brief: Eight months after launch. 900 active users. All data on this page is fictional practice data.
+    charts:
+      - type: table
+        title: What we know about Tidewater (Fictional practice data)
+        head:
+          - Signal
+          - Value
+        rows:
+          - - App store rating
+            - 4.4 of 5 from 38 ratings
+          - - Newsletter opened
+            - 81 percent
+          - - New users per week
+            - about 40
+          - - Users leaving per week
+            - about 35
+          - - Messages during the two-hour outage
+            - 23, most from choir leaders
+    questions:
+      - kind: choice
+        ask: Which line says most about whether people need the app?
+        choices:
+          - text: The rating of 4.4
+            feedback: Friendly, but weak. 38 people rated, and those who had stopped caring did not bother.
+          - text: The 23 messages during the outage
+            correct: true
+            feedback: "Yes. People complain when something they depend on is gone. It shows who would miss it: leaders, on a Tuesday evening."
+          - text: 81 percent open the newsletter
+            feedback: It costs nothing to open an email. It shows interest, not need.
+          - text: 40 new users a week
+            feedback: New users show that the promise attracts people. The 35 who leave show that many do not find it kept.
+      - kind: choice
+        ask: What would you like to know next?
+        choices:
+          - text: How to get more than 40 new users a week
+            feedback: You would pour more water into a leaking bucket. First find out for whom it holds.
+          - text: Whether leaders and singers would feel the same if the app disappeared
+            correct: true
+            feedback: Exactly. The average of two very different groups hides the answer. The next part of this lesson gives you a question for it.
+          - text: Which new feature most users want
+            feedback: You would get a long list, mostly from people who do not need the app much. Find out first whose wishes matter most.
+    debrief: "Politeness is cheap. Look for signs that cost people something: time, money, or the effort to write an angry email."
+case:
+  company: Superhuman and the 40 percent question
+  story: |-
+    Superhuman was building a fast email app. Its founder, Rahul Vohra, felt that the product was not ready but could not explain that to the team with a feeling. So they asked users how they would feel if they could no longer use it.
+
+    Only 22 percent answered "very disappointed", far from the line of 40.
+
+    The team did not start with the complaints. They looked at who the 22 percent were: mostly founders, managers, executives and people in business development. Counting only people like these, the score rose by about 10 points before anything had been built. Then they asked what these people loved and what held back the ones who were nearly convinced.
+  question: They improved the score by 10 points without changing the product. Is that cheating?
+  takeaway: |-
+    It would be, if they had stopped there and celebrated. They used it to choose whom to design for. For the next steps, they split their work: about half on what fans already loved, such as speed, and half on what held back people who loved the same thing.
+
+    Vohra writes that the score reached 58 percent within three quarters. The useful part for you is the order: first find out who needs it, then listen to them, and only then plan features.
+  caveat: This is the founder's own account of a successful company. We do not see the companies that did the same and failed, and the 40 percent line comes from experience, not from a controlled study.
+  sources:
+    - title: How Superhuman Built an Engine to Find Product Market Fit, First Round Review
+      url: https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/
+      checkedOn: 2026-12-26
+practice:
+  - component: ReadData
+    title: Who would miss Tidewater?
+    intro: You asked 200 people who used the app at least twice in the last two weeks. Read the answers and make a recommendation.
+    data:
+      brief: |-
+        Question: "How would you feel if you could no longer use Tidewater?"
+
+        The founder has a list with three proposals: a chat for singers, better printing for leaders, and a version for sports teams.
+      tool: pmf
+      charts:
+        - type: table
+          title: Answers by role (Fictional practice data)
+          head:
+            - Role
+            - Very disappointed
+            - Somewhat
+            - Not
+            - People
+          rows:
+            - - Choir leaders
+              - 33
+              - 18
+              - 9
+              - 60
+            - - Singers
+              - 14
+              - 56
+              - 50
+              - 120
+            - - Others, mostly sports teams
+              - 3
+              - 6
+              - 11
+              - 20
+        - type: bar
+          title: Main benefit named by the "very disappointed" (Fictional practice data)
+          unit: people
+          bars:
+            - label: Everyone has the right page
+              value: 31
+            - label: I see who is coming
+              value: 12
+            - label: Nice to look at
+              value: 4
+            - label: Other
+              value: 3
+        - type: bar
+          title: What holds back the "somewhat disappointed" choir leaders (Fictional practice data)
+          unit: people
+          bars:
+            - label: Older singers need paper
+              value: 11
+            - label: Uploading takes too long
+              value: 4
+            - label: No chat
+              value: 2
+            - label: Other
+              value: 1
+      questions:
+        - kind: number
+          ask: What share of all 200 people would be very disappointed? Give a percentage.
+          unit: "%"
+          answer: 25
+          tolerance: 0.5
+          right: 33 plus 14 plus 3 is 50 of 200. That is 25 percent, below the rough line of 40.
+          wrong: Add the "very disappointed" of all three roles and divide by all 200 people.
+        - kind: number
+          ask: And among choir leaders only?
+          unit: "%"
+          answer: 55
+          tolerance: 0.5
+          right: 33 of 60 is 55 percent. The same product is close to indispensable for one group.
+          wrong: "Use only the first row: 33 very disappointed out of 60 leaders."
+        - kind: choice
+          ask: What do you tell the founder?
+          choices:
+            - text: '"We are at 25 percent. We do not have product-market fit."'
+              feedback: True for the average, and it hides the best news in the table. Nobody is average here.
+            - text: '"We have a strong fit with choir leaders and almost none with singers. I suggest we build for leaders and treat singers as people the leader brings along."'
+              correct: true
+              feedback: You name the group and the consequence. Singers still matter, but as part of the leader's job, not as the reason the app exists.
+            - text: '"55 percent! We are done. Time to spend on marketing."'
+              feedback: It rests on 60 people, and half of these leaders have something that holds them back. Marketing can wait a few weeks.
+        - kind: choice
+          ask: Which proposal goes first?
+          choices:
+            - text: A chat for singers. Singers are the biggest group.
+              feedback: They are many, but few of them would miss the app, and only 2 leaders asked for a chat. You would compete with the group chat everyone already has.
+            - text: Better printing
+              correct: true
+              feedback: "It removes what holds back leaders who are nearly convinced, and it serves the benefit fans love: everyone has the right page, on paper too."
+            - text: A version for sports teams. It is a much bigger market.
+              feedback: Three of 20 would miss the app. That is a new product for a new group, started before the first one is finished.
+        - kind: open
+          ask: Write a value proposition for Tidewater in one or two sentences, based on this data.
+          rubric:
+            - Does it name choir leaders and a moment?
+            - Does it mention what they do today?
+            - Is the benefit the one that fans named?
+            - Is it free of feature lists?
+          example: 'For choir leaders who hand out music the night before rehearsal: everyone sings from the right page, on the phone or on paper. No more "which version?" in the group chat.'
+      debrief: An average of 25 percent would have led to a gloomy meeting and a chat feature. Split by role, the same answers point to a printer. Whenever you see a total, ask which groups are inside it.
+projectStep:
+  prompt: |-
+    Write the value proposition for your project. Then look at the survey in your practice pack: it has 60 answers. Find one group that seems to need the product more than the others.
+
+    Survey answers can mislead, and lesson 3.2 shows how. For now, treat what you find as a hint.
+  artifact:
+    type: value-proposition
+    title: Value proposition
+  buildsOn:
+    - "2.1"
+    - "2.2"
+  fields:
+    - id: who-and-when
+      label: Who and when
+      hint: One kind of person, one moment
+      rows: 4
+    - id: what-they-do-today
+      label: What they do today
+      hint: The real competitor, including doing nothing
+      rows: 4
+    - id: what-hurts-about-it
+      label: What hurts about it
+      rows: 4
+    - id: our-promise-in-one-or-two-se
+      label: Our promise in one or two sentences
+      hint: In their words, without features
+      rows: 4
+    - id: why-they-should-believe-it
+      label: Why they should believe it
+      rows: 4
+    - id: who-would-really-miss-us
+      label: Who would really miss us
+      hint: What in the survey points to this group?
+      rows: 4
+  rubric:
+    - Does it describe one group at one moment?
+    - Is today's alternative honest, including its good sides?
+    - Would the person understand every word of the promise?
+    - Did you use the survey to name a group, and say how sure you are?
+  example: |-
+    **Who and when (Clinic Queue).** Someone with a morning appointment, still at home, deciding when to leave.
+
+    **Today.** They come early to be safe, or call the desk between 8 and 10, when everybody calls.
+
+    **What hurts.** They sit for an hour without knowing why, or they stand in the call queue.
+
+    **Promise.** Know before you leave home whether the doctor is running late. No app, no call.
+
+    **Why believe it.** It is a text message from the clinic, sent by the people at the desk.
+
+    **Who would miss us.** People with a job or small children, judging by the survey answers about waiting. It is a small group, so I am not very sure.
+  exampleWhy: 'It takes place at home, not in the app. The alternative is described fairly: coming early does work. "No app, no call" answers two real objections in the brief.'
+fieldTask:
+  prompt: 'Ask one friend about an app they use every day: "How would you feel if it was gone tomorrow?" Then ask what they would use in its place. The second answer shows the real competitor.'
+  minutes: 15
+videos:
+  - id: uf246kh5les
+    title: Rahul Vohra (Founder/CEO, Superhuman) - The Product-Market Fit Engine
+    channel: Business of Software
+    minutes: 37
+    why: Rahul Vohra explains the full method. Watch the first 15 minutes if time is short.
+    watchFor: Whom does he decide to ignore, and how does he defend that?
+    checkedOn: 2026-12-26
+  - id: aYhe-01qHrI
+    title: "VivaTech 2025: Superhuman Founder Rahul Vohra On Reverse Engineering Product Market Fit"
+    channel: The French Tech Journal
+    minutes: 24.6
+    why: A second view on finding out if people want what you made.
+    watchFor: Which sign of fit does the speaker trust most?
+    checkedOn: 2026-12-26
+readings:
+  - title: How Superhuman built an engine to find product market fit
+    url: https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/
+    publisher: First Round Review
+    why: The full story behind the case, with every survey question.
+    checkedOn: 2026-12-26
+  - title: The only thing that matters
+    url: https://pmarchive.com/guide_to_startups_part4.html
+    publisher: Marc Andreessen, 2007
+    why: The essay that made the term popular. Notice how strong its claims are and how little data it shows.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A survey says 25 percent would be very disappointed without the product. What do you do before you judge?
+    a: Split the answers by group. One group may be far above the rest and shows you whom to design for.
+  - q: A value proposition lists five features. How do you repair it?
+    a: Name one person at one moment, what they do today, what hurts, and what becomes possible.
+  - q: Users who would not miss the product ask for a big feature. What do you do?
+    a: Thank them and leave it. First fix what holds back people who love the main benefit but are not yet convinced.
+  - q: New users arrive every week and just as many leave. Do you invest in marketing?
+    a: No. Find out who stays and why. Growth before fit is expensive.
+  - q: Why does a "how disappointed" survey usually look too good?
+    a: People who have already left do not answer. Also check that you asked only people who really used it, and enough of them.
+---
+
+A **value proposition** says why a particular person should choose your product over what they do today. The important words are "particular person" and "what they do today".
+
+## Start with today's solution
+
+Every product competes with something, even if nobody else makes the same thing. Choir leaders already plan rehearsals. They use a group chat, a printed list and a cousin with a copy machine. That is the competition. It is free, everybody knows it, and it nearly works.
+
+<Flow caption="Fill in the boxes in this order. If the second box is empty, you do not know enough yet." items={[["Who and when", "A choir leader, the evening before rehearsal"], ["What they do today", "Three group chats and a pile of copies"], ["What hurts", "Someone always has the wrong version"], ["What we make possible", "Everyone opens the same, newest page"], ["Why believe it", "It works offline in a church with thick walls"]]} />
+
+Then say it in one or two sentences, in words the person would use: "For choir leaders who hand out music, Tidewater puts the newest page in every singer's hand. In a group chat, half the choir sings from the old one."
+
+Three mistakes are common:
+
+- **A list of features.** "Calendar, chat, file sharing." The reader has to work out why they should care.
+- **A value for everybody.** If it is for choirs, sports teams and families, it is hard to be the best choice for one of them.
+- **A benefit no one would leave their habit for.** Changing tools has a cost: learning, moving data, persuading others. A small improvement does not pay for that.
+
+## Product-market fit
+
+**Product-market fit** means that a group of people needs your product enough to use it, stay and tell others. Before that point, growth is expensive, because people leave as fast as they come. After it, the work changes: now you have trouble keeping up.
+
+It is not a switch. It can exist for choir leaders and be missing for singers. It can also get lost again when the market changes.
+
+How do you know? Look at what people do when nobody is pushing them:
+
+- **They stay.** Draw the share of new users who are still active after 1, 4, 8 and 12 weeks. If the line keeps falling to zero, there is no fit. If it becomes flat, somebody has found a reason to stay. Find out who.
+- **They would miss it.** The investor and marketer Sean Ellis made a simple question popular: "How would you feel if you could no longer use this product?" with the answers very, somewhat and not disappointed. He compared many young companies and suggested a rough line: when 40 percent or more say "very disappointed", growth tends to be easier.
+- **They pull.** They ask for invoices, invite colleagues and complain when it is down.
+
+## Read the answers by group
+
+The total score matters least. The use of the question is in what you do next.
+
+1. **Look at the "very disappointed".** Who are they? What do they have in common? This is your market, as it is, not as you imagined it.
+2. **Ask what they value.** Keep that strong.
+3. **Look at the "somewhat disappointed" who value the same thing.** Something holds them back. Fix that.
+4. **Politely ignore the rest.** People who would not miss you will still send requests. Following them pulls the product apart.
+
+The fourth step is hard for kind people. You are not saying that these users are wrong. You are saying that a product for them would be a different product.
+
+## When not to trust the 40 percent
+
+Treat the number as a thermometer, not as a law. It came from comparing companies, not from an experiment. Ask only people who have really used the product, at least twice and recently. Do not ask people who just signed up. With 25 answers, two people change the result by 8 points. And people who have already left do not answer at all, so the score always looks a little better than life.
+
+Do not use the question where people have no choice. An employee may be very disappointed to lose the tax form, simply because it is required.
+
+And be careful with the word "market". Forty percent of a very small group is wonderful for them and may not feed a company. Fit answers "do they need it?". The business from lesson 2.1 answers "are there enough of them, and will they pay?".

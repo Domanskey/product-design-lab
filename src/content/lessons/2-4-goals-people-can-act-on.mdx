@@ -1,0 +1,251 @@
+---
+id: "2.4"
+title: Goals people can act on
+module: 2
+order: 4
+minutes: 39
+topics:
+  - goal-setting
+  - business-metrics--okrs
+  - business-alignment
+summary: Turn lists of things to build into goals about change in the world, and connect your goals to those of the company.
+objectives:
+  - Turn an output goal into an outcome with a measure
+  - Write an objective with two to four key results
+  - Connect a design goal to a business goal in one line
+  - Spot a key result that people could reach without helping anyone
+situation: |-
+  The team of a parking app meets to review the last quarter. The goal was "Release the new map". It is done, two days early. There is cake.
+
+  A week later the product manager opens a chart. The map is used by many people. The number of drivers who find a space within ten minutes has not changed at all. Support gets more messages than before, because the new map is slow on older phones.
+
+  The founder looks at the cake photo in the chat, then at the chart. "So did we have a good quarter or not?"
+
+  Everybody did what they had promised. You did too. Next quarter's goals are due on Friday, and the first draft says "Release version 2 of the map".
+firstTry:
+  component: Write
+  title: Repair one goal
+  intro: 'The draft says: "Release version 2 of the map by the end of March." Rewrite it so that the team could not celebrate while drivers still circle the block.'
+  data:
+    task: Write one goal for the parking team. Do not use the words "release", "launch" or "build".
+    fields:
+      - id: your-goal
+        label: Your goal
+        rows: 3
+        hint: What is different for drivers when you succeed?
+    rubric:
+      - Does it describe something drivers do or experience?
+      - Could you find out in March whether it happened?
+      - Could the team reach it in more than one way?
+    example: By the end of March, 60 percent of drivers who start a search have parked within ten minutes. Today it is 41 percent.
+    exampleWhy: The map is gone from the sentence. The team may improve the map, show fewer but more reliable spaces, or drop the map. The starting number makes the size of the change visible.
+case:
+  company: Google and the goal you are meant to miss
+  story: |-
+    Google has used OKRs since its early years, when the investor John Doerr showed them to the founders. It later published its guide, so anyone can read how it wants goals to be written.
+
+    Two rules stand out. Key results should describe results, not activities. If a line contains words such as "help", "consult" or "analyze", it probably describes being busy. And grades run from 0 to 1.0, but the best place to land is not 1.0. The guide names 0.6 to 0.7 as the sweet spot for ambitious goals. A team that always reaches everything is told to think bigger.
+
+    Grades are shared openly in the company, every quarter and every year.
+  question: Your company copies the rule "aim for 70 percent" but links the grades to the yearly bonus. What happens?
+  takeaway: |-
+    People will write goals that they can reach to 100 percent and call them ambitious. The number only works together with safety: Google's guide says that low grades are information for the next round.
+
+    Take the principle and check the surroundings before you copy the format. The part that you can use tomorrow, in any company, is the first one: if a key result has an activity verb, ask what should be different afterwards.
+  caveat: This is advice that Google gives, not a study that proves it. The guide itself contains examples such as launching a number of features, which are outputs. Even good sources mix the two.
+  sources:
+    - title: Set goals with OKRs, Google re:Work
+      url: https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs
+      checkedOn: 2026-12-26
+    - title: Google's OKR Playbook, What Matters
+      url: https://www.whatmatters.com/resources/google-okr-playbook
+      checkedOn: 2026-12-26
+practice:
+  - component: Write
+    title: From to-do list to OKR
+    intro: You join the team of a fictional tool library, a place where people borrow drills and ladders. Its quarterly goals look like this.
+    data:
+      context: |-
+        **Goals for April to June (Fictional practice data)**
+
+        - Launch online reservations
+        - Redesign the home page
+        - Send a newsletter every week
+        - Collect 200 reviews
+
+        **What you know.** 640 members. The city pays for the library and will decide in September if it continues. It wants to see that residents use it. In a typical week 90 tools are borrowed. One in three people who come for a tool leave without it, because it is already lent out. Half of the members have not borrowed anything for six months. Late returns are common. Two volunteers run the desk.
+      task: Write one objective with key results. Then connect it to what the city wants. Last, pick one line from the old list and say what happens to it.
+      fields:
+        - id: objective
+          label: Objective
+          rows: 2
+          hint: No number. Would a volunteer want this to be true?
+        - id: key-results
+          label: Key results
+          rows: 5
+          hint: Two to four. Who does what, from what to what
+        - id: guardrail
+          label: Guardrail
+          rows: 2
+          hint: What must not get worse?
+        - id: the-chain-to-the-city
+          label: The chain to the city
+          rows: 3
+          hint: If … then … then …
+        - id: one-item-from-the-old-list
+          label: One item from the old list
+          rows: 3
+          hint: Keep it as a bet, change it or drop it. Why?
+      rubric:
+        - Is the objective about members or residents, without naming a feature?
+        - Does every key result have a starting point and a target?
+        - Is there a guardrail that protects the volunteers or the members?
+        - Can someone question each link of the chain?
+        - Would a lazy way of reaching the key results still help people?
+      example: |-
+        **Objective.** When you need a tool this weekend, you get it here.
+
+        **Key results.** People who leave without the tool they came for: from 1 in 3 to 1 in 8. Tools borrowed per week: from 90 to 130. Members who borrowed in the last six months: from half to two thirds.
+
+        **Guardrail.** Volunteers do not need more than the current hours at the desk.
+
+        **Chain.** The city continues if residents use the library. They use it if a trip is worth it. A trip is worth it if the tool is there. So we work on tools that are not there.
+
+        **Old list.** Online reservations stay as our first bet, because they could stop pointless trips. The 200 reviews go. We could collect them all and still send people home without a drill.
+      exampleWhy: 'The number "1 in 3" was hidden in the background text, and it explains several of the others. The key results do not mention reservations, so the team could also try returning reminders or buying a second drill. "Collect 200 reviews" fails the test: it can be reached without helping anyone.'
+projectStep:
+  prompt: |-
+    Finish your strategy one-pager with an OKR for the first quarter of your project. Take the business goal from the company brief and the focus from your strategy.
+
+    Use numbers from the brief as a starting point. Where there is none, write "unknown, measure first" and say how.
+  artifact:
+    type: okrs
+    title: Goals and key results
+  buildsOn:
+    - "2.1"
+    - "2.2"
+    - "2.3"
+  fields:
+    - id: objective
+      label: Objective
+      hint: Plain words, no number
+      rows: 4
+    - id: key-results
+      label: Key results
+      hint: Two to four, with from and to
+      rows: 4
+    - id: guardrail
+      label: Guardrail
+      rows: 4
+    - id: the-chain-to-the-business-go
+      label: The chain to the business goal
+      hint: If … then …
+      rows: 4
+    - id: my-first-two-bets
+      label: My first two bets
+      hint: Ideas for reaching it. These may change every week.
+      rows: 4
+  rubric:
+    - Does the objective describe a change for people?
+    - Do the key results have starting points, or a plan to find them?
+    - Would you still be proud if they were reached in the laziest way?
+    - Is every bet clearly separate from the goal?
+  example: |-
+    **Objective (Clinic Queue).** Patients come when it is their turn, and mornings at the desk are calm.
+
+    **Key results.** Missed appointments: from 1 in 9 to 1 in 14. Calls between 8 and 10: from about 95 to 60 (the first number is my estimate, count it for one week). Patients who say they knew how long they would wait: unknown, ask 50 people first.
+
+    **Guardrail.** Receptionists do not get an extra task during the busiest hour.
+
+    **Chain.** The clinic wants fewer empty slots. Slots are empty when people forget or cannot cancel. If cancelling is easy, the slot can be given away.
+
+    **Bets.** A text message with a cancel link two days before. A sign at the desk that shows the current delay.
+  exampleWhy: It admits which numbers are guesses and how to replace them. The guardrail protects the person who would quietly pay for a success. The bets are small and could fail without the goal changing.
+fieldTask:
+  prompt: 'Take one goal of your own, from work, study or sport. Ask "so that?" until somebody does something different. Compare the new sentence with the old one: what could you now stop doing?'
+  minutes: 15
+videos:
+  - id: J6qN-F9eeoc
+    title: Outcomes Over Outputs
+    channel: NNgroup
+    minutes: 2.7
+    why: The difference between outputs and outcomes in less than three minutes.
+    watchFor: Which example would you use to explain it to a colleague?
+    checkedOn: 2026-12-26
+  - id: L4N1q4RNi9I
+    title: Why the secret to success is setting the right goals | John Doerr | TED
+    channel: TED
+    minutes: 11.9
+    why: John Doerr, who brought OKRs to Google, on why goals need a "why".
+    watchFor: Which of his examples has an objective that people would want to be true?
+    checkedOn: 2026-12-26
+readings:
+  - title: Outcomes vs. outputs
+    url: https://www.producttalk.org/outcomes-vs-outputs/
+    publisher: Product Talk
+    why: Teresa Torres on why teams slip back to outputs, and what helps.
+    checkedOn: 2026-12-26
+  - title: Set goals with OKRs
+    url: https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs
+    publisher: Google re:Work
+    why: The guide from the case, with a template and common mistakes.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: The goal says "Release version 2 of the map". How do you turn it into an outcome?
+    a: Ask "so that?" until a person does something different. Then add how much, from what starting point, and by when.
+  - q: A key result could be reached without helping anyone. What do you do?
+    a: Rewrite it around the behavior you want, or add a guardrail for the thing that people would sacrifice.
+  - q: You know almost nothing about the problem yet. What kind of goal fits?
+    a: A learning goal, such as naming the three main causes with evidence by a date. An invented number would only look precise.
+  - q: How do you check that a design goal fits the business goal?
+    a: Write the chain of "if … then …" and ask the owner of the business goal which link they doubt.
+  - q: A team reaches 100 percent of its ambitious goals every quarter. Is that good?
+    a: Probably not. It has learned to promise less, often because missing a goal feels unsafe.
+---
+
+Teams are asked "what will you do this quarter?", so they answer with a list of things to make. These are **outputs**. An **outcome** is a change in what people do because of them. An output is under your control. An outcome is why anybody pays you.
+
+<Flow caption="Follow an output to the right until a person changes their behavior. Then follow the behavior to the business." items={[["Output", "A new map"], ["Outcome", "Drivers find a space faster"], ["Business result", "They use the app again next week, and cities renew their contracts"]]} />
+
+To turn one into the other, ask **"so that?"** until a person does something different. "Release the new map, so that drivers see free spaces, so that they stop circling." The last part is your goal. The first part is one idea for reaching it.
+
+Set the goal on the middle box. The left one does not promise anything. The right one is slow and depends on many teams, so a designer cannot steer by it from week to week.
+
+## A goal people can act on
+
+A good goal answers four questions: **who** does **what** differently, **how much**, and **by when**. Add the starting point, because "60 percent" means nothing without "today 41".
+
+Then check three things. Can the team influence it? Can you see it move within weeks? And would you be proud if it was reached in the laziest possible way? The last question finds loopholes. "More drivers open the map" can be reached by opening the map automatically.
+
+## Business metrics and OKRs
+
+A **metric** is something you count regularly. Companies use a few that show their health: revenue, customers who leave, cost of support. **OKRs** are a format for choosing which change matters now. The letters stand for objectives and key results.
+
+- The **objective** says in plain words what you want to be true. It has no number, and people should want it.
+- **Key results** say how you will know. Two to four, each with a number.
+
+> **Objective:** Drivers arrive relaxed, because parking is no longer a gamble.
+>
+> **Key results:** 60 percent park within ten minutes (today 41). Reports of "space was not there" fall from 9 to 4 percent. No rise in support messages from drivers with older phones.
+
+The third one is a **guardrail**: something that must not get worse while you chase the others. Without it, the team could reach the first two by dropping support for old phones.
+
+What you build does not appear anywhere. It belongs in a separate list of bets, which you may change every week without changing the goal.
+
+<Pair caption="The same team, the same quarter. Only the right side tells you when to change your plan." weak="Output goals" strong="Outcome goals" a={["Release version 2 of the map", "Interview 10 drivers", "Finish the redesign", "Done or not done"]} b={["Drivers park within ten minutes", "We know why 9 percent report wrong spaces", "Fewer people give up at the payment step", "Closer or further away, every week"]} />
+
+## Alignment: one line from your work to theirs
+
+**Business alignment** sounds heavy. It means that your goal helps a goal of the company, and that both sides know how. Write it as a chain that anyone can question: "The city renews if drivers are happy. Drivers are happy if they find a space. They find one if the data is right. So we work on wrong reports."
+
+Each "if" is an assumption. Show the chain to the person who owns the business goal before you start. Ask: "Which link do you doubt?" If you find no chain, either your goal is a hobby or the company's goal is unclear. Both are good to know in week one.
+
+Alignment does not mean that every team repeats the company goal. If five teams all have "raise revenue", nobody knows who does what.
+
+## When not to use outcome goals
+
+Some work simply has to be done. If the law requires a change by May, the goal is "done by May". Do not invent a behavior for it.
+
+When you know almost nothing, a number would be a wild guess. Set a learning goal: "By the end of the month we can name the three main reasons for wrong reports, with evidence."
+
+And be careful with goals that decide about pay. People will protect themselves with easy numbers. The common advice is that ambitious goals are only useful if missing one is safe. A team that always reaches 100 percent is not brilliant. It has learned to promise less.
