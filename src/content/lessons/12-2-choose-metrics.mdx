@@ -1,0 +1,302 @@
+---
+id: "12.2"
+title: Choose metrics
+module: 12
+order: 2
+minutes: 37
+topics:
+  - success-metrics
+  - heart-framework
+summary: Go from a goal to a few numbers that show whether people are better off, and protect them against misuse.
+objectives:
+  - Turn a goal into signals and metrics
+  - Pick metrics with the help of HEART
+  - Set guardrails that show damage
+  - Spot a metric that rewards the wrong thing
+situation: |-
+  At the language school the quarterly meeting is taking place. On the wall: 41 numbers, all green.
+
+  "Minutes per lesson, up 18 percent!" Everybody claps.
+
+  Next to you sits Rosa, who teaches the evening course and otherwise never says anything. She raises her hand. "May I ask something? Since the new version, my students have needed longer for the same exercise. They can't find the button to go on."
+
+  Silence.
+
+  "So the 18 percent …" somebody begins.
+
+  "… are searching," says Rosa.
+
+  Someone looks at the 41 numbers and tries to find the one that says whether anybody has learned Spanish. It takes a while. It is not there.
+
+  What would you have put on the wall?
+firstTry:
+  component: Sort
+  title: What does it really say?
+  intro: The school wants people to be able to hold a simple conversation. Which numbers show this, and which ones only show activity?
+  data:
+    groups:
+      - id: goal
+        label: Shows whether people reach their goal
+      - id: act
+        label: Only shows activity
+    cards:
+      - id: a
+        text: Minutes per lesson
+        answer:
+          - act
+        why: More minutes can mean diligence or confusion. Without a second number, you do not know.
+      - id: b
+        text: Share that can hold a 3-minute conversation after 8 weeks
+        answer:
+          - goal
+        why: Exactly the goal. More effort to measure, but it means something.
+      - id: c
+        text: Number of downloads
+        answer:
+          - act
+        why: Shows that the advertising works.
+      - id: d
+        text: Share still practicing in week 6
+        answer:
+          - goal
+        why: Not yet proof of learning, but without it there is none. A good early sign.
+      - id: e
+        text: Total number of registered users
+        answer:
+          - act
+        why: It can only ever grow. A number that never falls cannot warn you.
+      - id: f
+        text: Share that solves an exercise at the first attempt that they got wrong last week
+        answer:
+          - goal
+        why: You can see learning in it, and it can be measured in the app.
+      - id: g
+        text: Messages sent per day
+        answer:
+          - act
+        why: Perhaps we are just being annoying.
+    debrief: 'Ask of every number: could it rise even though people are worse off? With "minutes per lesson" you have just seen it.'
+case:
+  company: "Google: which number for Gmail?"
+  story: |-
+    In 2010 researchers at Google published how teams there choose metrics. They began with a problem. Everybody counted the same things: page views, response times, and how many people had visited in the last seven days.
+
+    For Gmail, this was not enough. "Active within seven days" counts someone who looks in once just like someone who lives in it. The team thought about what a close relationship with an email service looks like. Those who rely on it check it regularly.
+
+    So they chose: the share of active users who come on five or more days a week. It turned out that this number also predicted well who would still be there much later.
+  question: Would "five or more days a week" also be a good metric for your project? What would it do to a team?
+  takeaway: |-
+    For most products it would be wrong. Email is a daily matter. An app for tax returns or for hospital appointments would become annoying with this goal, because the team would have to invent reasons to make people come back.
+
+    What you can take over is not the number but the way to it: first think about how someone behaves for whom the product works. Then count exactly that. And check whether it is connected to what comes later.
+  caveat: This is a report by the inventors about their own work, with few figures. In the same paper they tell of another product where satisfaction first fell after a redesign and then recovered. So a number taken too early can mislead you.
+  sources:
+    - title: Measuring the User Experience on a Large Scale, Google Research (PDF)
+      url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf
+      checkedOn: 2026-12-26
+practice:
+  - component: Canvas
+    title: A wall with four numbers
+    intro: Fictional practice data. The language school would like to replace the 41 numbers. Fill in the canvas for one goal.
+    data:
+      task: 'The goal: "After eight weeks, people can hold a simple conversation." Find signals, metrics and guardrails. At the end there may be no more than four numbers on the wall.'
+      layout: board
+      evidence:
+        - id: e1
+          text: 68 percent stop within the first three weeks.
+        - id: e2
+          text: 'Rosa: "Whoever speaks aloud once in the first week stays."'
+        - id: e3
+          text: Half of the students never use the speaking exercise. "It's embarrassing on the bus."
+        - id: e4
+          text: Messages were doubled in May. Since then, one in four has switched them off.
+        - id: e5
+          text: The app can measure how long someone speaks. It does not store what they say.
+        - id: e6
+          text: Every course ends with a short conversation with a teacher.
+      sections:
+        - id: signal
+          label: Signals of success
+          hint: What do people do when it works?
+          min: 2
+        - id: fail
+          label: Signals of failure
+          hint: What do they do when it doesn't?
+          min: 2
+        - id: metric
+          label: Metrics
+          hint: Share, per person, with a period. Two at most.
+          min: 1
+        - id: guard
+          label: Guardrails
+          hint: What must not get worse? How could we cheat?
+          min: 2
+        - id: why
+          label: What numbers won't tell us
+          hint: And how do we find it out?
+          min: 1
+      rubric:
+        - Can you follow the path from goal to metric?
+        - Is each metric a share with a period?
+        - Could each metric also fall?
+        - Do the guardrails prevent a trick that would occur to you?
+        - Are there four numbers at most?
+      example:
+        - label: Signals of success
+          notes:
+            - Speaks aloud in the first week (e2)
+            - Dares to do the final conversation (e6)
+        - label: Signals of failure
+          notes:
+            - Skips the speaking exercise every time (e3)
+            - Stops in week 1 to 3 (e1)
+            - Switches off messages (e4)
+        - label: Metrics
+          notes:
+            - Share of beginners who have spoken for at least one minute by day 7
+            - Share of beginners who have a 3-minute conversation with a teacher in week 8
+        - label: Guardrails
+          notes:
+            - "Share that switches off messages in the first month: not above 15 percent"
+            - "Median time per exercise: not longer than now (otherwise people are searching again)"
+        - label: What numbers won't tell us
+          notes:
+            - Whether people are ashamed. Call five who stopped each month.
+      exampleWhy: "The first metric is an early sign and shows something after only one week. The second is the goal itself, but slow. Together they are useful: if the first one rises and the second one does not, Rosa's assumption was wrong."
+projectStep:
+  prompt: |-
+    Set up the metrics for your project. One goal, one or two metrics, two guardrails. Take the outcome from lesson 2.5 as a starting point, if it still fits.
+
+    Then ask someone to cheat with your metrics. What could be done so that the number rises and people are worse off?
+  artifact:
+    type: metrics
+    title: Metrics plan
+  buildsOn:
+    - "2.5"
+    - "4.4"
+    - "12.1"
+  fields:
+    - id: goal
+      label: Goal
+      hint: What should be better, for whom?
+      rows: 2
+    - id: signals
+      label: Signals
+      hint: Of success and failure
+      rows: 4
+    - id: metrics
+      label: Metrics
+      hint: Share, per person, period, today's value
+      rows: 3
+    - id: guardrails
+      label: Guardrails
+      rows: 3
+    - id: how-to-cheat
+      label: How to cheat
+      hint: And how we would notice
+      rows: 3
+    - id: what-i-ask-people
+      label: What I ask people
+      rows: 2
+  rubric:
+    - Is the goal about people and not about the company?
+    - Would you do something differently if the metric falls?
+    - Did you find a way of cheating?
+    - Is there something that you ask instead of measuring?
+  example: |-
+    **Goal (Paid).** Freelancers get their money without losing sleep over it.
+
+    **Signals.** *Success:* sends a reminder within a week of the due date. *Failure:* opens the invoice again and again and does nothing.
+
+    **Metrics.** Share of overdue invoices with a reminder within 7 days. Today: 1 in 5. Goal: half.
+
+    **Guardrails.** Share of reminders that are taken back within ten seconds: below 5 percent. Share of clients who reply angrily or complain: does not rise.
+
+    **Cheating.** We could send automatically, and we would be at 100 percent. But that is exactly what people are afraid of. We would notice it by the undo button and by the fact that people leave.
+
+    **What I ask.** Once a month, five people: "When did you last think about an unpaid invoice in bed?"
+  exampleWhy: The way of cheating is the solution that was rejected in Module 5. The guardrail protects the decision even when others are working on it. The question for people measures the real goal.
+fieldTask:
+  prompt: "Which number do you follow in your life: steps, weight, followers, unread messages? Has it changed your behavior? In the direction that you wanted?"
+  minutes: 10
+videos:
+  - id: 6f-JsY5tzeA
+    title: How to measure user experience | Google HEART framework
+    channel: Nick Babich
+    minutes: 4
+    why: HEART explained with examples.
+    watchFor: Which of the five categories would be useless for your project?
+    checkedOn: 2026-12-26
+readings:
+  - title: Measuring the user experience on a large scale
+    url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf
+    publisher: Google Research
+    why: The original, only four pages and easy to read.
+    checkedOn: 2026-12-26
+  - title: Google's HEART framework
+    url: https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux
+    publisher: Interaction Design Foundation
+    why: A shorter explanation with the path from goal to metric.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: '"Minutes per lesson" is rising. Is that good?'
+    a: You cannot know. It can mean enthusiasm or searching. Look for a second number, such as completed exercises, or watch someone.
+  - q: In which order do you find a metric?
+    a: Goal, then signal (behavior), then metric. Not the other way round.
+  - q: What is a guardrail?
+    a: A number that must not get worse while you improve the target. It shows damage somewhere else.
+  - q: Which HEART categories fit an app for tax returns?
+    a: Task success and happiness. Frequent use would be a bad sign there.
+  - q: How do you find good guardrails?
+    a: 'Ask the team: "How could we make the number rise without helping anybody?"'
+---
+
+A number is useful if you would do something differently because of it. Of 41 numbers this is true of perhaps four. The path to them begins with the goal and not with what can be easily measured.
+
+## Goal, signal, metric
+
+<Flow caption="Three steps. Most teams begin with the third one." items={[["Goal", "What should be better for people? 'Can hold a conversation'"], ["Signal", "How would we notice it in their behavior? 'They dare to speak'"], ["Metric", "How do we count it? 'Share with 3 minutes of speaking after 8 weeks'"]]} />
+
+For each goal, also ask for the opposite: how would we notice that it is **failing**? Often this signal is clearer. "Breaks off in the middle of speaking" says more than ten compliments.
+
+## HEART: five directions in which to look
+
+Researchers at Google have collected five categories of metrics so that teams forget nothing important. You do not need all of them. Choose two or three.
+
+<Table caption="HEART, with the language school as an example." head={["Letter", "Question", "Example"]} rows={[["Happiness", "How do people feel about it?", "'How easy was that?' from 1 to 7"], ["Engagement", "How often and how intensively?", "Practices on 3 days a week"], ["Adoption", "Do new people begin?", "Finishes the first lesson"], ["Retention", "Do they come back?", "Still there in week 6"], ["Task success", "Do they manage it?", "Solves the exercise, finds 'Next'"]]} />
+
+Which ones fit depends on the product. For a tax return, "comes every day" would be a bad sign. There, only task success and the feeling count.
+
+Also decide *for whom* you are measuring. A category can be excellent for new people and poor for those who have been there for a year. If you only look at everybody together, the two cancel each other out.
+
+## Good metrics
+
+- **A share and not a sum.** "3,000 finished" says nothing. "62 of 100 who began" does.
+- **Per person.** Otherwise ten enthusiasts hide 90 who are leaving.
+- **With a period.** "In the first week."
+- **Comparable.** With last month, with the other version.
+- **Able to fall.** A total of all registrations always rises.
+
+Two kinds of metrics belong together. **Early signs** move within days, such as "has spoken aloud in the first week". **Late results** are what you really want, such as "can hold a conversation after eight weeks". The early ones let you steer, and the late ones tell you whether you were steering in the right direction.
+
+And write down what you expect **before** you look. Otherwise you will find an explanation for any number.
+
+## Guardrails
+
+As soon as a number becomes a goal, people begin to optimize it, often unintentionally at the cost of something else. So give each target metric one or two **guardrails**: numbers that must not get worse.
+
+"More people practice on three days a week" (target). "But the share that switches off messages does not rise, and nobody needs longer for an exercise" (guardrails). If the target rises and a guardrail falls, you have not won anything. You have only shifted something.
+
+Good guardrails come from the question "How could we cheat with this number?". You will be surprised by how many answers the team finds.
+
+## What numbers do not tell you
+
+They say *that* something is happening and *how much*. They rarely say *why*. For that you need the conversations and tests from Modules 3 and 10. Rosa knew in ten seconds what 41 numbers had hidden.
+
+And some things that matter are hard to count: dignity, trust, the relief of an old man who managed it alone. Do not leave them out because of that. Write them down as a sentence next to the numbers, and ask people about them regularly.
+
+## When fewer numbers are enough
+
+For a small product with 50 users, talk to them. Percentages of 50 people jump back and forth by chance.
+
+And do not measure everything about people just because you can. Each piece of data that you collect has to be protected, and explained to someone. "Interesting" is not a reason.

@@ -1,0 +1,370 @@
+---
+id: "12.6"
+title: Track quality over time
+module: 12
+order: 6
+minutes: 40
+topics:
+  - measuring-quality
+  - ux-benchmarking
+  - continuous-improvement
+summary: Measure the experience regularly in the same way, compare honestly, and make improvement a habit.
+objectives:
+  - Calculate and interpret a SUS score
+  - Compare two releases without fooling yourself
+  - Plan a benchmark that can be repeated
+  - Choose the next improvement from several signals
+situation: |-
+  "Has it got better?" asks the new managing director.
+
+  You have been working on the software for physiotherapists for two years. Four releases. A new calendar, a new billing page. You are sure that it has got better. You feel it.
+
+  "Of course," you say.
+
+  "How much?"
+
+  You open your folder. There is a usability test from the first year, with six people. A survey from last spring, but with different questions. A comment: "Finally!" And one: "Everything was better before."
+
+  The managing director waits. She does not look unfriendly. "I believe you," she says. "I'd just like to know if we should go on spending money on it."
+
+  You close the folder. What would you have had to do two years ago, in one afternoon, so that you could answer today?
+firstTry:
+  component: Sort
+  title: Can these be compared?
+  intro: The managing director would like to have a "before and after". Which pairs are fair?
+  data:
+    groups:
+      - id: fair
+        label: Comparable
+      - id: not
+        label: Not comparable
+    cards:
+      - id: a
+        text: The same three tasks, 20 physiotherapists each, 2024 and 2026
+        answer:
+          - fair
+        why: Same tasks, similar people. This is what a benchmark looks like.
+      - id: b
+        text: "2024: test with beginners. 2026: test with regular users"
+        answer:
+          - not
+        why: Regular users are faster. You would be measuring practice and not the software.
+      - id: c
+        text: '2024: "How satisfied are you?" 2026: "Would you recommend us?"'
+        answer:
+          - not
+        why: Two different questions. You don't know how one would have been answered back then.
+      - id: d
+        text: The same questionnaire with ten questions, word for word
+        answer:
+          - fair
+        why: Standard questionnaires are made for this.
+      - id: e
+        text: "2024 with 6 people, 2026 with 6 others: 4 of 6 and 5 of 6 succeed"
+        answer:
+          - not
+        why: One person more. That is chance.
+      - id: f
+        text: Calls to support per 100 customers, by month, counted in the same way
+        answer:
+          - fair
+        why: Already there, free of charge, and over a long time. Often overlooked.
+    debrief: "A comparison needs three things: the same question, similar people, enough of them. Everything else is a story with numbers."
+case:
+  company: A machine dealer, measured twice
+  story: |-
+    An American dealer in machines for metal and wood had a peculiar problem. Its experienced sales staff were on the phone all day, because customers could not find simple information on the website. In extreme cases, someone spent 20 minutes explaining a tool for 716 dollars, instead of advising on a large machine.
+
+    An agency examined the structure of the site. It gave people eight tasks and only the menu, without any design: where would you look for this? The result was 4.0 out of 10.
+
+    Then they reorganized the structure on the basis of research. And measured again, with the same eight tasks: 7.4 out of 10. An improvement of 85 percent.
+  question: The second measurement took place with the menu alone, not on the finished page. Is it still worth anything?
+  takeaway: |-
+    A great deal, because it answers exactly one question: do people find their way in the new structure? It came before the expensive rebuilding, and it was possible because someone had measured beforehand, with fixed tasks. Without the 4.0, the 7.4 would only be a number.
+
+    What it does not say is whether the sales staff now have more time. For that you would need a second benchmark: calls about simple questions per week. So always combine a number from the test with one from real life.
+  caveat: The report describes the test of the structure and not the effect after the launch. The authors themselves point out that the average improvement in their collection is 75 percent and varies greatly. People who report such cases are usually successful ones.
+  sources:
+    - title: "Quantifying UX Improvements: A Case Study, Nielsen Norman Group"
+      url: https://www.nngroup.com/articles/quantifying-case-study/
+      checkedOn: 2026-12-26
+practice:
+  - component: ReadData
+    title: Has it got better?
+    intro: Fictional practice data. Four releases of the software for physiotherapists. The managing director is waiting for an answer.
+    data:
+      brief: First calculate the score of one person. Then compare the releases. The calculator helps you with the score. Be careful with the last column.
+      charts:
+        - type: table
+          title: The answers of one therapist, release 4 (Fictional practice data)
+          head:
+            - Item
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - "6"
+            - "7"
+            - "8"
+            - "9"
+            - "10"
+          rows:
+            - - Answer
+              - 4
+              - 2
+              - 4
+              - 1
+              - 4
+              - 2
+              - 5
+              - 2
+              - 4
+              - 2
+        - type: table
+          title: SUS by release (Fictional practice data)
+          head:
+            - Release
+            - People
+            - Average
+            - Probably between
+          rows:
+            - - "1"
+              - 32
+              - 58
+              - 53 and 63
+            - - "2"
+              - 30
+              - 67
+              - 62 and 72
+            - - "3"
+              - 9
+              - 75
+              - 64 and 86
+            - - "4"
+              - 34
+              - 71
+              - 66 and 76
+        - type: table
+          title: Three tasks, share completed (Fictional practice data)
+          head:
+            - Task
+            - Release 1
+            - Release 2
+            - Release 4
+            - How often per day
+          rows:
+            - - Move an appointment
+              - 72%
+              - 90%
+              - 94%
+              - 12 times
+            - - Write an invoice
+              - 66%
+              - 70%
+              - 69%
+              - 8 times
+            - - Add a new patient
+              - 81%
+              - 83%
+              - 88%
+              - Once
+        - type: bar
+          title: Calls to support per 100 practices, release 4 (Fictional practice data)
+          unit: calls
+          bars:
+            - label: Invoices
+              value: 31
+            - label: Login
+              value: 9
+            - label: Calendar
+              value: 6
+            - label: New patients
+              value: 4
+      tool: sus
+      questions:
+        - kind: number
+          ask: What is the SUS score of the therapist in the first table?
+          unit: points
+          answer: 80
+          tolerance: 0.1
+          right: "Odd items: 3+3+3+4+3 = 16. Even items: 3+4+3+3+3 = 16. Together 32, times 2.5 is 80."
+          wrong: "Odd items: answer minus 1. Even items: 5 minus the answer. Add up, times 2.5. Or use the calculator."
+        - kind: choice
+          ask: 'Someone says: "From release 3 to 4 we got worse, from 75 to 71!"'
+          choices:
+            - text: Yes, by four points.
+              feedback: "Look at the number of people in release 3: nine. The range goes from 64 to 86."
+            - text: You can't say that. Release 3 was measured with only nine people, and the ranges overlap almost completely.
+              correct: true
+              feedback: "Right. 71 lies in the middle of the range of release 3. The honest statement is: since release 2 we have been at around 70, without a clear change."
+            - text: No, we got better.
+              feedback: "Not provable either. Compared with release 1, yes: 53 to 63 and 66 to 76 do not overlap."
+        - kind: choice
+          ask: What do you answer to the question "Has it got better?"
+          choices:
+            - text: '"Yes, from 58 to 71, clearly better than two years ago. Most of it came with release 2. Since then the overall feeling has hardly changed."'
+              correct: true
+              feedback: Honest and useful. She learns that the money was well spent, and that something is stuck.
+            - text: '"Yes, 13 points, that is 22 percent!"'
+              feedback: SUS points are not percentages, and the interesting part, the standstill, is missing.
+            - text: "\"It's hard to say.\""
+              feedback: You can say it here! The difference between 1 and 4 is clear. Too much caution also hides something.
+        - kind: choice
+          ask: What do you improve next?
+          choices:
+            - text: New patients. 88 percent is not yet perfect.
+              feedback: Once a day, and already good. Little would be gained.
+            - text: The calendar. It is used most often.
+              feedback: "It has been the great success: from 72 to 94. Leave it alone and celebrate it."
+            - text: The invoice. 8 times a day, three in ten fail, unchanged for two years, and most of the calls come from there.
+              correct: true
+              feedback: Three signals point at the same place. Success, frequency and calls. And we have already "improved" it once without effect. So first find out why.
+        - kind: open
+          ask: "Write the answer to the managing director: where we stand, what we suggest, how we will know whether it worked."
+          rubric:
+            - Is there one honest sentence about progress?
+            - Is the suggestion supported by several signals?
+            - Is there a goal with a number and a date?
+            - Is it short enough for a conversation in the hallway?
+          example: '"Two years ago the software was well below average, and today it is slightly above. The new calendar did most of that. We are stuck on invoices: three in ten do not manage it at the first attempt, and that is where most calls come from. I would like to visit five practices in January and watch them do the billing, then change it in small steps. We will measure again in June, with the same tasks and at least 30 people. If we do not get from 69 to at least 85 percent, I will tell you myself that we should do it differently."'
+      debrief: |-
+        Three signals together carried the decision, not one alone. That is the difference between a dashboard and a judgment.
+
+        And notice the last sentence of the example answer. If you say in advance what would count as a failure, people will believe your successes.
+projectStep:
+  prompt: |-
+    This completes Module 12. Set up the benchmark for your project: a measurement that somebody else could repeat in six months without asking you.
+
+    If you can, carry it out for the first time with your prototype, even if only with a few people. Then write down how reliable it is.
+  artifact:
+    type: benchmark
+    title: Benchmark and next step
+  buildsOn:
+    - "10.1"
+    - "12.2"
+    - "12.5"
+  fields:
+    - id: tasks
+      label: Tasks
+      hint: Two or three, word for word, with "completed when …"
+      rows: 4
+    - id: who-and-how-many
+      label: Who and how many
+      rows: 2
+    - id: what-is-measured
+      label: What is measured
+      hint: Success, effort, feeling
+      rows: 3
+    - id: first-values
+      label: First values
+      hint: With range, or the number of people
+      rows: 3
+    - id: when-again-and-who
+      label: When again, and who?
+      rows: 1
+    - id: next-improvement
+      label: Next improvement
+      hint: Supported by at least two signals
+      rows: 3
+  rubric:
+    - Could somebody repeat it without asking you?
+    - Is it clear what counts as completed?
+    - Do you say how certain the values are?
+    - Does the next improvement rest on more than one signal?
+  example: |-
+    **Tasks (Leftovers).** 1. "It's 18:00. You have half a zucchini, two eggs and some rice. Find something for dinner with the app." *Completed when* the person says "I'll cook this" within two minutes. 2. "You don't like the suggestion." *Completed when* there is another one and nothing had to be entered twice.
+
+    **Who.** People who cook at least three times a week and do not know the app. 20, phone, at home, without moderation.
+
+    **Measured.** Share completed, seconds to the first dish, SUS.
+
+    **First values.** Only 5 people so far. Task 1: 4 of 5. Task 2: 3 of 5. Time: between 38 and 95 seconds. SUS 70, but with five people that could be anything between 50 and 90. It only shows that the procedure works.
+
+    **Again.** In June, me or whoever takes over. Instructions: in the folder.
+
+    **Next.** Entering things. It takes the most time (all 5), and in the critique two people mentioned wet hands.
+  exampleWhy: 'It says openly that five people are too few and what the measurement is good for all the same: practicing the procedure. "In June, me or whoever takes over" makes it a habit.'
+fieldTask:
+  prompt: "Measure something in your household twice, a week apart, in exactly the same way: how long does it take you to leave the house in the morning? How much does it fluctuate without anything having changed?"
+  minutes: 15
+videos:
+  - id: UMv_OW9__qY
+    title: The System Usability Scale (SUS)
+    channel: NNgroup
+    minutes: 6.6
+    why: How the SUS works and how to interpret it.
+    watchFor: Which mistake do people often make with the number?
+    checkedOn: 2026-12-26
+  - id: 5PKmF4hhju8
+    title: The Benefits of Benchmarking Your Product's UX
+    channel: NNgroup
+    minutes: 2
+    why: What a benchmark is good for.
+    watchFor: How does it differ from a test that looks for problems?
+    checkedOn: 2026-12-26
+readings:
+  - title: 7 steps to benchmark your product's UX
+    url: https://www.nngroup.com/articles/product-ux-benchmarks/
+    publisher: Nielsen Norman Group
+    why: A guide from the choice of tasks to the report.
+    checkedOn: 2026-12-26
+  - title: "Beyond NPS: SUS, NASA-TLX, and the Single Ease Question"
+    url: https://www.nngroup.com/articles/measuring-perceived-usability/
+    publisher: Nielsen Norman Group
+    why: Which questionnaire fits when.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Your product has a SUS of 70. Is that good?
+    a: Just above the average of about 68. It is not a percentage. State the range as well.
+  - q: How do you calculate a SUS score?
+    a: "Odd items: answer minus 1. Even: 5 minus the answer. Add up, times 2.5."
+  - q: From 71 to 74 with 20 people each. What do you say?
+    a: That it may be chance. With so few people the average fluctuates by several points.
+  - q: How does a benchmark differ from a usability test?
+    a: A test looks for problems and reasons, with few people and conversation. A benchmark measures where you stand, with more people, always in the same way.
+  - q: "Three signals point to the invoice: failed attempts, frequency, calls. What do you do?"
+    a: Take it on next. But first find out why, because the last attempt had no effect.
+---
+
+A test finds problems. A **benchmark** measures where you stand, so that you can compare: with earlier, with a competitor, with a goal. It is like the pencil marks on the door frame that show how a child is growing. They only help if you always measure in the same way.
+
+## What do you measure?
+
+Three things are enough for the beginning:
+
+<Table caption="Three views of the same product. They can contradict each other, and then it gets interesting." head={["Question", "How", "Example"]} rows={[["Do they manage it?", "Share that completes a task", "17 of 20 write an invoice"], ["How much effort?", "Time, or errors", "Typically 2:40 minutes"], ["How does it feel?", "Standard questionnaire", "SUS: 74"]]} />
+
+In addition there is what is already there: calls, complaints, returns.
+
+## SUS: ten questions, one number
+
+The **System Usability Scale** has been around since 1986. People answer ten statements from 1 (strongly disagree) to 5 (strongly agree), directly after use. The odd ones are positive ("I thought it was easy to use"), and the even ones are negative ("unnecessarily complex").
+
+This is how you calculate it: for odd items, the answer **minus 1**. For even ones, **5 minus** the answer. Add everything up and multiply by **2.5**. This gives a number from 0 to 100.
+
+It looks like a percentage but is not one. The average over many products is about **68**. So 70 is not "good, 70 percent", but just above the middle. Above 80 is very good. Below 50, there are serious problems.
+
+SUS tells you *that* something is wrong and never *what*. And do not change the wording. Otherwise you cannot compare it with anything any more.
+
+When the three contradict each other, do not take the average. "Everybody manages it, but it feels awful" describes a product that people have to use at work and would leave at once if they could. "It feels great, but three in ten fail" describes something beautiful that does not work. Each contradiction is a good question for the next test.
+
+## Comparing honestly
+
+Every measurement has a range. With 20 people, an average SUS often fluctuates by 7 to 8 points in each direction. From 71 to 74 is therefore not an improvement yet but a maybe. State the range too: "74, probably between 67 and 81."
+
+For a benchmark you therefore need more people than for finding problems: at least 20, better 40. Moderation is not needed. Nobody should help or ask in between, since that changes the time.
+
+Write a page on *how* you measured: tasks word for word, which people, which device, what counts as "completed". In a year you will have forgotten it, and somebody else will do it.
+
+## Improving as a habit
+
+<Flow caption="A year has room for two rounds. Between them, the small improvements continue every week." items={[["Measure", "Every six months, always the same"], ["Choose", "The weakest task that matters most"], ["Improve", "Several small rounds, as in Module 10"], ["Measure", "Did it help? What got worse?"]]} loop="And from the beginning" />
+
+**Continuous improvement** does not mean always working on everything. It means having a fixed place for it: one day every two weeks for small annoyances. A list that everybody can add to. Somebody who looks at it. Large projects like to swallow up everything small, and it is the small things that people encounter every day.
+
+## When not to measure
+
+If the most serious problems are known and unresolved, repair them. You do not need a thermometer to notice that the house is on fire.
+
+And if nobody would decide differently because of the number, leave it. Never turn a score into a goal for individuals. As soon as someone's bonus depends on the SUS, the questionnaire will be given to people who are in a good mood.

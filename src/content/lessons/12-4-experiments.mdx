@@ -1,0 +1,327 @@
+---
+id: "12.4"
+title: Experiments
+module: 12
+order: 4
+minutes: 43
+topics:
+  - experimentation
+  - ab-testing
+summary: Let chance decide who sees what, wait long enough, and recognize a win that is not one.
+objectives:
+  - Plan an A/B test with a hypothesis, a metric and a size
+  - Interpret a result with its uncertainty
+  - Spot the four most common false wins
+  - Decide when an experiment is the wrong tool
+situation: |-
+  Thursday. For three days, half of the visitors to the ticket shop have been seeing a green button, and the other half the old gray one.
+
+  Nico comes to your desk with a laptop. "Look! Plus 9 percent!" He is beaming. "95 percent on the calculator. We've won."
+
+  "When did you look?" you ask.
+
+  "Every hour, more or less. Yesterday it was still at 80 percent."
+
+  "And if it had been minus yesterday?"
+
+  Nico thinks about it. "Then we'd have let it run on."
+
+  You both look at the screen for a moment. The number just changed: 93 percent.
+
+  "Quick, take a screenshot," says Nico. He laughs, but only a little. What exactly has gone wrong here?
+firstTry:
+  component: Decide
+  title: Heads or tails
+  intro: "Before we talk about buttons: you flip two coins, ten times each. Coin A shows heads 5 times, coin B 7 times."
+  data:
+    scenes:
+      - id: a
+        text: Is coin B the better one for heads?
+        choices:
+          - text: Yes. 7 is 40 percent more than 5!
+            verdict: weak
+            feedback: '"40 percent more" sounds like a lot. Flip both again. It could well be the other way round.'
+          - text: You can't say that yet. With ten flips, 7 is quite normal.
+            verdict: strong
+            feedback: Even a completely fair coin shows 7 or more heads in about one of six attempts. You need more flips, and that is exactly what matters with buttons too.
+          - text: Flip on until B is clearly ahead, then stop.
+            verdict: partial
+            feedback: That is what Nico did. If you may stop whenever it suits you, you will eventually "win" with any coin.
+    debrief: "Buttons are like coins: out of 100 people, a slightly different number clicks each time, even if nothing has changed. The question is always whether the difference is larger than this fluctuation."
+case:
+  company: "Bing: the idea that lay around for six months"
+  story: |-
+    In 2012 someone at Microsoft's search engine Bing had an idea: display the headlines of advertisements differently, by moving part of the text up into the headline. A few days of work. The people responsible gave it a low priority. There were hundreds of ideas.
+
+    So it lay there for more than six months. Then an engineer found that it could be tried out quickly, and started a test.
+
+    After a few hours an alarm went off: revenue was too high to be true. Usually this means that something has been counted twice. They looked for the mistake and found none. Revenue had risen by 12 percent, more than 100 million dollars a year in the USA alone, and users did not seem to suffer from it.
+  question: Experienced people had underestimated the best idea in the product's history. What follows from it for your list from lesson 5.6?
+  takeaway: |-
+    That your ranking is a list of assumptions. Experienced people are not bad at judging, but nobody is good at it. If trying something out costs little, try it out instead of discussing it for a long time.
+
+    At the same time, look at the second half of the story. The first reaction to the fantastic number was not cheering but the search for a mistake. Both belong together: be bold in trying things out and strict in believing them.
+  caveat: The story is told by the person who led experiments there, and it is told so often because it is so rare. More revenue from advertising is also not the same as better search. That "users did not suffer" rests on the metrics that were measured.
+  sources:
+    - title: "Real-world experiments: 5 Lessons from Google, Bing, Netflix and Alibaba, Bytepawn"
+      url: https://bytepawn.com/experimentation-lessons-google-bing-netflix-alibaba.html
+      checkedOn: 2026-12-26
+    - title: Online Controlled Experiments and A/B Tests, Kohavi and Longbotham (PDF)
+      url: https://exp-platform.com/Documents/2023-03-11EncyclopeiaMLDSABTestingFinal.pdf
+      checkedOn: 2026-12-26
+practice:
+  - component: ReadData
+    title: Has it won?
+    intro: Fictional practice data. The ticket shop has tested showing the total price at the very beginning. The calculator below helps you with every question.
+    data:
+      brief: 'The plan said: metric = share that buys a ticket. Smallest difference that matters: from 10 to 11 percent. There are 1,000 visitors a day, 500 per group. Nico stopped the test after ten days, because "it looks good".'
+      charts:
+        - type: table
+          title: Result after ten days (Fictional practice data)
+          head:
+            - Group
+            - Visitors
+            - Bought
+            - Share
+          rows:
+            - - "A: price at the end"
+              - 5000
+              - 500
+              - 10.0%
+            - - "B: price at the beginning"
+              - 5000
+              - 545
+              - 10.9%
+        - type: table
+          title: Guardrails (Fictional practice data)
+          head:
+            - Group
+            - Tickets returned
+            - Calls to support
+          rows:
+            - - "A: price at the end"
+              - 41 of 500
+              - "63"
+            - - "B: price at the beginning"
+              - 22 of 545
+              - "29"
+        - type: table
+          title: Nico's breakdown (Fictional practice data)
+          head:
+            - Group of visitors
+            - A
+            - B
+            - p-value
+          rows:
+            - - Phone
+              - 9.1%
+              - 9.9%
+              - "0.32"
+            - - Computer
+              - 11.5%
+              - 12.3%
+              - "0.41"
+            - - Morning
+              - 10.4%
+              - 10.1%
+              - "0.74"
+            - - Evening
+              - 9.6%
+              - 11.8%
+              - "0.01"
+            - - New customers
+              - 8.8%
+              - 9.5%
+              - "0.36"
+            - - Returning customers
+              - 12.6%
+              - 13.8%
+              - "0.29"
+      tool: ab-test
+      questions:
+        - kind: choice
+          ask: Enter the first table into the calculator. What does it say?
+          choices:
+            - text: "B has won: plus 9 percent!"
+              feedback: "10.9 is 9 percent more than 10.0, that is correct. But look at the range: it contains zero."
+            - text: It is unclear. The difference could well be chance.
+              correct: true
+              feedback: p is about 0.14. If there were no difference at all, you would see one of this size about one time in seven. The range goes from slightly worse to clearly better.
+            - text: B has lost, as it is not significant.
+              feedback: "\"Not proven\" is not \"disproven\". B may well be better. We just don't know it yet."
+        - kind: number
+          ask: How many people per group would the plan have needed? Current rate 10 percent, smallest lift 10 percent relative (from 10 to 11). Use the lower calculator.
+          unit: people
+          answer: 14751
+          tolerance: 800
+          right: Almost 15,000 per group, so about 30 days at 1,000 visitors. Nico stopped after a third of the time.
+          wrong: "In the sample size calculator, enter 10 as the current rate and 10 as the relative lift. Relative means: 10 percent of 10 is 1 point."
+        - kind: choice
+          ask: "Nico says: \"But in the evening it is significant! p = 0.01. Let's show it in the evening only.\""
+          choices:
+            - text: Good idea. The number is clear.
+              feedback: He looked at six groups. The more you look at, the more certainly one will stand out by chance. And there is no reason why price should have a different effect in the evening.
+            - text: Nice assumption, not a result. Anyone who looks at six groups will easily find one by chance.
+              correct: true
+              feedback: If you roll the dice six times, you should not be surprised by one six. If there is a good reason for "evening", then test exactly that, from the start.
+            - text: Groups should never be looked at.
+              feedback: You may look, to find ideas or damage. You just may not declare the winner there afterwards.
+        - kind: choice
+          ask: Now look at the guardrails. What do they change?
+          choices:
+            - text: Nothing. Only the metric that was agreed on counts.
+              feedback: For "has it won?" that is right. For "what do we do?" you may and should look at everything.
+            - text: "They speak for B: fewer returns and fewer than half as many calls. Even with the same sales, B would be better for people."
+              correct: true
+              feedback: Yes. People know earlier what it will cost, and buy what they really want. Here, a tie would already be enough reason to choose B.
+            - text: They prove that B sells more.
+              feedback: They say nothing about sales. But they show something different and important.
+        - kind: open
+          ask: What do you recommend? Three sentences for the team.
+          rubric:
+            - Do you honestly say that the sales are unclear?
+            - Is there a duration or a number for going on?
+            - Do the guardrails play a role?
+            - Do you say it without making Nico look bad?
+          example: "\"After ten days we don't know yet whether B sells more. It could be anything from slightly worse to clearly better, and the evening result is probably chance. I would let it run for the full 30 days without anyone looking at the sales. But as returns and calls have halved, I suggest we already agree now: unless B clearly sells worse, we keep it, because it is fairer to people.\""
+      debrief: |-
+        The recommendation at the end contains something clever: it sets the rule *before* the result is known. Then nobody can bend it afterwards.
+
+        And notice what decided it in the end. It was not the exciting number, but the fact that people did not return their tickets.
+projectStep:
+  prompt: |-
+    Plan an experiment for your project. It should test the riskiest assumption that you have left.
+
+    Calculate how many people you would need. If that is unrealistic, plan a better way of finding out with fewer people.
+  artifact:
+    type: experiment
+    title: Experiment plan
+  buildsOn:
+    - "5.5"
+    - "12.2"
+    - "12.3"
+  fields:
+    - id: hypothesis
+      label: Hypothesis
+      hint: If …, then …, because …
+      rows: 2
+    - id: metric-and-guardrails
+      label: Metric and guardrails
+      rows: 2
+    - id: smallest-difference-that-mat
+      label: Smallest difference that matters
+      hint: And why
+      rows: 2
+    - id: people-and-duration
+      label: People and duration
+      hint: With the calculation
+      rows: 2
+    - id: if-it-wins-loses-stays-uncle
+      label: If it wins, loses, stays unclear
+      rows: 3
+    - id: what-if-there-are-too-few-pe
+      label: What if there are too few people?
+      rows: 2
+  rubric:
+    - Is there a "because" in the hypothesis?
+    - Is there exactly one metric for the decision?
+    - Is the number of people calculated?
+    - Do you know beforehand what you will do in each case?
+  example: |-
+    **Hypothesis (Clinic Queue).** If the letter says "You can keep your old appointment until you have a new one", then more people will cancel in time, because they are no longer afraid of losing it.
+
+    **Metric.** Share of missed appointments. *Guardrail:* calls per day.
+
+    **Smallest difference.** From 11 to 8 in 100. Below that, printing the new letters is not worth it.
+
+    **People.** Around 1,500 per group. One department has 800 appointments a month, so four months. Chance is decided by letter, not by day.
+
+    **Results.** *Wins:* all departments. *Loses:* back to the old one, and I ask five people why. *Unclear:* if calls do not rise, we keep the new one, since it is friendlier.
+
+    **Too few?** Four months is long. In the first two weeks I will watch ten people reading both letters, and ask: "What happens now if you can't come?" If they do not understand it, I will save myself the test.
+  exampleWhy: It is decided beforehand what happens if it stays unclear. And the small test with ten people comes first, because it can save four months.
+fieldTask:
+  prompt: 'Flip a coin 20 times and write down after each flip how many percent are heads. At which point would you have said: "This coin is not fair"? Where does it end up?'
+  minutes: 10
+videos:
+  - id: BmNBxAhatYI
+    title: A/B testing - Statistical significance for beginners
+    channel: ABoptimization
+    minutes: 2.9
+    why: Statistical significance for beginners.
+    watchFor: How would you explain the term to Nico in one sentence?
+    checkedOn: 2026-12-26
+  - id: zFMgpxG-chM
+    title: What is A/B Testing? | Data Science in Minutes
+    channel: Data Science Dojo
+    minutes: 3.7
+    why: The basic idea of A/B testing.
+    watchFor: Which step do they mention that Nico skipped?
+    checkedOn: 2026-12-26
+readings:
+  - title: A/B testing 101
+    url: https://www.nngroup.com/articles/ab-testing/
+    publisher: Nielsen Norman Group
+    why: The basics from a design point of view, with limits.
+    checkedOn: 2026-12-26
+  - title: How not to run an A/B test
+    url: https://www.evanmiller.org/how-not-to-run-an-ab-test.html
+    publisher: Evan Miller
+    why: Why peeking is so dangerous. Short, and it has become a classic.
+    checkedOn: 2026-12-26
+  - title: Online controlled experiments and A/B tests
+    url: https://exp-platform.com/Documents/2023-03-11EncyclopeiaMLDSABTestingFinal.pdf
+    publisher: Kohavi and Longbotham
+    why: "For those who want to know more: by people who have run thousands of them."
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Why does chance decide who sees which version?
+    a: So that both groups are the same on average. Then a difference comes from the change, or from chance.
+  - q: Somebody looks every hour and stops as soon as it is "significant". What is the problem?
+    a: If you may stop whenever it suits you, you will often find a win that is not there. Fix the duration beforehand.
+  - q: "The result: plus 0.9 points, range from minus 0.3 to plus 2.1. What do you say?"
+    a: Unclear. It could do slight harm, nothing, or a lot of good. Not proven is not disproven.
+  - q: You want to find half the difference. How many more people do you need?
+    a: About four times as many.
+  - q: In which case do you not run an A/B test?
+    a: Too few people, the answer is obvious, it could harm someone, or you do not have good solutions to compare yet.
+---
+
+An **experiment** answers the question that no funnel can answer: *did our change cause it?* In an **A/B test**, chance decides who sees the old version (A) and who sees the new one (B), at the same time. Because chance knows no preferences, both groups are the same on average. So if they behave differently, it is because of the change, or it is chance. The rest is about separating these two.
+
+## Before you begin: five lines
+
+1. **Hypothesis.** "If we show the total price at the beginning, more people will buy, because they are no longer startled at the end."
+2. **One metric** by which you decide. And one or two guardrails.
+3. **The smallest difference that would matter to you.** Plus one percentage point? Plus three?
+4. **How many people** you need for it, and thus how long it will run.
+5. **What you will do** if it wins, loses, or remains unclear.
+
+For line 4 there are calculators, and one is waiting for you below. The rule of thumb: **if you want to find half the difference, you need four times as many people.** If 10 in 100 buy today and you want to detect a change to 11, you need about 15,000 people *per group*. With 200 visitors a day, that takes five months. Then this test is not for you.
+
+Let it run for at least one or two full weeks. People on Sunday are different from people on Tuesday.
+
+## Reading the result
+
+Do not only look at the difference but at its **range**. "Plus 0.9 points, probably between minus 0.3 and plus 2.1" means: it may be worth a lot, or nothing, or do slight harm.
+
+The **p-value** answers this question: if in reality there were *no* difference, how often would chance alone show us one like this, or a larger one? At 0.05 it would be one in twenty times. By convention, a value below this is called **statistically significant**. That does not mean "important", and it does not mean "95 percent certain that B is better". With a million people, even a tiny, meaningless difference is significant.
+
+## Four false wins
+
+<Table caption="They all look like success. The right column protects you." head={["Trap", "What happens", "Protection"]} rows={[["Peeking", "Look every hour and stop when it suits you", "Fix the duration, decide at the end"], ["Many metrics", "Of 20 numbers, one is 'significant' by chance", "One metric, chosen beforehand"], ["Slicing", "'It works for women on Android!'", "A new assumption, a new test"], ["Novelty", "People click because it is new", "Run longer, look at the second week"]]} />
+
+If a result is too good to be true, first look for the mistake. That rule has a name, Twyman's law: any figure that looks interesting or different is usually wrong. Check first of all whether both groups are the same size. If 5,000 and 4,300 people were counted, something is broken.
+
+## Most ideas do not win
+
+At Microsoft only around a third of the tested ideas improved what they were supposed to improve. That is not shameful, but the reason for testing. A lost test has saved you from delivering something harmful or useless. Record it, along with the reason that you suspect.
+
+## When not to test
+
+- **Too few people.** Then talk to them. Five conversations beat a test with 80 visitors.
+- **It is obviously right.** You do not need a test for readable text or for an honest price.
+- **It would harm people.** Nobody may be tested with something that you would not be allowed to tell them. Also ask who has not agreed.
+- **The question is "what?"** An A/B test chooses between two solutions. It does not find a third one. For that you need Modules 3 to 5.
+
+And many small tests lead you to the top of the hill that you are standing on. Whether there is a higher mountain next to it, they do not tell you.

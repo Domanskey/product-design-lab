@@ -1,0 +1,308 @@
+---
+id: "12.3"
+title: Read product data
+module: 12
+order: 3
+minutes: 40
+topics:
+  - product-analytics
+  - product-performance
+summary: Read funnels and groups over time, find where people really get lost, and do not fall for averages.
+objectives:
+  - Read a funnel and find the step that matters
+  - Compare groups by the week in which they began
+  - Diagnose whether a change comes from the product or the audience
+  - Turn a number into a question for people
+situation: |-
+  Monday, 8:40. You open the figures for Moss, an app that reminds you to water your plants. Something is red.
+
+  *Users still active after four weeks: 15 percent. Previous month: 24.*
+
+  At 9:00 there is a meeting. The new registration page went online on March 24, and the curve begins to fall on exactly that day. "Take it down," says Ivo, before he has even sat down. "It's obvious."
+
+  Everybody looks at you. You designed the page.
+
+  You remember a sentence from the hallway, some time in March. Someone from marketing said, "We've finally got money for ads." You did not listen properly at the time.
+
+  It is 9:04. You could defend your page. Or you could ask a question. Which one?
+firstTry:
+  component: Decide
+  title: 9:04
+  intro: Ivo already has his finger on the switch. What do you say?
+  data:
+    scenes:
+      - id: a
+        text: "\"It's obvious,\" says Ivo."
+        choices:
+          - text: "\"It's not the page. It's better than the old one.\""
+            verdict: weak
+            feedback: You may be right, but you sound like someone defending their work.
+          - text: "\"Let's wait another week.\""
+            verdict: partial
+            feedback: More data does not hurt. But if the question is wrong, it does not get better through waiting.
+          - text: '"Before we change anything: are these the same people as in February? What else began on March 24?"'
+            verdict: strong
+            feedback: The woman from marketing looks up. "Our ads. Since the 24th, half of all new people have come from them." Now it gets interesting.
+          - text: '"All right, take it down."'
+            verdict: weak
+            feedback: The number will probably stay down, and you will have lost a good page and a week.
+    debrief: Two things that happen on the same day do not have to belong together. The question "Are these the same people?" is one of the most useful ones in all of data analysis.
+case:
+  company: "Duolingo: the drop-off at the front door"
+  story: |-
+    The language app Duolingo noticed that a huge number of people visited the site or downloaded the app but did not sign up. For the company, signing up is important. Only then can it remind people, and only then do they often come back.
+
+    The obvious solution would have been to improve the form. Instead the team asked whether it was in the right place. They let people do a lesson first, look around, and only then sign up.
+
+    According to the former head of growth, moving the page back by a few steps led to around 20 percent more people using the app each day. Later they noticed something else. The large red button said "Discard my progress". Many people press the most conspicuous button without reading. A discreet "Later" also helped.
+  question: The funnel showed exactly where people were leaving. What did it not show?
+  takeaway: |-
+    Why. "They leave at the sign-up page" could mean that the form is too long. Or that they do not yet know what they would be signing up for. The two causes demand opposite solutions: shorten the page, or move it.
+
+    A drop-off shows the place where people *stop*, and not always the place where the *problem* is. It can lie one step earlier. So when you find a weak step, always ask: what does somebody know at this moment, and what do we demand of them?
+  caveat: The figures come from an interview with the person responsible, not from a published study. "Around 20 percent" was found by a comparison test, but we do not know its length or size.
+  sources:
+    - title: The Tenets of A/B Testing from Duolingo's Master Growth Hacker, First Round Review
+      url: https://review.firstround.com/the-tenets-of-a-b-testing-from-duolingos-master-growth-hacker/
+      checkedOn: 2026-12-26
+practice:
+  - component: ReadData
+    title: What happened at Moss?
+    intro: You have 20 minutes before Ivo switches off the page. All the figures are fictional practice data.
+    data:
+      brief: The new registration page has been online since March 24. Advertising also began on March 24. First take the numbers apart, then judge.
+      charts:
+        - type: table
+          title: Active after four weeks, by start (Fictional practice data)
+          head:
+            - Began in
+            - Installed
+            - Registered
+            - Still active after 4 weeks
+          rows:
+            - - Week before March 24
+              - 5000
+              - 2600
+              - 624
+            - - Week from March 24
+              - 10000
+              - 5200
+              - 780
+        - type: table
+          title: The week from March 24, by origin (Fictional practice data)
+          head:
+            - Origin
+            - Installed
+            - Registered
+            - Still active after 4 weeks
+          rows:
+            - - Found it themselves
+              - 5000
+              - 2600
+              - 624
+            - - Came through an ad
+              - 5000
+              - 2600
+              - 156
+        - type: funnel
+          title: Those who found it themselves, week from March 24 (Fictional practice data)
+          stages:
+            - label: Installed
+              value: 5000
+            - label: Registered
+              value: 2600
+            - label: Added first plant
+              value: 2340
+            - label: Set a reminder
+              value: 940
+            - label: Still active after 4 weeks
+              value: 624
+        - type: table
+          title: The same people, with and without a reminder (Fictional practice data)
+          head:
+            - Group
+            - People
+            - Still active after 4 weeks
+          rows:
+            - - Set a reminder
+              - 940
+              - 545
+            - - Registered, but no reminder
+              - 1660
+              - 79
+      questions:
+        - kind: number
+          ask: Of those who registered from March 24, what percentage is still active after four weeks?
+          unit: "%"
+          answer: 15
+          tolerance: 0.5
+          right: 780 of 5,200 is 15 percent. The week before, it was 624 of 2,600, which is 24 percent. So the fall is real, at first sight.
+          wrong: Divide those still active (780) by those who registered (5,200).
+        - kind: choice
+          ask: Did the new registration page make things worse?
+          choices:
+            - text: Yes, 15 instead of 24 percent is clear
+              feedback: "The total is clear, the cause is not. Look at the second table: how are the people doing who found the app themselves?"
+            - text: No. People who found it themselves stay just as often as before, at 24 percent. The ads bring people who rarely stay.
+              correct: true
+              feedback: "Exactly. 624 of 2,600 in both weeks. Nobody is doing worse. The mix has changed. The share that registers is also the same as before: 52 percent."
+            - text: You can't say anything about it
+              feedback: More than you think. Because you have the origin, you can compare the same kind of people with each other.
+        - kind: number
+          ask: Now the funnel. Of those who added a plant, what percentage sets a reminder?
+          unit: "%"
+          answer: 40
+          tolerance: 0.7
+          right: 940 of 2,340 is 40 percent. No other step up to here loses such a large share, and it is the step for which the app exists.
+          wrong: Divide 940 by the number at the step before, 2,340.
+        - kind: choice
+          ask: "Of those with a reminder, 58 percent stay, and without one 5 percent. Ivo says: \"Then we'll set a reminder for everybody automatically, and retention will be 58 percent!\""
+          choices:
+            - text: Correct. The figures clearly show it.
+              feedback: They show that both occur together. Perhaps people who are serious set a reminder. With an automatic one, those who are not serious do not become serious.
+            - text: Wrong. A reminder obviously makes no difference.
+              feedback: We don't know that either. It may well help. We just do not know how much.
+            - text: "It is a good assumption. We test it: suggest a reminder to half of the new people, and compare after four weeks."
+              correct: true
+              feedback: "Yes. The difference in the table contains two things: the effect of the reminder and the kind of people. Only an experiment separates them."
+        - kind: open
+          ask: "What do you say at 9:20? Three sentences: what happened, what we do about it, what we find out."
+          rubric:
+            - Is the cause of the fall named, without blaming anyone?
+            - Is there a suggestion for the ads?
+            - Does the reminder step appear?
+            - Is it clear how you will find out *why* people do not set one?
+          example: '"The page is not to blame. Those who find us themselves stay as often as before, but since March 24 half have come through ads, and of them only 6 in 100 stay. I suggest pausing the ads until we know whom they attract, and leaving the page online. What bothers me more: six in ten people add a plant and then set no reminder. I would like to watch five of them this week to see what happens there."'
+      debrief: |-
+        You have just gone through three classic traps: a coincidence in time, a changed mix, and a connection that looks like a cause.
+
+        Write the question "Are these the same people?" on a note and stick it on your screen.
+projectStep:
+  prompt: |-
+    Draw the funnel for your project: four to six steps, from first contact to the moment at which it has helped someone. Estimate where you expect most people to be lost.
+
+    Then decide which events you would record, and which you deliberately would not.
+  artifact:
+    type: funnel
+    title: Funnel and events
+  buildsOn:
+    - "4.4"
+    - "6.3"
+    - "12.2"
+  fields:
+    - id: the-steps
+      label: The steps
+      hint: From first contact to benefit
+      rows: 4
+    - id: where-i-expect-the-greatest
+      label: Where I expect the greatest loss
+      hint: And why
+      rows: 3
+    - id: groups-that-i-would-compare
+      label: Groups that I would compare
+      rows: 2
+    - id: events
+      label: Events
+      hint: Only those that lead to a decision
+      rows: 4
+    - id: what-i-do-not-record
+      label: What I do not record
+      hint: And why
+      rows: 2
+  rubric:
+    - Does the funnel end with a benefit and not with a click?
+    - Is there a reason for your expectation from the research?
+    - Does every event have a question to which it belongs?
+    - Is there something that you leave out for the sake of people?
+  example: |-
+    **Steps (Leftovers).** Opens the app at 17:30 → enters three things → sees a dish → presses "I'll cook this" → next day: "Did it work?" yes.
+
+    **Greatest loss.** From opening to entering. In the test, Aylin stood in front of the fridge with wet hands. Typing is tedious then.
+
+    **Compare.** With and without children. Through the reminder or on their own. Weekdays and weekends.
+
+    **Events.** "Entry started" and "Entry finished" (question: is typing the hurdle?). "Different dish" (question: do our suggestions fit?). "Cooked" (the goal).
+
+    **Not recorded.** What exactly is in the fridge, together with a name. Food can reveal religion or illness. We only count how many things were entered.
+  exampleWhy: The end is "Did it work?" and not "dish shown". The last field shows that apparently harmless data can be sensitive.
+fieldTask:
+  prompt: 'Draw the funnel of something that you wanted to start this year: "Thought about it, looked for information, signed up, went once, still going." At which step did you drop out? And was the problem really there?'
+  minutes: 10
+videos:
+  - id: A8bs9GFp_JQ
+    title: Funnel vs Path Analysis Explained | Amplitude
+    channel: Amplitude
+    minutes: 1.4
+    why: Funnel and path analysis compared.
+    watchFor: When does a funnel hide what people really do?
+    checkedOn: 2026-12-26
+readings:
+  - title: 3 uses for analytics in UX practice
+    url: https://www.nngroup.com/articles/analytics-user-experience/
+    publisher: Nielsen Norman Group
+    why: What data is good for in design work, and what it is not.
+    checkedOn: 2026-12-26
+  - title: 3 ways to use cohort analysis
+    url: https://amplitude.com/blog/cohort-analysis
+    publisher: Amplitude
+    why: Examples of groups over time. The company sells a tool for it.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Retention falls on the day of your release. What do you ask first?
+    a: Are these the same people as before? And what else began on that day?
+  - q: An average gets worse although no group is doing worse. How is that possible?
+    a: The mix has changed. More people come from a group that has always stayed for a shorter time.
+  - q: Which step in a funnel is the most interesting?
+    a: Often the one with the poorest share of those who got that far, and not the one with the most people lost. And look one step earlier for the cause.
+  - q: People who do X stay longer. What may you conclude from it?
+    a: Only an assumption. Perhaps committed people do X. An experiment will show it.
+  - q: What does a cohort table show that a total does not?
+    a: Whether people who began later do better than those who began earlier.
+---
+
+**Product analytics** means: you count what people do in the product in order to find out where it helps them and where it lets them down. For this, single actions are recorded as **events**: "plant added", "reminder set". You need three tools, and one habit.
+
+## The funnel
+
+A **funnel** shows how many people go on from step to step. It answers the question *where?*
+
+Look at each step from two angles. **How many people** are lost there? And **what share** of those who got that far? The first step often loses the most people, because many are only looking around. The step with the poorest *share* is often more interesting: these people wanted something and did not get it.
+
+A funnel assumes that everyone goes the same way. Many do not. Someone comes back the next day by another route, and the funnel counts them as lost. So always ask: within what time, and what did those who "left" do instead?
+
+## Groups by start: cohorts
+
+A **cohort** is a group of people who began in the same week. You put the groups below each other and see how many are still there after 1, 2, 4 weeks.
+
+<Table caption="How to read it: along a row, one group gets older. Down a column, you can see whether newer groups do better than older ones." head={["Began", "Week 1", "Week 2", "Week 4"]} rows={[["Feb 3", "48%", "35%", "24%"], ["Feb 10", "49%", "36%", "25%"], ["Feb 17", "57%", "44%", "33%"]]} />
+
+Here something got better for those who began on February 17. The total number of users would have shown it only months later, if at all. **Retention**, the share that stays, is the most honest number for many products. Advertising can buy new people. It cannot buy people who stay.
+
+## Segments
+
+An average can fall even though nobody is doing worse. It happens when the *mix* changes: more people from a group that never stayed long.
+
+So before you explain a change, take it apart: by origin, device, country, new or old. If each group has remained the same, then your product is not worse. You just have other visitors.
+
+## A habit: four questions
+
+Before you look for a cause, ask:
+
+1. **Is the number right?** Was something counted differently since then?
+2. **Is it more than chance?** How large does the number fluctuate otherwise?
+3. **Is it the same people?** Look at the segments.
+4. **What else happened?** Holidays, advertising, an outage, a competitor.
+
+Only then does it make sense to ask: did we cause it?
+
+## Speed and errors belong to it
+
+**Product performance** also includes how fast and reliable it is. If the reminder step has lost people since Tuesday, first check whether it has been slower or throws errors since Tuesday. This is often the most boring explanation, and often the right one.
+
+## What not to conclude
+
+**Those who do X stay longer. So let's get everybody to do X.** Careful. Perhaps people who are committed anyway do X. Umbrellas do not cause rain. Such a pattern is a good *assumption*. You test it with an experiment (next lesson).
+
+And data only shows what you count. The person who looks at their plant and thinks "I'll do it later" does not trigger an event. Data tells you *where* to look. Then go there and ask people.
+
+Also be sparing. Record what you need for a decision, tell people about it, and do not combine it into profiles of individuals.

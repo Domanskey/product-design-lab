@@ -1,0 +1,362 @@
+---
+id: "12.1"
+title: Launch safely
+module: 12
+order: 1
+minutes: 38
+topics:
+  - launch-readiness
+  - feature-flags
+summary: Release in small steps, know in advance when you will stop, and keep the way back open.
+objectives:
+  - Decide go or no-go from facts
+  - Plan who gets a release first
+  - Explain what a feature flag does
+  - Write down in advance when you will turn back
+situation: |-
+  Tuesday, 10:00. The new app of a savings bank goes live, for all 600,000 customers at once. In the kitchen there is cake.
+
+  10:20. The first message: "Where are my standing orders?"
+
+  10:45. There are 300 messages. A woman writes that her mother can't find the large print any more. She has it because of her eyes.
+
+  11:10. "Let's go back to the old one," says the boss.
+
+  Nobody answers. Then Yusuf, the engineer, says quietly: "We can't. We rebuilt the database last night. There is no old one any more."
+
+  It is very quiet. Somebody puts the lid back on the cake.
+
+  The large print had been on the list, under "later". Everybody in the room had known about it. At which moment could one of you have said something that would have changed this Tuesday?
+firstTry:
+  component: Sort
+  title: Before or after?
+  intro: Eight sentences that are being said at 11:10. Which of them belong in a conversation a week *before* the release?
+  data:
+    groups:
+      - id: before
+        label: Should have been settled before
+      - id: after
+        label: Can only be learned afterwards
+    cards:
+      - id: a
+        text: '"How do we get back?"'
+        answer:
+          - before
+        why: The most important question of all. If there is no answer, there is no release.
+      - id: b
+        text: '"Who decides that we stop?"'
+        answer:
+          - before
+        why: At 11:10 nobody wants to be the one. So settle it while everyone is calm.
+      - id: c
+        text: '"Which functions of the old app are missing?"'
+        answer:
+          - before
+        why: A list that anyone can make by comparing the two.
+      - id: d
+        text: '"Why do people press on the logo?"'
+        answer:
+          - after
+        why: Real use always shows something that nobody thought of.
+      - id: e
+        text: '"Who answers the 300 messages?"'
+        answer:
+          - before
+        why: The support team has to know what is coming, with ready answers.
+      - id: f
+        text: '"On which phones is it slow?"'
+        answer:
+          - after
+        why: You can test a few of them. The variety out there is greater. That is why you begin with few people.
+      - id: g
+        text: '"From how many complaints on is it bad?"'
+        answer:
+          - before
+        why: In the middle of it all, any number seems explainable. Set the limit beforehand.
+      - id: h
+        text: '"What do people like that we never thought about?"'
+        answer:
+          - after
+        why: You will also be surprised by good things. Leave time to notice them.
+    debrief: Most of it could have been known. What remains is a reason not to begin with 600,000 people, but with 600.
+case:
+  company: "Sonos: an app without a way back"
+  story: |-
+    On May 7, 2024 the loudspeaker maker Sonos released a completely new app. It was meant to be more modern and to allow new features faster.
+
+    But customers were missing things that they used every day, such as alarms and sleep timers. Others could no longer find their speakers reliably. In July the head of the company apologized publicly. The app had been released "with the knowledge that it would get better over time", but the problems found since then had delayed the return of the missing functions.
+
+    In August he estimated the cost of repairing it at 20 to 30 million dollars. Two finished products were postponed. In January 2025 he stepped down.
+  question: New apps always have flaws at the beginning. What made this start so expensive?
+  takeaway: |-
+    Two things came together. Functions that people relied on were missing, and this was known. And it concerned all customers at once, with speakers that they had already bought and paid for. Nobody could simply stay with the old one.
+
+    Look at the sentence "it would get better over time". It is true of almost every product. But it is only a plan if people can wait in the meantime. For your own launch, therefore, the most important question is not "Is it good enough?" but "What can people do if it is not?".
+  caveat: We only know the inside story from statements of the company and press reports. Whether a slower start would have found all the errors is a guess. The change at the top was seen by the press as a consequence of the app. There may have been other reasons too.
+  sources:
+    - title: Update on the Sonos app from Patrick, Sonos
+      url: https://www.sonos.com/en-us/blog/update-on-the-sonos-app
+      checkedOn: 2026-12-26
+    - title: Why is the Sonos app so broken?, Engadget
+      url: https://www.engadget.com/audio/speakers/why-is-the-sonos-app-so-broken-140028060.html
+      checkedOn: 2026-12-26
+    - title: Sonos is delaying two product launches, Engadget
+      url: https://www.engadget.com/audio/speakers/sonos-is-delaying-two-product-launches-until-it-fixes-its-buggy-app-213743460.html
+      checkedOn: 2026-12-26
+    - title: Sonos CEO steps down, MacRumors
+      url: https://www.macrumors.com/2025/01/13/sonos-ceo-steps-down-after-app-redesign
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Go or no-go?
+    intro: "Fictional practice data. You are responsible for the new app of the savings bank. It is one week before the date. Two values are running along: the risk for customers, and how much you know."
+    data:
+      meters:
+        - id: risk
+          label: Risk for customers
+          start: 60
+        - id: know
+          label: What we know
+          start: 20
+      scenes:
+        - id: s1
+          text: "The list says: large print is missing, 4,000 of 600,000 people use it. Standing orders are at a new place. The board wants everybody to have it on Tuesday."
+          choices:
+            - text: Go. 4,000 is less than 1 percent.
+              verdict: weak
+              feedback: For these 4,000 it is not 1 percent, it is their account. They can no longer read it.
+              next: s2
+              effects:
+                risk: 25
+            - text: No-go. We postpone by three months.
+              verdict: partial
+              feedback: Safe for the moment. But in three months you will know as little about real use as you do today.
+              next: s2
+              effects:
+                risk: -20
+            - text: Go for those who do not use large print, step by step. The others keep the old app until it is finished.
+              verdict: strong
+              feedback: "The date is kept, and nobody loses anything. Yusuf says: \"With a flag, it's one afternoon.\""
+              next: s2
+              effects:
+                risk: -25
+                know: 10
+        - id: s2
+          text: Yusuf wants to rebuild the database on Monday night. "Then it's done. But we can't go back after that."
+          choices:
+            - text: '"Then not yet. How can both run side by side for a while?"'
+              verdict: strong
+              feedback: It costs a week of work. In return, you can switch it off at any time. "Honestly, I'd sleep better too," says Yusuf.
+              next: s3
+              effects:
+                risk: -20
+            - text: '"Do it. We are confident."'
+              verdict: weak
+              feedback: From now on, every mistake is final. Confidence is not a way back.
+              next: s3
+              effects:
+                risk: 30
+            - text: '"Make a backup beforehand."'
+              verdict: partial
+              feedback: Good, but restoring takes nine hours. Nine hours without a bank account.
+              next: s3
+              effects:
+                risk: 5
+        - id: s3
+          text: Who gets it first?
+          choices:
+            - text: The 900 employees of the bank, then 1 percent at random
+              verdict: strong
+              feedback: After three days, employees have found 14 mistakes. Two of them were bad.
+              next: s4
+              effects:
+                risk: -10
+                know: 35
+            - text: Customers who have signed up as testers
+              verdict: partial
+              feedback: You learn a lot, but testers are curious and good with technology. They find the standing orders at once.
+              next: s4
+              effects:
+                risk: -5
+                know: 20
+            - text: The largest business customers. They are the most important.
+              verdict: weak
+              feedback: They transfer salaries for thousands of people. One mistake here hits the most.
+              next: s4
+              effects:
+                risk: 25
+                know: 15
+        - id: s4
+          text: 'At 1 percent, 6 in 100 people do not complete a transfer. Before, it was 2. You had agreed on a limit of 4. The product manager says: "They only have to get used to it."'
+          choices:
+            - text: Switch it off, look at why, try again on Thursday.
+              verdict: strong
+              feedback: It turns out that the button is under the keyboard on small phones. One line. On Thursday it is 1.8.
+              next: end
+              effects:
+                risk: -20
+                know: 25
+            - text: Wait. Perhaps it is chance.
+              verdict: weak
+              feedback: It is not chance. By the weekend, 700 transfers are missing, including rent payments.
+              next: end
+              effects:
+                risk: 30
+                know: 5
+            - text: Leave it on, but do not go beyond 1 percent.
+              verdict: partial
+              feedback: No new people are affected. But for those who are, nothing changes. The agreement was a different one.
+              next: end
+              effects:
+                risk: 5
+                know: 10
+      ends:
+        - id: end
+          title: Four weeks later
+          text: If your risk is below 20 and what you know is above 70, everybody except the 4,000 has the new app, and hardly anyone has noticed the change. The most beautiful compliment for a launch is silence. Large print follows in two weeks. Then there will be cake.
+      debrief: You never had to choose between "everything" and "nothing". Each time, there was a smaller step. And the limit of 4 only helped because it had been agreed on before there was an opinion on it.
+projectStep:
+  prompt: |-
+    Plan the launch of your project, even if it will never take place. Who gets it first, what do you look at, when do you turn back?
+
+    Be especially honest about question 1: what can people do today that they will no longer be able to do with you?
+  artifact:
+    type: launch
+    title: Launch plan
+  buildsOn:
+    - "10.4"
+    - "11.4"
+  fields:
+    - id: steps
+      label: Steps
+      hint: Who, how many, how long
+      rows: 4
+    - id: what-people-lose
+      label: What people lose
+      hint: And what we offer them
+      rows: 3
+    - id: what-we-look-at
+      label: What we look at
+      rows: 3
+    - id: we-turn-back-if
+      label: We turn back if …
+      hint: With a number and a name
+      rows: 3
+    - id: way-back
+      label: Way back
+      hint: How, how quickly, tried out by whom?
+      rows: 2
+    - id: who-has-to-know-beforehand
+      label: Who has to know beforehand
+      rows: 2
+  rubric:
+    - Does it begin with few people?
+    - Is there a number for turning back, and a person who may decide?
+    - Has the way back been tried out?
+    - Did you think of those who need the old way?
+  example: |-
+    **Steps (Clinic Queue).** 1. Petra and two colleagues, for three days, with test numbers. 2. One department, Tuesdays, 40 patients. 3. The same department, all days, two weeks. 4. The next.
+
+    **What people lose.** Nothing. The telephone, the counter and the display with numbers stay. Whoever does not have a phone will not notice.
+
+    **What we look at.** Share of missed appointments. Calls per morning. How many begin "I'll be late" and do not finish. A tally sheet at the counter: "Patient confused".
+
+    **Turn back if.** One person misses an appointment because of a wrong time shown. Immediately. Or if there are more than 10 additional calls in one morning. Petra decides, without asking anybody.
+
+    **Way back.** The page then only says: "Please ask at reception." A switch, 10 seconds. Petra has tried it herself.
+
+    **Who has to know.** Reception, doctors of the department, the telephone exchange, the porter.
+  exampleWhy: A single person who misses their appointment is enough to stop. This matches the possible harm. And the one who may press the switch is the one who notices it first.
+fieldTask:
+  prompt: Think of an update that annoyed you. What could you no longer do afterwards? Would a warning, a choice or a slower start have helped you?
+  minutes: 10
+videos:
+  - id: AJa2B-twtG4
+    title: What are Feature Flags?
+    channel: IBM Technology
+    minutes: 6.7
+    why: What feature flags are and what they are used for.
+    watchFor: Which use surprised you, apart from switching something off?
+    checkedOn: 2026-12-26
+  - id: HS5B5C2mYGY
+    title: "Canary Deployments Explained: Safer Releases, Smarter Rollouts, Less Risk"
+    channel: Harness
+    minutes: 4.8
+    why: How a release begins with a small group.
+    watchFor: What must you be able to measure for it to help?
+    checkedOn: 2026-12-26
+readings:
+  - title: Feature toggles
+    url: https://martinfowler.com/articles/feature-toggles.html
+    publisher: Martin Fowler's site
+    why: The thorough version. For you, the first part with the story is enough.
+    checkedOn: 2026-12-26
+  - title: Reliable product launches at scale
+    url: https://sre.google/sre-book/reliable-product-launches/
+    publisher: Google SRE Book
+    why: How Google uses checklists. The questions can also be used by small teams.
+    checkedOn: 2026-12-26
+  - title: How the beta phase works
+    url: https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works
+    publisher: GOV.UK Service Manual
+    why: A public example of a careful start, from private to public.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: What does a feature flag make possible?
+    a: To show something that has already been delivered only to certain people, and to switch it off in seconds.
+  - q: The board wants "everybody on Tuesday", but one function for 4,000 people is missing. What do you suggest?
+    a: "A third way: begin with those who do not need it. The others keep the old version until it is ready."
+  - q: When do you determine at which number you turn back?
+    a: Before the start, in writing, with a person who may decide it alone. During the launch, everybody hopes.
+  - q: What do you ask when an engineer says "After that, we can't go back"?
+    a: '"How can both run side by side for a while?" Avoid steps that cannot be undone, or take them last.'
+  - q: How much care does a release need?
+    a: It depends on how bad a mistake would be and how easily it can be undone.
+---
+
+A launch is not an event but a series of small steps, each of which can be undone. The cake is for the day on which everybody has it and it is quiet.
+
+## In steps
+
+<Flow caption="From inside to outside. After each step you look at the numbers, and only then go on." items={[["The team", "A few days, real data"], ["Friendly people", "50 who know that it is new"], ["1 percent", "Chosen at random"], ["10, then 50 percent", "Wait at least a day each time"], ["Everybody", "The old way stays open for a while"]]} />
+
+An engineer makes this possible with a **feature flag**. Think of it as a light switch in the program. The new thing is already installed, but dark. You can switch it on for certain people, and off again in seconds, without a new version. This separates two things that used to be one: *delivering* and *showing*.
+
+Flags have a price. Every switch is a second way through the program, which has to be tested. So clear them away when everybody has the new version.
+
+## Are we ready?
+
+A **launch checklist** is not there to be ticked off, but to start conversations. Ten questions:
+
+1. Can people do everything that they could do before? If not: what is missing, and for whom is it indispensable?
+2. Does it work with a screen reader, large print, and on old phones?
+3. What happens with 100 times the number of people?
+4. What data do we collect, and may we?
+5. Does the support team know what is coming, and do they have answers?
+6. Who gets it first, and who last?
+7. What do we look at, and where can we see it?
+8. At which number do we stop?
+9. Who is allowed to stop, even on a Sunday?
+10. How do we get back, and has somebody **tried it out**?
+
+Number 1 is the one most often answered dishonestly. "Hardly anyone uses that" is true of many functions. But for the few, it may be the reason why they are with you.
+
+## Turning back needs a number
+
+In the middle of a launch, everyone hopes that it will settle down. So agree on it before, in writing: "If more than 2 in 100 cannot make a transfer, or if there are more than 50 calls an hour, we switch it off. Yusuf or Karin decide, without asking."
+
+That takes away the drama. Turning back is then not a defeat but a part of the plan. You repair it, and try again on Thursday.
+
+## Go, no-go, or something in between?
+
+"Go or no-go" sounds like two options. Good teams almost always find a third: only for new customers. Only in one region. As an option, "Try the new version", with a way back. Without the part that is still shaky.
+
+Ask: **what is the smallest step from which we would learn whether it is safe to go on?** And ask what happens to people in the worst case. A wrong color can go live. A wrong account balance can't, not even for one percent.
+
+And choose the time so that somebody is there. Friday afternoon is a bad idea, as is the day before a holiday.
+
+## When not to do all this
+
+For a corrected spelling mistake, you don't need ten questions. Adjust the effort to two things: how bad would a mistake be, and how easily can it be undone? Small and reversible: just do it. Large and irreversible: every question, twice.
+
+And a perfect plan must not become an excuse. If you only release when nothing can go wrong, you will never find out what is really going wrong.

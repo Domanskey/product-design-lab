@@ -1,0 +1,356 @@
+---
+id: "12.5"
+title: See behavior
+module: 12
+order: 5
+minutes: 35
+topics:
+  - heatmaps
+  - session-recordings
+summary: Use heatmaps and session recordings to find good questions, without spying on people.
+objectives:
+  - Read a heatmap without jumping to conclusions
+  - Observe a session recording and separate behavior from guesses
+  - Turn a pattern into a testable hypothesis
+  - Set rules that protect the people being recorded
+situation: |-
+  You are watching a video. It shows a mouse pointer. Nothing else.
+
+  It is moving over the page of an animal shelter. It goes to the picture of a dog called Brisko. It clicks. Nothing happens. It clicks again. Four times, five times, quickly.
+
+  Then it stands still. Forty seconds.
+
+  Then it goes to the text and slowly runs along the line: *eleven years old, needs medication every day*. Back to the picture. Then up, to the X.
+
+  End of the recording.
+
+  "Well," says your colleague, "the picture should be clickable."
+
+  You nod and write it down. But you are thinking of the forty seconds. What was happening there? And do you have any right at all to be watching?
+firstTry:
+  component: Sort
+  title: Seen or guessed?
+  intro: Eight sentences about this recording. What can really be seen, and what did someone add?
+  data:
+    groups:
+      - id: seen
+        label: Seen
+      - id: guess
+        label: Guessed
+    cards:
+      - id: a
+        text: The pointer clicked on the picture five times
+        answer:
+          - seen
+        why: Countable. Nobody can argue about it.
+      - id: b
+        text: The person was annoyed
+        answer:
+          - guess
+        why: Fast clicks look like it. But it could also be a trembling hand.
+      - id: c
+        text: The pointer did not move for 40 seconds
+        answer:
+          - seen
+        why: That is all we know.
+      - id: d
+        text: She was thinking about whether she could manage it
+        answer:
+          - guess
+        why: A nice idea. Perhaps the telephone rang.
+      - id: e
+        text: The person left after reading the line about the medication
+        answer:
+          - seen
+        why: The order can be seen. Whether it was the *reason* can't.
+      - id: f
+        text: The medication put her off
+        answer:
+          - guess
+        why: Plausible, and worth asking about. But not proven.
+      - id: g
+        text: He wanted to see the picture larger
+        answer:
+          - guess
+        why: Likely. Or he expected more pictures. Those are two different solutions.
+      - id: h
+        text: After the fifth click, the pointer went to the text
+        answer:
+          - seen
+        why: Behavior in its order. That is the strength of recordings.
+    debrief: Did you notice that it sometimes says "she" and sometimes "he"? We do not even know that. It is so easy to invent a person around a mouse pointer.
+case:
+  company: A shoe shop and the characteristics that nobody saw
+  story: |-
+    The agency Turum-burum redesigned an online shop for shoes in Ukraine. In Microsoft's analysis tool Clarity it looked at how far people scrolled on the product pages.
+
+    The details of the shoe, such as material and sole, were a long way down, below the reviews. Only 16 percent of visitors got there. At the same time, many clicked on the link "All features". So people were interested in it but did not find it.
+
+    The agency moved the details up, directly below the pictures. After that, more than 40 percent saw them. Together with many other changes, such as a simpler filter, the share of buyers rose by 12.5 percent according to the report.
+  question: 'Which of the two observations was the decisive one: the 16 percent, or the clicks on "All features"?'
+  takeaway: |-
+    Only both together. 16 percent alone could have meant that nobody is interested in the sole of a shoe. Then you could have deleted the section. The clicks showed that people were looking for it.
+
+    This is the pattern to remember: a cold spot does not tell you whether something is *unimportant* or *hidden*. Look for a second sign that someone is looking for it. And note the limit: whether moving it up brought more sales, nobody knows. Many things were changed at the same time.
+  caveat: The report is advertising by the maker of the tool, about work by an agency that sells such projects. The 12.5 percent apply to the entire redesign and are a comparison of before and after. Season, prices or advertising could have contributed.
+  sources:
+    - title: "Turum-burum: Shiny & Diski, Microsoft Clarity"
+      url: https://clarity.microsoft.com/case-studies/turumburum/
+      checkedOn: 2026-12-26
+practice:
+  - component: ReadData
+    title: The page about Brisko
+    intro: You are helping the fictional animal shelter Hasenheide. All data is fictional practice data. People were asked for their consent, and all entries are hidden.
+    data:
+      brief: 'Your question: "What do people do before they leave the page about a dog without getting in touch?" 1,240 visits on the phone in four weeks, 11 inquiries.'
+      charts:
+        - type: heatmap
+          title: Taps on the page about Brisko, phone (Fictional practice data)
+          screen: '<div class="m-frame"><div class="m-img" style="height:110px">Photo of Brisko</div><div class="m-h">Brisko, 11 years</div><p class="m-small">Mixed breed, calm, likes older people. Needs medication every day.</p><p class="m-small">● ○ ○</p><p class="m-small">Fee: see information sheet (PDF)</p><span class="m-btn">Contact form</span></div>'
+          points:
+            - x: 48
+              y: 18
+              heat: 1
+              label: Photo of the dog (cannot be tapped)
+            - x: 44
+              y: 61
+              heat: 0.62
+              label: '"Needs medication every day" (plain text)'
+            - x: 14
+              y: 72
+              heat: 0.35
+              label: Three dots under the text (decoration)
+            - x: 60
+              y: 81
+              heat: 0.5
+              label: '"See information sheet (PDF)"'
+            - x: 35
+              y: 93
+              heat: 0.12
+              label: Button "Contact form"
+        - type: bar
+          title: How far people scroll, phone (Fictional practice data)
+          unit: "%"
+          bars:
+            - label: Photo
+              value: 100
+            - label: Name and age
+              value: 97
+            - label: Medication
+              value: 88
+            - label: Fee
+              value: 61
+            - label: Contact form
+              value: 34
+        - type: log
+          title: Recording 1 of 12 (Fictional practice data)
+          entries:
+            - time: 0:00
+              text: Opens the page about Brisko from a search
+            - time: 0:06
+              text: Taps on the photo 5 times. Nothing happens
+            - time: 0:14
+              text: Scrolls to the text, stops
+            - time: 0:54
+              text: Taps on "Needs medication every day"
+            - time: 1:01
+              text: Opens the PDF about fees
+            - time: 1:38
+              text: Comes back, scrolls to the contact form, stops
+            - time: 2:20
+              text: Leaves the page
+        - type: log
+          title: Recording 7 of 12 (Fictional practice data)
+          entries:
+            - time: 0:00
+              text: Opens the page, second visit this week
+            - time: 0:03
+              text: Scrolls directly to "medication"
+            - time: 0:31
+              text: Opens the contact form. 9 required fields appear
+            - time: 0:49
+              text: Fills in two fields (content hidden)
+            - time: 1:25
+              text: Stops at "Describe your living situation"
+            - time: 2:58
+              text: Closes the form
+      questions:
+        - kind: choice
+          ask: 'Few people tap the contact button. Your colleague says: "Make it red." What do you see in the data?'
+          choices:
+            - text: He is right, it is the coldest spot.
+              feedback: "Cold, yes. But look at the second chart: only 34 of 100 people ever see it. Color does not help something that is not on the screen."
+            - text: Two in three people never get that far. First it is a question of position, not color.
+              correct: true
+              feedback: Exactly. Always read a click map together with the scroll map.
+            - text: People don't want a dog.
+              feedback: They tap on the photo, read about the medication, and look up the fee. That is not a lack of interest.
+        - kind: choice
+          ask: Many people tap on "Needs medication every day", although it is plain text. What is the best conclusion?
+          choices:
+            - text: The medication puts people off. We should delete the sentence.
+              feedback: That would be dishonest, and bad for Brisko. And whoever is put off leaves. They do not tap on it.
+            - text: "They want to know more: which, how often, how expensive, how difficult?"
+              correct: true
+              feedback: The most likely explanation. People tap where they expect an answer. It is an assumption, but one that is easy to check.
+            - text: The taps are accidental.
+              feedback: Some are. But it is the second warmest spot on the page.
+        - kind: choice
+          ask: In recording 7, someone stops at "Describe your living situation" for 93 seconds and then closes the form. What do you know for certain?
+          choices:
+            - text: The question is too personal.
+              feedback: Possible. It could also be too open, or the doorbell rang. You are guessing.
+            - text: That the person stopped there and then closed it. Nothing more.
+              correct: true
+              feedback: Right. That is a clue and not a reason. Look at how many of the twelve stop there, and then ask someone.
+            - text: Nothing at all.
+              feedback: "Something, after all: the place and the order. That is enough for a good question."
+        - kind: open
+          ask: Write two hypotheses for the page, each with a second explanation and a way of finding out.
+          rubric:
+            - Is there an observation from the data in each one?
+            - Is there a genuine second explanation?
+            - Is the way of finding out small and quick?
+            - Does the text stay honest about Brisko?
+          example: |-
+            **1.** Seen: "medication" is tapped often, and people stop there for a long time. Assumption: they are afraid of the effort and the cost. If we write "one tablet in the food in the morning, about 18 euros a month", more people will get in touch. Second explanation: they are looking for the diagnosis. Finding out: ask the shelter what callers ask first. Ten minutes on the phone.
+
+            **2.** Seen: the form with 9 fields is closed at an open question. Assumption: people only want to ask something and not apply yet. Second explanation: the question sounds like an exam. Finding out: offer "Ask us about Brisko" with one field and a phone number for two weeks, and count the inquiries.
+      debrief: |-
+        The photo is still missing. It is the warmest spot, and it does nothing. For this you do not need a hypothesis: tapping a photo to see more photos is normal. Just build it.
+
+        This is the third use of such data, next to questions and hypotheses: finding what is simply broken.
+projectStep:
+  prompt: |-
+    Decide where such tools would help in your project, and where they have no business. Write rules that you could show to the people being recorded.
+
+    If you have a prototype, watch someone using it without speaking, and keep a log like in the exercise. Seen on the left, guessed on the right.
+  artifact:
+    type: behavior
+    title: Watching behavior, with rules
+  buildsOn:
+    - "10.1"
+    - "10.5"
+    - "12.3"
+  fields:
+    - id: my-question
+      label: My question
+      rows: 1
+    - id: a-log
+      label: A log
+      hint: Time and what can be seen
+      rows: 5
+    - id: two-hypotheses
+      label: Two hypotheses
+      hint: Each with a second explanation
+      rows: 5
+    - id: what-is-simply-broken
+      label: What is simply broken
+      rows: 1
+    - id: rules
+      label: Rules
+      hint: What is never recorded, how do people find out, when is it deleted?
+      rows: 4
+  rubric:
+    - Does the log only contain what can be seen?
+    - Does each hypothesis have a serious second explanation?
+    - Could you show the rules to the people affected?
+    - Is there a page on which nothing is recorded?
+  example: |-
+    **Question (Clinic Queue).** What do people do between "I can't come" and leaving?
+
+    **Log (my aunt, prototype, silent).** 0:00 opens · 0:09 presses "I can't come" · 0:12 reads · 0:31 scrolls up and down · 0:40 presses "Back" · 0:44 presses "I can't come" again · 1:02 looks at me.
+
+    **Hypotheses.** 1. She is checking whether the old appointment is still there. *Or:* she did not find the next button. *Find out:* ask, "What did you just look for?" 2. She does not trust the page and would like to call. *Or:* she always does that. *Find out:* does she look at the phone number?
+
+    **Broken.** "Back" leads to the start and not to the previous step.
+
+    **Rules.** In the real clinic: no recordings, never. A visit to an oncology department is a diagnosis. We only count how many people reach which step, without names, deleted after 30 days. It says so at the bottom of the page in one sentence.
+  exampleWhy: The decision not to record anything in a clinic is the most important line. The page address alone would reveal an illness.
+fieldTask:
+  prompt: "Sit down in a cafe or at a ticket machine for ten minutes. Only write down what you see, not what you think. Then read your notes: where did a guess slip in?"
+  minutes: 15
+videos:
+  - id: AlSkWk-iWpg
+    title: An Overview of Session Recordings in Microsoft Clarity
+    channel: Microsoft Clarity
+    minutes: 3.2
+    why: An overview of recordings in Microsoft Clarity.
+    watchFor: What is hidden in the recordings, and what can still be seen?
+    checkedOn: 2026-12-26
+  - id: 0cYS0dh1f_U
+    title: Eyetracking Shows How Task Scenarios Influence Where People Look
+    channel: NNgroup
+    minutes: 2.3
+    why: Eyetracking shows that people look at different things depending on their task.
+    watchFor: What does this mean for a heatmap of all visitors together?
+    checkedOn: 2026-12-26
+readings:
+  - title: Scrolling and attention
+    url: https://www.nngroup.com/articles/scrolling-and-attention/
+    publisher: Nielsen Norman Group
+    why: How far people really scroll, with data from eyetracking.
+    checkedOn: 2026-12-26
+  - title: Session replay
+    url: https://contentsquare.com/platform/capabilities/session-replay/
+    publisher: Contentsquare
+    why: What such tools can do. Read it as advertising, and look for what it says about privacy.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A section on the page has hardly any clicks. Is it unimportant?
+    a: Not necessarily. Perhaps nobody gets that far. Compare with the scroll map, and look for signs that people are looking for it.
+  - q: Many clicks on a picture that does nothing. What do you conclude?
+    a: People expected something there. Collect at least two explanations of what, and check them.
+  - q: What can you never learn from a recording?
+    a: Why. You see behavior and order, but no thoughts and no feelings.
+  - q: What must be hidden in recordings?
+    a: By default everything that is entered. And leave out entire pages where people are vulnerable.
+  - q: How do you begin with 500 recordings?
+    a: With a question. Filter for it, watch 10 to 20, write down only what can be seen, and stop when nothing new comes.
+---
+
+Funnels tell you *where* people get lost. **Heatmaps** and **session recordings** show *what* they do there. They stand between counting and talking: closer to people than a table, but without their voice.
+
+## Heatmaps
+
+A heatmap puts the behavior of many people on one page as colored spots. There are three kinds:
+
+- **Click maps:** where do people press? Especially interesting: clicks on things that *cannot* be clicked. Somebody expected something there.
+- **Scroll maps:** how far do they get? If only 20 in 100 reach the price, nobody has "ignored" it. They have never seen it.
+- **Movement maps:** where is the pointer? Be careful. The pointer is not the eye. Many people leave it lying around, and on the phone there is none at all.
+
+What a warm spot means is open. A lot of clicks on "Help" can mean that it is popular or that everybody is desperate. And a map shows an average of everyone. Always look at phones and computers separately, and at new and returning people.
+
+## Session recordings
+
+A recording replays what happened during a single visit: movements, clicks, scrolling. Nobody was filmed. The program has only recorded the actions.
+
+Look for signs of trouble:
+
+<Table caption="Signs worth looking at. The third column prevents hasty conclusions." head={["Sign", "Could mean", "Could also mean"]} rows={[["Many quick clicks", "Thought it was a button", "The page is slow"], ["Back and forth between two pages", "Comparing, information missing", "Habit"], ["Long standstill", "Reading, hesitating", "Phone rang"], ["Field filled in several times", "Error message unclear", "Typing error"]]} />
+
+This is how not to drown in it: **have a question first** ("What do people do before they leave the page about Brisko?"), filter the recordings for it, watch 10 to 20, and take notes as in a usability test. Write down only what you see. Stop when nothing new comes.
+
+## From pattern to hypothesis
+
+A pattern becomes useful when you form at least **two** explanations from it. "Five clicks on the picture: wants to see it larger" *or* "expects more pictures" *or* "expects the page about the dog". Then consider what you would have to see if only the first one were true. And how to find out: with a question, a test, or an experiment.
+
+So the result of an hour with recordings is not a list of changes but a list of good questions. The exception is what is plainly broken. A button that does not react does not need a hypothesis.
+
+## You are watching people
+
+They do not know you, and most do not know that you are watching. So there are rules, and in many countries they are law:
+
+1. **Ask or inform** before anything is recorded, in words that people understand. Whoever says no is not recorded.
+2. **Hide everything that is entered.** Names, addresses, messages, payment, health. Not only passwords. By default, everything, and then allow single things.
+3. **Leave out entire pages** where people are vulnerable: diagnosis, debt, counseling.
+4. **Delete** after a short time, such as 30 days. Few people have access.
+5. **Never look for a particular person.** And do not show recordings for amusement.
+
+A good test: could you explain it to the person who looked at Brisko for forty seconds? If you would feel ashamed, change something.
+
+## When it is not the right tool
+
+If you want to know *why*, ask people. Ten recordings do not replace a conversation. If the product has few visitors, a heatmap shows chance in color. Below a few hundred visits per page, it is hardly worth looking at.
+
+And don't use it to prove what you already believe. In 500 recordings you will find one for every opinion.
