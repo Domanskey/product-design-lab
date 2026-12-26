@@ -7,7 +7,7 @@ const day = z.coerce.date().transform((d) => d.toISOString().slice(0, 10));
 
 // ---------- Practice data, one schema per component ----------
 export const decide = z.object({
-  meters: z.array(z.object({ id, label: text, start: z.number().default(3) })).max(3).default([]),
+  meters: z.array(z.object({ id, label: text, start: z.number().default(3), max: z.number().default(5) }).refine((m) => m.start >= 0 && m.start <= m.max, 'A meter must start between 0 and its maximum')).max(3).default([]),
   scenes: z.array(z.object({
     id,
     text,

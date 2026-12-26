@@ -19,7 +19,7 @@ export default function Decide({ k, title, intro, data }: P) {
   const moved = useRef(false);
   useEffect(() => { if (moved.current) heading.current?.focus(); }, [s.at]);
 
-  const meters = data.meters.map((m) => ({ ...m, value: Math.max(0, Math.min(5, taken.reduce((v, t) => v + (t.scene.choices[t.choice]?.effects[m.id] ?? 0), m.start))) }));
+  const meters = data.meters.map((m) => ({ ...m, value: Math.max(0, Math.min(m.max, taken.reduce((v, t) => v + (t.scene.choices[t.choice]?.effects[m.id] ?? 0), m.start))) }));
   const choose = (i: number) => set({ ...s, path: [...s.path, { scene: scene!.id, choice: i }] });
   const go = () => {
     moved.current = true;
@@ -33,7 +33,7 @@ export default function Decide({ k, title, intro, data }: P) {
 
   return (
     <Mat title={title} intro={intro} onReset={reset} touched={s.path.length > 0}>
-      {meters.length > 0 && <Sheet className="meters">{meters.map((m) => <div key={m.id}><span>{m.label}</span><span className="meter" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= m.value ? 'on' : ''} />)}</span><span className="num">{m.value}<span className="sr"> out of 5</span></span></div>)}</Sheet>}
+      {meters.length > 0 && <Sheet className="meters">{meters.map((m) => <div key={m.id}><span>{m.label}</span>{m.max <= 5 ? <span className="meter" aria-hidden="true">{Array.from({ length: m.max }, (_, n) => <i key={n} className={n < m.value ? 'on' : ''} />)}</span> : <span className="meter-bar" aria-hidden="true"><i style={{ width: `${(m.value / m.max) * 100}%` }} /></span>}<span className="num">{m.value}<span className="sr"> out of {m.max}</span></span></div>)}</Sheet>}
       {past.length > 0 && <details className="sheet past"><summary>Your decisions so far ({past.length})</summary><ol>{past.map((t, i) => <li key={i}><T s={t.scene.choices[t.choice].text} /> <em>{t.scene.choices[t.choice].verdict}</em></li>)}</ol></details>}
       {scene && (
         <Sheet>

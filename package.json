@@ -15,7 +15,8 @@
     "test": "vitest run",
     "verify": "node scripts/verify.mjs",
     "verify:links": "node scripts/verify-links.mjs",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "journey": "node scripts/journey.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",

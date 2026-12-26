@@ -16,3 +16,5 @@ One line each, newest last.
 - 12.4 cites Bytepawn and Kohavi's encyclopedia entry for the Bing experiment, because the HBR page refuses automated reading.
 - Lessons were written in one session without subagents, to keep one voice and one set of recurring people.
 - Long dashes in imported video titles are replaced by a colon, to follow the house style.
+- Decision exercises can show meters with their own maximum (5, 16 or 100). Before, values above 5 were cut off.
+- `scripts/journey.mjs` replaces clicking by hand for the live check, so it can be repeated after every change.
