@@ -1,0 +1,317 @@
+---
+id: "6.3"
+title: Flows
+module: 6
+order: 3
+minutes: 38
+topics:
+  - user-flows
+  - task-flows
+summary: Draw the steps to a goal, remove those that serve nobody, and defend the ones that remain.
+objectives:
+  - Tell a task flow from a user flow
+  - Draw a flow with decisions and wrong turns
+  - Cut steps without cutting safety
+  - Decide when several small steps are better than one large one
+situation: |-
+  A community garden wants to rent out 20 beds online. The head of the association gives you the paper form. "Just put that on the internet."
+
+  You count. Name, address, date of birth, profession, second member, bank details, emergency contact, vaccination against tetanus, bed number, signature, date. And then: "Read the garden rules, page 14."
+
+  You ask why the profession is in there. She thinks about it. "It was already there when I started."
+
+  And the date of birth? "For the insurance. Or for the anniversaries." She calls someone. For the anniversaries.
+
+  Then you ask what happens if all the beds are taken. Silence. "Then I call the people and tell them no." After they have filled in eleven fields.
+firstTry:
+  component: Decide
+  title: Which question first?
+  intro: You are building the steps for renting a bed. What does the person see first?
+  data:
+    scenes:
+      - id: a
+        text: Eleven pieces of information are on the paper. Two beds are still free.
+        choices:
+          - text: Name and address, as on paper.
+            verdict: weak
+            feedback: That is easy to answer, so it feels harmless. But the person gives you their address without knowing if there is anything for them.
+          - text: '"Which bed would you like?" with the two free ones and their price.'
+            verdict: strong
+            feedback: The decisive thing first. Whoever finds nothing suitable has lost ten seconds, not ten minutes. And whoever has chosen "their" bed will gladly fill in the rest.
+          - text: The garden rules, so that everyone knows what they are getting into.
+            verdict: partial
+            feedback: An honest idea. But 14 pages before the first click will drive away the good ones too. Show the three rules that could change the decision.
+          - text: Create an account.
+            verdict: weak
+            feedback: The account serves the association. For the person it is an obstacle before the goal.
+    debrief: Put a question that can end the matter at the beginning. Everything else can wait until the person knows that it is worth it.
+case:
+  company: GOV.UK and one question per page
+  story: |-
+    The British government offers hundreds of forms online. For a long time its designers discussed how to divide up the questions. In their guidelines they had described the advantages and disadvantages of three approaches: one question per page, everything on one page, or one page on which the earlier questions fold up.
+
+    In July 2015 they gave a clear recommendation. After more experience with services for the general public they were sure: start with one question per page.
+
+    Their reasons: people with little confidence find it easier. It works well on phones. And errors, branches and saving are easier to handle.
+  question: More pages, more clicks, and still easier? For whom could this be wrong?
+  takeaway: |-
+    It is about the smallest unit of thinking. With one question, nobody has to look for the place where they are, and the computer can decide which question comes next.
+
+    A reader in the comments, who works on an advice tool with dozens of questions, disagreed. In his tool, very long chains of questions were confusing, and some questions belonged together. The author agreed with parts of this. "Start with one" does not mean "never more than one". It is a starting point, from which you depart if your test shows it.
+  caveat: The article describes experience from many tests but shows no figures. It is about services that people use rarely. For daily tools the same recommendation may be wrong.
+  sources:
+    - title: One thing per page, Design in government
+      url: https://designnotes.blog.gov.uk/2015/07/03/one-thing-per-page/
+      checkedOn: 2026-12-26
+practice:
+  - component: FlowBuilder
+    title: Shorten a sign-up
+    intro: A fictional car-sharing club in a village. Eight cars, 200 members. Half of the people who start the sign-up do not finish it.
+    data:
+      task: |-
+        Build the flow so that a new member can drive as soon as possible, without the club taking a risk.
+
+        Put in only the steps that are needed, in an order that makes sense. For every step that slows people down, you should be able to say whom it protects.
+      source: |-
+        **Notes**
+
+        - The insurance demands a check of the driving license before the first drive. The check takes a day.
+        - 4 of 10 who dropped out did so at the password.
+        - "I wanted to see if there is a car near me at all." (three times)
+        - The deposit of 100 euros was introduced in 2009 after an accident. Nobody has ever kept it.
+        - People often join because a neighbor has told them about it.
+      bank:
+        - id: map
+          text: See the cars nearby and what a trip costs
+          kind: screen
+          need: keep
+          why: The decisive question comes first. Whoever finds no car nearby should know this right away.
+        - id: email
+          text: Enter an email address, receive a link
+          kind: step
+          need: keep
+          why: You need a way back to the person, since the check takes a day. The link replaces the password.
+        - id: pass
+          text: Invent a password with special characters
+          kind: pain
+          need: cut
+          why: This is where most people dropped out. A link by email does the same job.
+        - id: license
+          text: Photograph the driving license
+          kind: step
+          need: keep
+          why: "Friction that protects: the insurance, the member and everyone else on the road."
+        - id: nophoto
+          text: No license at hand? Continue later by email
+          kind: decision
+          need: keep
+          why: The most common wrong turn. The license is in the jacket. Without this way out, you lose people who already want to join.
+        - id: pay
+          text: Enter bank details
+          kind: step
+          need: keep
+          why: Without them, nobody can be billed. But only after the person has seen the price and the cars.
+        - id: deposit
+          text: Transfer a 100 euro deposit
+          kind: pain
+          need: cut
+          why: A rule from 2009 that has never been needed. Ask the association before you delete it. Someone must agree to it.
+        - id: heard
+          text: '"How did you hear about us?"'
+          kind: step
+          need: cut
+          why: Interesting for the club, useless for the member. Ask it after the first trip.
+        - id: intro
+          text: Meet a member who shows you the car
+          kind: step
+          need: optional
+          why: In a village this can build trust. Offer it, but do not make it a condition.
+        - id: sum
+          text: "Check everything: price, details, rules in three sentences"
+          kind: screen
+          need: keep
+          why: A contract with money needs a moment to look at it calmly.
+        - id: wait
+          text: '"We are checking your license. You can drive tomorrow by noon." Reserve a car now'
+          kind: screen
+          need: keep
+          why: The wait cannot be avoided, but the uncertainty can. Reserving turns the waiting into anticipation.
+      start:
+        - email
+        - pass
+        - heard
+        - license
+        - pay
+        - deposit
+      order:
+        - before: map
+          after: email
+          why: Show first what is on offer. Then ask for something.
+        - before: license
+          after: wait
+          why: The check can only begin when the photo is there.
+        - before: pay
+          after: sum
+          why: The summary shows what was entered.
+        - before: sum
+          after: wait
+          why: First agree, then wait.
+      target: 8
+      defend: true
+      example:
+        - map
+        - email
+        - license
+        - nophoto
+        - pay
+        - sum
+        - wait
+      debrief: |-
+        The example has seven steps, one more than the club had at the start. It should still lose fewer people, because each step now gives something or protects somebody.
+
+        Look at your defense. "The insurance wants it" is a reason. "It has always been like that" is not. For the deposit, you found out something that you cannot decide on your own. In a real project, that would be a conversation, not a deletion.
+projectStep:
+  prompt: |-
+    Draw the most important flow of your project, from the trigger to the goal. Write it as a list with numbers. Use "→" for forks.
+
+    Take the moment from your problem statement as the start. Not "opens the app", but what happened right before.
+  artifact:
+    type: flow
+    title: Main flow
+  buildsOn:
+    - "4.4"
+    - "6.1"
+    - "6.2"
+  fields:
+    - id: trigger
+      label: Trigger
+      hint: What has just happened?
+      rows: 2
+    - id: the-flow
+      label: The flow
+      hint: 'Numbered steps. Forks with "→ if not: …"'
+      rows: 9
+    - id: what-i-cut-out-and-why
+      label: What I cut out, and why
+      rows: 3
+    - id: the-friction-that-stays
+      label: The friction that stays
+      hint: Whom does it protect?
+      rows: 2
+    - id: the-most-frequent-wrong-turn
+      label: The most frequent wrong turn, and how people get back
+      rows: 2
+  rubric:
+    - Does the flow start in real life and not on a home page?
+    - Does each fork have a next step?
+    - Would each step pass the question "who needs this?"
+    - Did you keep or add at least one useful obstacle?
+  example: |-
+    **Trigger (Clinic Queue).** Hanne's bus is late. Her appointment is in 40 minutes.
+
+    **Flow.**
+    1. She takes the letter from the clinic. On it: a short address and a code.
+    2. Types in the code. → Code not found: phone number and opening hours.
+    3. Sees her appointment: "Today, 10:20". Two options: "I'll be late" and "I can't come".
+    4. Chooses "I'll be late", then 10, 20 or 30 minutes.
+    5. Sees if it works. → If not: two other times today, or cancel.
+    6. Checks: "New time 10:45. All right?"
+    7. Confirmation, with a reference number to show at the desk.
+
+    **Cut.** Logging in with the insurance number, a reason for being late, an email address. The code is enough.
+
+    **Friction.** Step 6. If she makes a mistake, another person loses the appointment.
+
+    **Wrong turn.** She types the letter O instead of a zero. We accept both.
+  exampleWhy: The flow begins at the bus stop and with a letter in the hand. Each fork leads somewhere. The solution for O and zero is so small that nobody will notice it, and that is what makes it good.
+fieldTask:
+  prompt: "Sign up for something you need anyway, or go through it up to the last step. Write down each question. Put a letter next to it: P (for me), L (law), C (company), N (nobody)."
+  minutes: 15
+videos:
+  - id: dsviXwJwslI
+    title: User Journeys vs. User Flows (And When to Use Each)
+    channel: NNgroup
+    minutes: 3.8
+    why: Explains the difference between journeys and flows, and when you use which.
+    watchFor: Which of the two would you show to the developers?
+    checkedOn: 2026-12-26
+  - id: cGzIO4n03gY
+    title: User Flow vs Task Flow in UX Design
+    channel: Wired to Create
+    minutes: 5
+    why: Compares user flows and task flows with examples.
+    watchFor: Where does the example flow split up?
+    checkedOn: 2026-12-26
+readings:
+  - title: Structuring forms
+    url: https://www.gov.uk/service-manual/design/form-structure
+    publisher: GOV.UK Service Manual
+    why: How the case became a rule, including how to order the questions.
+    checkedOn: 2026-12-26
+  - title: User journeys vs. user flows
+    url: https://www.nngroup.com/articles/user-journeys-vs-user-flows/
+    publisher: Nielsen Norman Group
+    why: A clear comparison with a table.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Eleven fields on one page or six short pages? What do you base your decision on?
+    a: On how much people have to think at each step, and how often they do it. For rare tasks, small steps. For daily work, rather all on one page.
+  - q: Nobody can say why the profession is asked for. What do you do?
+    a: Ask what happens with the answer. If nothing changes, delete it, after agreeing with whoever is responsible.
+  - q: Someone wants to remove the check before deleting an account, because it slows people down. Do you agree?
+    a: No. It protects the person from something that cannot be undone. That is good friction.
+  - q: In what order do you put the questions?
+    a: First the one that can end the matter, such as "Is there anything free?". Personal details only when it is worth it.
+  - q: Your flow has a decision "Card accepted?". What must not be missing?
+    a: 'The way for "no": what the person sees, what they can do, and that their entries are kept.'
+---
+
+A **flow** shows what happens step by step until someone has reached a goal. It is the connection between the structure (what exists) and the screens (what it looks like).
+
+Two terms are often mixed up:
+
+- A **task flow** shows *one* path that everybody takes. A straight line. "How do you cancel an appointment?"
+- A **user flow** shows how different people get there: from different starting points, with decisions, detours and dead ends.
+
+Start with the task flow. When the line is right, add the forks.
+
+<Fig caption="From the line to the flow. The fork 'none free' did not exist on paper. It was a telephone call.">
+<svg viewBox="0 0 560 230" role="img" aria-label="Flow. Choose a bed, then the question is one free. Yes leads to details, check and confirmation. No leads to waiting list."><g class="f-line" fill="none"><path d="M112 60 H142 M224 60 H256 M356 60 H384 M470 60 H494 M183 98 V142"/><path d="M183 22 L224 60 L183 98 L142 60 Z"/></g><g class="f-fill"><rect x="12" y="38" width="100" height="44"/><rect x="256" y="38" width="100" height="44"/><rect x="384" y="38" width="86" height="44"/><rect x="494" y="38" width="60" height="44"/></g><rect x="118" y="142" width="130" height="48" class="f-hot"/><text x="20" y="65">Choose bed</text><text x="166" y="65">Free?</text><text x="266" y="65">Your details</text><text x="404" y="65">Check</text><text x="506" y="65">Done</text><text x="130" y="163" class="f-on">Waiting list:</text><text x="130" y="181" class="f-on">email is enough</text><text x="228" y="50" class="f-soft">yes</text><text x="192" y="122" class="f-soft">no</text><text x="270" y="172" class="f-soft">Every "no" needs a next step.</text></svg>
+</Fig>
+
+A box is a step, a diamond a decision, an arrow a direction. You do not need more. Write in each box **what the person does**, not what the page is called.
+
+## Four questions for every step
+
+1. **Who needs this?** The person, the law, the company, or nobody any more?
+2. **Must it be now?** The emergency contact can wait until someone gets the key.
+3. **Do we already know it?** Then show it and let the person confirm it.
+4. **What happens with the answer?** If nothing changes, delete the question.
+
+Try to shorten the flow by a third. If you cannot, at least you know why each step is there. Then you can defend it.
+
+## Fewer clicks are not the goal
+
+It sounds logical that a flow with fewer pages is easier. That is not true. What counts is **how much you have to think at each step**. Eleven fields on one page are one click and a lot of work. Six pages with one question each are six clicks and hardly any work.
+
+Many small steps have more advantages. They fit on a phone. An error is right where it was made. You can skip questions that do not apply. And you can save what has been done.
+
+A single page is better when people do the same thing often and need to see everything together, like a person who enters 40 orders a day.
+
+## Good friction
+
+Some steps slow people down, and that is good. Delete them and you will get complaints:
+
+- a **check** before something that cannot be undone
+- a **summary** before paying
+- a **pause** when it is about health, money or other people
+
+The test is: whom does the obstacle protect? If it protects the person, keep it. If it only protects a number in the company, such as a hidden cancel button, take it out.
+
+## Include the wrong turns
+
+Real people close the tab, press Back, have the wrong password and come back the next day. For each step ask: "What if not?" You will find most of the work of a designer here. Lesson 6.5 goes deeper into it.
+
+## When not to draw one
+
+You do not need a flow for one page without decisions. And do not draw the whole product in a single picture. A flow with 60 boxes will be admired and never read. One goal, one flow, one page.

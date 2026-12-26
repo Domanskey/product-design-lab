@@ -1,0 +1,287 @@
+---
+id: "6.5"
+title: States and edge cases
+module: 6
+order: 5
+minutes: 40
+topics:
+  - edge-cases--states
+  - interface-states
+summary: Design for the moments when there is nothing there, too much, no connection, or something has gone wrong.
+objectives:
+  - List the states that every screen has
+  - Find missing states in a design
+  - Write a state that helps people get further
+  - Decide which edge cases are worth the effort
+situation: |-
+  The design for the hospital's shift app is approved. Twelve beautiful screens. In each of them there are exactly four shifts, all nurses have short names, and the sun is shining.
+
+  On the first day of the test, Ngozi opens the app in the basement, where there is no reception. The screen is white. She waits. She closes the app and opens it again. White.
+
+  Her colleague is new and has no shifts yet. His screen is white too. "Is it broken?" he asks.
+
+  At noon the head nurse calls. Someone wanted to swap a shift and pressed the button three times because nothing happened. Now he has three shifts.
+
+  "But we tested everything," says the developer. All twelve screens.
+firstTry:
+  component: Sort
+  title: White, but why?
+  intro: In each case the screen shows nothing. What does the person need in each one?
+  data:
+    groups:
+      - id: info
+        label: An explanation and patience
+      - id: action
+        label: An invitation to do something
+      - id: repair
+        label: A way out of the problem
+    cards:
+      - id: s1
+        text: "First day: no shifts assigned yet"
+        answer:
+          - info
+        why: '"Your first shifts will appear here on Friday." Now he knows that it is not broken and when to look again.'
+      - id: s2
+        text: No reception in the basement
+        answer:
+          - repair
+        why: Show the last saved schedule with "as of 7:40", and try again by itself.
+      - id: s3
+        text: The search for "Nogzi" finds nobody
+        answer:
+          - repair
+        why: Say what was searched for and suggest the similar name.
+      - id: s4
+        text: No swap requests open. You could offer one.
+        answer:
+          - action
+        why: 'An empty list with a purpose: "Something come up? Offer a shift."'
+      - id: s5
+        text: The schedule is loading, about three seconds
+        answer:
+          - info
+        why: Show that something is happening. The outlines of the list are enough.
+      - id: s6
+        text: Everything done, no open tasks
+        answer:
+          - info
+        why: This is good news. Say so. Not every empty screen needs a button.
+    debrief: Six times white, and six different messages. Whoever draws only the full screen hands over these six decisions to the developer, at night, shortly before the release.
+case:
+  company: Hawaii, a Saturday morning in 2018
+  story: |-
+    On January 13, 2018, phones all over Hawaii received a message: a ballistic missile was on its way, and this was not a drill. It was a false alarm.
+
+    At the emergency agency, a drill had taken place during a shift change. A recording said "exercise", but also "this is not a drill". One employee heard only the second part and believed it. He chose the real alert from a drop-down menu. The program asked, "Are you sure that you want to send this Alert?" He clicked yes.
+
+    According to the federal investigation, tests and real alerts were sent through the same interface. The question was the same in both cases. There was no prepared message for a correction. It took 38 minutes until one was sent.
+  question: He was sure. What help is a confirmation question to somebody who is wrong but certain?
+  takeaway: |-
+    None. This is the core of the case. Many people tell it as "someone clicked on the wrong thing". The investigation says otherwise: he pressed what he wanted to press. The question "are you sure?" checks for slips, not for false beliefs.
+
+    For this you need different protection. A second person has to agree. The real mode looks unmistakably different from practice. And a correction lies ready. The agency introduced exactly these measures afterwards: two people for each alert, a prepared correction, and a request to the software company to separate test and reality more clearly.
+  caveat: The software was one cause among several. The recording broke the rules, the shift change was unfavorable, and only one person had to press. A better screen alone would not have been enough.
+  sources:
+    - title: Worker Who Sent Hawaii False Alert Thought Missile Attack Was Imminent, NPR
+      url: https://www.npr.org/sections/thetwo-way/2018/01/30/581853255/hawaii-missile-drill-stated-this-is-not-a-drill-resulting-in-false-alert
+      checkedOn: 2026-12-26
+    - title: Details and solutions emerge for missile threat false alarm in Hawaii, TechCrunch
+      url: https://techcrunch.com/2018/01/30/details-and-solutions-emerge-for-missile-threat-false-alarm-in-hawaii/
+      checkedOn: 2026-12-26
+practice:
+  - component: SpotIssues
+    title: Find the forgotten states
+    intro: Four moments from a fictional app for carers who visit people at home. The normal screens are good. What about these?
+    data:
+      brief: |-
+        Tomasz visits nine people a day by car. In some valleys he has no reception. He records which medicine he has given.
+
+        Mark where he is left alone or could make a serious mistake. Think about what he needs to know at this moment.
+      screen: '<div class="m-grid"><div class="m-frame"><div class="m-small">7:02, first start of the day</div><div class="m-h">Today</div><p class="m-faint" data-spot="empty" data-label="Empty list: No data">No data</p><span class="m-btn2" data-spot="refresh" data-label="Refresh button">Refresh</span></div><div class="m-frame"><div class="m-small">9:40, in the valley without reception</div><div class="m-h">Mrs. Brandl, 84</div><p class="m-sub" data-spot="stale" data-label="Medication list without a time">Morning: 1 blood pressure tablet</p><div class="m-warn" data-spot="offline" data-label="Offline message: Error, no network (E-1009)">Error: no network (E-1009)</div></div><div class="m-frame"><div class="m-small">9:52, after pressing "Given"</div><span class="m-btn m-faint" data-spot="pending" data-label="Button that looks unchanged after pressing">Given</span><p class="m-small" data-spot="nothing" data-label="Empty space below the button">&nbsp;</p><div class="m-small" data-spot="time" data-label="Line: last given yesterday, 8:15">Last given: yesterday, 8:15</div></div><div class="m-frame"><div class="m-small">10:05, wrong person selected</div><p class="m-sub" data-spot="confirm" data-label="Question: Are you sure? Yes, No">Are you sure?</p><div class="m-row"><span class="m-btn">Yes</span><span class="m-btn2">No</span></div><div class="m-small" data-spot="undo" data-label="Success message: Saved">Saved.</div></div></div>'
+      issues:
+        - id: empty
+          severity: major
+          title: '"No data" leaves everything open'
+          why: Does he have the day off, is the plan still loading, or is something broken? He would have to call the office to find out.
+          fix: 'Say which case it is: "Your plan for today will be ready by 7:15." or "You are off today."'
+        - id: stale
+          severity: critical
+          title: The list has no time
+          why: Without reception, he may be seeing yesterday's list. If the doctor changed something last night, he gives the wrong medicine and feels safe doing it.
+          fix: '"As of today, 6:50. Changes since then are not included." In case of doubt with a number to call.'
+        - id: offline
+          severity: major
+          title: The message talks about technology, not about his work
+          why: "He cannot do anything with E-1009. What he needs to know: may I go on, and will it be saved?"
+          fix: '"No reception. You can go on. Your entries will be sent later."'
+        - id: pending
+          severity: critical
+          title: The button does not react
+          why: He does not know if it was recorded. He presses it again or gives the tablet a second time. The next carer sees nothing either.
+          fix: 'Change it at once: "Given at 9:52, will be sent", and block a second press.'
+        - id: confirm
+          severity: critical
+          title: '"Are you sure?" does not say about what'
+          why: He is sure. He is only wrong about the person. After nine visits a day he presses "Yes" without reading.
+          fix: 'Name it: "Mr. Huber, 79: 1 insulin, 10 units". With photo or room number. Button: "Give insulin".'
+        - id: undo
+          severity: major
+          title: '"Saved." offers no way back'
+          why: If he notices his mistake after a second, it is already recorded, and he has to call someone.
+          fix: '"Recorded for Mr. Huber. Undo". And explain how to correct it later.'
+      fine:
+        - id: refresh
+          why: The button does no harm and can help. The problem is that nobody says if pressing it is worth it.
+        - id: nothing
+          why: The empty space is not the mistake. What is missing is the reaction of the button above it.
+        - id: time
+          why: Very useful. This line prevents double doses. It could be larger.
+      rate: true
+      debrief: The two most dangerous ones make no noise. A list without a time looks completely right. A button that stays the same looks harmless. Errors with a red box get noticed. For the quiet ones, you have to go looking.
+projectStep:
+  prompt: |-
+    Take the most important screen from your wireframes and go through all its states. Write the real words for each one.
+
+    Then look for edge cases with the five questions (amount, length, time, order, person) and decide what you will do about each one. This completes Module 6: you have a structure, a flow and screens that hold up on a bad day too.
+  artifact:
+    type: states
+    title: States and edge cases
+  buildsOn:
+    - "6.3"
+    - "6.4"
+  fields:
+    - id: empty
+      label: Empty
+      hint: "First time, all done, nothing found: which of them exist, and what does the screen say?"
+      rows: 4
+    - id: loading-and-no-connection
+      label: Loading and no connection
+      rows: 3
+    - id: error
+      label: Error
+      hint: What happened, what is safe, what now?
+      rows: 3
+    - id: three-edge-cases
+      label: Three edge cases
+      hint: How often, how bad, and what I do. "Accept" is allowed.
+      rows: 5
+    - id: the-most-serious-possible-mi
+      label: The most serious possible mistake, and how I prevent it
+      hint: Not with "Are you sure?"
+      rows: 3
+  rubric:
+    - Does each state say what the person can do next, or that they need not do anything?
+    - Are the texts real and without technical terms?
+    - Did you knowingly accept an edge case?
+    - Does the protection against the most serious mistake help even someone who is sure?
+  example: |-
+    **Empty (Paid).** *First time:* "Connect your bank, or enter an invoice by hand. After that you will see here who still owes you something." *All paid:* "Nobody owes you anything. Enjoy it." No button.
+
+    **Loading, no connection.** "Bank last checked: today, 7:10." This line is always there, not only when there is a problem.
+
+    **Error.** "The reminder to Studio Falk was not sent. It is saved as a draft. Send again, or copy the text."
+
+    **Edge cases.** *Client pays in two parts:* frequent, awkward. Show "300 of 900 received". *Two invoices with the same amount:* rare, serious. We ask, and never assign it by ourselves. *Company name with 70 characters:* rare, harmless. Accepted, it will be shortened.
+
+    **Most serious mistake.** A reminder for an invoice that has already been paid. Right before sending we check the bank again. If this is not possible, the button says: "Send without checking the bank".
+  exampleWhy: '"Nobody owes you anything" is the nicest screen in this product, and it would have been forgotten. The button without the check tells the truth at the moment of decision. This also helps someone who is sure.'
+fieldTask:
+  prompt: Switch on airplane mode and open five of your apps. Which one tells you what still works? Which one shows old information as if it were new?
+  minutes: 10
+videos:
+  - id: MUh3xyvEWDE
+    title: "Empty States in Application Design: 3 Guidelines"
+    channel: NNgroup
+    minutes: 3.4
+    why: Three guidelines for empty states in applications.
+    watchFor: Which of the three guidelines did the white screen in the situation violate?
+    checkedOn: 2026-12-26
+  - id: sReni_EeZUM
+    title: Error Messages 101
+    channel: NNgroup
+    minutes: 2.8
+    why: The basics of good error messages.
+    watchFor: What does a message need besides an explanation?
+    checkedOn: 2026-12-26
+readings:
+  - title: Designing empty states
+    url: https://www.nngroup.com/articles/empty-state-interface-design/
+    publisher: Nielsen Norman Group
+    why: With many examples from complex applications.
+    checkedOn: 2026-12-26
+  - title: How to fix a bad user interface
+    url: https://www.scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack/
+    publisher: Scott Hurff
+    why: The origin of the five states, called the UI stack.
+    checkedOn: 2026-12-26
+  - title: Confirmation dialogs can prevent user errors
+    url: https://www.nngroup.com/articles/confirmation-dialog/
+    publisher: Nielsen Norman Group
+    why: When a question helps and when people just click it away.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: You are given a design with twelve perfect screens. What do you ask?
+    a: What do they look like empty, loading, half full, with an error and without a connection?
+  - q: People press the send button three times. What is missing?
+    a: The state "being processed". The button has to react at once and block a second press.
+  - q: Without reception your app shows the last saved plan. What must be next to it?
+    a: 'The time: "As of 6:50". Old data that looks new is dangerous.'
+  - q: A dangerous action is protected by "Are you sure?". Why is that not enough?
+    a: It catches slips, not mistaken beliefs, and people get used to it. Name exactly what will happen, make it reversible or require a second person.
+  - q: There are 40 edge cases on your list. Which ones do you solve first?
+    a: The frequent and serious ones, then the rare but serious ones. Knowingly accept the rare and harmless ones and write them down.
+---
+
+Designers like to draw a screen at its best moment: a few entries, nice pictures, everything has loaded. This is called the **happy path**. In real life a screen has many **states**, and people judge you by the bad ones.
+
+## The five states of every screen
+
+<Stack caption="Go through this list for every screen. It takes two minutes and saves two weeks." items={[["Empty", "First time, all done, or nothing found? These are three different cases."], ["Loading", "Under one second: nothing. Longer: outlines or progress."], ["Partial", "One entry. A picture is missing. Only half has arrived."], ["Error", "What happened, what is safe, what now?"], ["Ideal", "The one that you have already drawn."]]} />
+
+**Interactive parts** have states as well: normal, touched, selected with the keyboard, being processed, done, not available. The man with the three shifts was missing one: *being processed*. If a button does not react for one second, people press it again. Everyone does.
+
+## What a good state says
+
+**Empty.** What will be here, and how does it get here? "No shifts yet. Your plan will arrive on Friday."
+
+**Loading.** Show the shape of what is coming. If it takes more than ten seconds, say how long it will take, and let people do something else.
+
+**Error.** Three parts, in this order: what happened, what about my data, what can I do? "The swap was not sent. Your choice is saved. We will try again as soon as you have reception." Nothing about error 500, and no blame.
+
+**No connection.** Show the last known state *with the time*. An old plan with a time is useful. An old plan without a time is dangerous.
+
+**Success.** Say what has changed. "Swapped" is good. "Ben takes over Saturday. You are off." is better.
+
+## Edge cases
+
+An **edge case** is a situation that is rare or extreme, but possible. You find them by asking about five things:
+
+- **Amount.** None, one, a thousand?
+- **Length.** "Li" and "Maria Magdalena Oberhuber-Strasser"?
+- **Time.** At midnight, on February 29, when the clocks change, in another country?
+- **Order.** Back button, two windows, two people changing the same thing?
+- **Person.** Shared phone, different alphabet, large type, one hand?
+
+## Not all cases are equally important
+
+If you handle everything, you will never finish. Sort them by two questions: how often does it happen, and **how bad is it when it does?**
+
+<Quad caption="Rare does not mean unimportant. It depends on the damage." x={["Rare", "Frequent"]} y={["Serious", "Harmless"]} cells={[["Prevent it", "Wrong medicine, wrong amount, alert sent by mistake"], ["Solve it first", "No reception in the basement, double swap"], ["Accept it", "A name with 60 letters is cut off"], ["Make it pleasant", "Empty list, short loading time"]]} hot={0} />
+
+The upper left field is the reason why this lesson exists. A rare and serious mistake will hardly ever show up in a test with five people. You have to think of it.
+
+## Preventing serious mistakes
+
+A dialog with "Are you sure?" protects less than one thinks. Whoever sees it every day presses "Yes" without reading. Better protection:
+
+1. **Make it impossible.** Three shifts at the same time cannot be saved.
+2. **Make it look different.** Practice and reality must not look the same.
+3. **Say exactly what will happen.** "Send to 1.4 million people" instead of "OK".
+4. **Make it reversible.** "Swapped. Undo" for ten seconds is often better than any question beforehand.
+5. **Prepare the correction.** If it can go wrong, the way back must be ready *before* it does.
+
+## When not to cover a case
+
+If a case is rare and harmless, write it down and leave it. "We know that the name gets cut off" is a decision. A special solution for three people has to be maintained forever.
+
+And do not explain a state that you could avoid. The best error message is the field that accepts every way of writing a phone number.

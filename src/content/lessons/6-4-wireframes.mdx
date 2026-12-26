@@ -1,0 +1,212 @@
+---
+id: "6.4"
+title: Wireframes
+module: 6
+order: 4
+minutes: 36
+topics:
+  - wireframing
+summary: Decide what belongs on a screen, and in which order, before colors and fonts join the conversation.
+objectives:
+  - Arrange a screen by what people need first
+  - Choose between a breadboard, a sketch and a wireframe
+  - Show a wireframe so that you get the right feedback
+situation: |-
+  You are presenting the new detail page of a repair service for bicycles. It is the first draft, and you want to know if the order is right: price first or date first?
+
+  You used the real blue of the company because you had it at hand. The photo comes from the website. The page looks almost finished.
+
+  The first comment is about the blue. The second one is about the man in the photo. ("He left in March.") Somebody asks if the button could be rounder. After twenty-five minutes, there are nineteen comments, and none of them is about the order.
+
+  On the way out, the workshop manager says: "By the way, customers never ask about the price first. They ask if we have a replacement bike."
+
+  There is no replacement bike anywhere on the page.
+firstTry:
+  component: Decide
+  title: What does the customer need first?
+  intro: A bicycle with a broken chain, a person who needs it every day to get to work. What is at the top of the page?
+  data:
+    scenes:
+      - id: a
+        text: You have the sentence of the workshop manager in your ear.
+        choices:
+          - text: A large picture of the workshop, for trust.
+            verdict: weak
+            feedback: The person has a broken chain and a bus to catch. Trust comes from an answer and not from a photo.
+          - text: '"Ready on Thursday. Until then, a replacement bike for 5 euros a day."'
+            verdict: strong
+            feedback: "Two answers to the question behind the question: how do I get to work? The price for the repair can follow right below."
+          - text: The price, in large type.
+            verdict: partial
+            feedback: Important, but not the first question. The manager hears it every day. Ask him what the second and third questions are.
+          - text: A description of all services.
+            verdict: weak
+            feedback: A list for everyone is no answer for anyone. The person knows that their chain is broken.
+    debrief: You have just made a wireframe decision, without drawing. What comes first, what follows, what is left out? The boxes come later.
+case:
+  company: Basecamp draws with words
+  story: |-
+    Basecamp makes software for projects. In the book Shape Up, Ryan Singer describes how the team thinks through a new function: without a picture of a screen.
+
+    His example is an invoicing tool that should get automatic payment. He writes the word "Invoice" and underlines it. Below it is a new button, "Turn on Autopay". An arrow leads to the next place, "Set up Autopay".
+
+    After three words and two arrows the first question appears. If someone turns it on, does it also pay the invoice that is open right now? Then the second one: how does the customer turn it off again, if they do not even have an account?
+  question: Would these questions have come up if he had begun with a carefully drawn screen?
+  takeaway: |-
+    Probably later. A drawn screen asks "does this look good?". Words and arrows ask "and then what?". Questions about the logic are cheap as long as there is no picture that somebody likes.
+
+    Also notice how the team solved the second question: not with accounts and passwords, but by letting the company that sends the invoice turn it off for its customer. This is a solution that you only find if you are allowed to change the whole path. With a finished screen, you would have added a login.
+  caveat: The book describes the team's own method, with an example made for teaching. It is a convincing description, not a comparison with other ways of working.
+  sources:
+    - title: Find the Elements, Shape Up by Ryan Singer
+      url: https://basecamp.com/shapeup/1.3-chapter-04
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: Arrange a screen by priority
+    intro: The appointment page of a fictional clinic. All the blocks are there. The order comes from the old system.
+    data:
+      variant: blocks
+      brief: Someone opens this page on the bus, 40 minutes before the appointment. Arrange the blocks by what this person needs first. Leave out what does not belong here.
+      debrief: There is more than one good order. What matters is that the time and place come before everything else, and that whoever is late quickly finds a way out. If you left out a block, where does it live now? "Nowhere" can be an answer too.
+projectStep:
+  prompt: |-
+    Make wireframes for three screens from your main flow. First the ranking, then the boxes on paper or in a tool you like.
+
+    Here you describe each screen from top to bottom, with the real words. If you link a file, write the description anyway. It is also what people will read in your portfolio if the link breaks.
+  artifact:
+    type: wireframes
+    title: Wireframes
+  buildsOn:
+    - "6.3"
+  fields:
+    - id: screen-1-question-of-the-per
+      label: "Screen 1: question of the person, then the content from top to bottom"
+      rows: 4
+    - id: screen-2
+      label: Screen 2
+      rows: 4
+    - id: screen-3
+      label: Screen 3
+      rows: 4
+    - id: what-i-moved-down-or-left-ou
+      label: What I moved down or left out, and why
+      rows: 3
+    - id: extreme-content
+      label: Extreme content
+      hint: What happens with the longest name, with nothing, with a great deal?
+      rows: 3
+  rubric:
+    - Does each screen begin with the question that the person has?
+    - Are the words real?
+    - Is it clear for each screen what the most important action is?
+    - Did you try out at least one extreme case?
+  example: |-
+    **1. "Tonight" (Leftovers). Question: what can I cook in five minutes of thinking?**
+    Title: "What has to go?" · Field 1: "Cauliflower" · Field 2: "Chickpeas" · Field 3, empty: "One more? Not necessary" · Large button: "Show me one dish" · Small: "Take a photo instead"
+
+    **2. One dish. Question: does that work with what I have?**
+    "Pan with cauliflower and chickpeas, 20 minutes" · "You have: cauliflower, chickpeas" · "Do you also have an onion?" Yes / No, then without · Steps, three lines · Button: "I'll cook this" · Small: "Something different"
+
+    **3. Done. Question: anything else?**
+    "The cauliflower is used up." · "Half a can of chickpeas left: tomorrow in a salad, or freeze it." · Button: "Remember this" · Nothing else.
+
+    **Left out.** Photo of the dish on screen 2. It looked good and pushed the question about the onion off the screen.
+
+    **Extreme.** Only one thing entered: we show three basic recipes. Nine things: the first three count, the rest remain in the list. "Romanesco broccoli" fits into the field on two lines.
+  exampleWhy: Every screen starts with a question. The words could go straight into the product. The photo was left out for a reason that you can see on the screen.
+fieldTask:
+  prompt: Take a screen that you use every day. Write down its contents as a list from top to bottom. Then rank it by how often you need each thing. How far apart are the two lists?
+  minutes: 10
+videos:
+  - id: I2N7Vl6IOVc
+    title: What are Wireframes? (4 min. video) - Balsamiq Wireframing Academy
+    channel: Balsamiq
+    minutes: 4.3
+    why: What wireframes are and why they are rough on purpose.
+    watchFor: What reason do they give for keeping them rough?
+    checkedOn: 2026-12-26
+  - id: miVcrftnhzM
+    title: Prototypes vs Wireframes in UX Projects
+    channel: NNgroup
+    minutes: 2.6
+    why: The difference between wireframes and prototypes.
+    watchFor: Which question can only a prototype answer?
+    checkedOn: 2026-12-26
+readings:
+  - title: Find the elements
+    url: https://basecamp.com/shapeup/1.3-chapter-04
+    publisher: Shape Up, Basecamp
+    why: The source of the case. Short, with drawings of breadboards.
+    checkedOn: 2026-12-26
+  - title: How to draw a wireframe, even if you cannot draw
+    url: https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/
+    publisher: Nielsen Norman Group
+    why: Takes away your fear of the pen and shows the basic shapes.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: In a review everyone talks about the color, but you want to discuss the order. What do you do differently next time?
+    a: Show it rougher, without color or pictures, and say beforehand what it is about and what question you have.
+  - q: You open an empty page for a new screen. What comes before the first box?
+    a: The question of the person, then a list of everything that answers it, ranked.
+  - q: Why real words instead of placeholder text?
+    a: "They reveal problems: too long, unclear, or no content at all. Placeholder text always fits."
+  - q: You only want to know if a function holds together logically. Wireframe or breadboard?
+    a: "Breadboard: places, actions, arrows. It takes minutes and shows gaps in the logic."
+  - q: Why start with the narrow screen?
+    a: One column forces you to decide what comes first. On a wide screen you can avoid the decision.
+---
+
+A **wireframe** is a drawing of a screen without decoration: boxes, words, order. It answers three questions: **What is on it? What is most important? What can you do?**
+
+It does not answer what it looks like. That is on purpose. As long as colors and pictures are missing, nobody can discuss them.
+
+## First the list, then the boxes
+
+The most common mistake is to start drawing right away. Then the screen fills up with what one usually puts there: header, picture, three columns.
+
+Start with a list instead:
+
+1. **What question does the person bring with them?** From your research.
+2. **What do they need in order to answer it?** Write everything down.
+3. **Rank it.** Only one thing can be first.
+4. **Delete the lower third,** or move it to another screen.
+5. **Now draw,** from top to bottom, with a phone in mind.
+
+<Pair caption="The same page of the bike workshop. Left arranged by habit, right by the customer's questions." weak="By habit" strong="By question" a={["Logo and picture", "Welcome text", "All services", "Price list as a PDF", "Contact"]} b={["Ready on Thursday", "Replacement bike, 5 euros a day", "Chain: 35 to 50 euros", "Drop it off: today until 18:00", "Questions? Call us"]} />
+
+Starting with the phone is useful because it only has one column. You *have to* decide what comes first. On a large screen you can avoid the decision by putting things side by side.
+
+## Three levels of roughness
+
+<Table caption="The rougher the drawing, the bigger the questions it brings." head={["Tool", "Shows", "Answers"]} rows={[["Breadboard: only words and arrows", "Places, what you can do there, where it leads", "Does the idea hold together?"], ["Sketch with a thick pen", "Rough arrangement", "Which direction?"], ["Wireframe", "All elements with real words, in the right order", "Is everything there, and is the order right?"]]} />
+
+A **breadboard** consists of words. You write the name of a place, underline it, and below it write what you can do there. Then draw arrows. It takes two minutes and exposes gaps that a pretty picture would hide.
+
+## Use real words
+
+Meaningless Latin filler text is comfortable and dangerous. It always has the right length and never causes a problem. Real words show that the name of the street does not fit in, that nobody knows what the button should say, and that the third box has no content at all.
+
+A button is the best test. If you cannot write what it says in two or three words, you do not know yet what happens there.
+
+If you do not know the text yet, write what it has to achieve: "One sentence: why Thursday?"
+
+Also try extreme content. The shortest name and the longest one. No results and four hundred.
+
+## Showing it, so that you get what you need
+
+Say three things before you turn the picture around:
+
+- **What it is.** "This is about order and content. Colors come later."
+- **What you want to know.** "Is anything missing that customers ask for?"
+- **Who the person on this page is.** "Sabine, chain broken, has to go to work tomorrow."
+
+Then be silent. If a comment is about something that is not the subject, write it down and go back: "Good, I'll note that. What about the order?"
+
+## When not to use them
+
+If your team has a library of finished parts, you may be faster building directly with them. The gray in-between step then only costs time. But ask the wireframe questions all the same: what is first, what is left out?
+
+Do not test comprehension with gray boxes, either. People will be confused by the boxes. For this you need a prototype.
+
+And do not turn it into a work of art. A wireframe that took you three days is one that you will defend and not change.

@@ -1,0 +1,331 @@
+---
+id: "6.1"
+title: Organize information
+module: 6
+order: 1
+minutes: 39
+topics:
+  - information-architecture
+  - content-organization
+  - site-maps
+summary: Arrange content so that people find it, using their words and their groups and not those of your organization.
+objectives:
+  - Group content by what people want to do
+  - Run a small card sort and interpret disagreement
+  - Draw a site map that others can check
+  - Test a structure without a finished design
+situation: |-
+  Your city has a website with 2,400 pages. A woman writes to the mayor. She has a dead tree in front of her house, and a branch has already fallen on the pavement. She looked for twenty minutes for someone she could tell.
+
+  You try it yourself. The menu says: Department I, Department II, Department III, Public Enterprises, Politics, Service. Under "Service" there are 140 forms in alphabetical order. Trees are not among them.
+
+  A colleague at the town hall helps you. "Oh, that's simple. Street trees are with the civil engineering department. Park trees are with green spaces. And if the branch is already on the ground, it's waste."
+
+  Everything is in the right place. You only have to know the organization chart. How do you arrange it for the woman?
+firstTry:
+  component: Sort
+  title: Where would you look?
+  intro: Six things from the city website. Put them where the woman and her neighbors would look for them.
+  data:
+    groups:
+      - id: report
+        label: Report a problem
+      - id: apply
+        label: Apply for something
+      - id: find
+        label: Look something up
+    cards:
+      - id: tree
+        text: A branch is hanging over the pavement
+        answer:
+          - report
+        why: Nobody wants "Civil Engineering". They want to tell somebody.
+      - id: light
+        text: Street light is broken
+        answer:
+          - report
+        why: A different department, but the same intention for the resident.
+      - id: pass
+        text: New passport
+        answer:
+          - apply
+        why: A clear task with a result.
+      - id: dog
+        text: Register a dog
+        answer:
+          - apply
+          - report
+        why: Both are understandable. The word "register" sounds a little like reporting. When people disagree, you can offer it in two places.
+      - id: bins
+        text: When will the paper bin be collected?
+        answer:
+          - find
+        why: Many want to know this every two weeks. It belongs right at the top.
+      - id: pool
+        text: Opening hours of the pool
+        answer:
+          - find
+        why: Nobody asks which company runs the pool.
+    debrief: You have just thrown three departments together. For the residents this is right. The city still knows who is responsible. It just does not have to show it.
+case:
+  company: GOV.UK turns more than 300 websites into one
+  story: |-
+    In 2010 nearly every British authority had its own website. If you searched for "climate change uk", you got around 16 different government sites. To find an answer, you had to know who was responsible for it.
+
+    The Government Digital Service moved them all to one site, GOV.UK. By December 2014, 312 organizations had moved, and 685 domains and subdomains had been closed.
+
+    They did not simply copy the old pages. Each piece of content had to answer a user need. Duplicates were removed and archived, more than 2,600 needs were checked against data, and more than 1,200 people were trained to write in plain English.
+  question: Why was training people in writing part of a project about structure?
+  takeaway: |-
+    Because the structure is only as good as what goes into it. If 312 organizations go on writing as before, the new site will be the old chaos at one address. The real change was the question "what need does this answer?" and not the menu.
+
+    The second thing to remember is unglamorous: 1.8 million redirects were set up so that old links would lead somewhere. If you move a house, take care of the people who still have the old address.
+  caveat: The numbers come from the team itself, on the day of its success. They describe the work done. Whether people find things faster is claimed, but the article gives no measurement.
+  sources:
+    - title: 300+ websites to just 1 in 15 months, Inside GOV.UK
+      url: https://insidegovuk.blog.gov.uk/2014/12/19/300-websites-to-just-1-in-15-months/
+      checkedOn: 2026-12-26
+    - title: Finishing what we started, Government Digital Service
+      url: https://gds.blog.gov.uk/2014/12/19/finishing-what-we-started-transition-to-gov-uk/
+      checkedOn: 2026-12-26
+practice:
+  - component: Sort
+    title: A card sort that has no single answer
+    intro: Twelve things from a fictional tool library, where people borrow drills and ladders. Group them as you think fit. Then compare with two other structures.
+    data:
+      mode: open
+      groups:
+        - id: g1
+          label: Group 1
+          hint: "Give each group a meaning in your head: what would its name be?"
+        - id: g2
+          label: Group 2
+          hint: By task, topic or moment?
+        - id: g3
+          label: Group 3
+          hint: Would a stranger guess what is in it?
+        - id: g4
+          label: Group 4
+          hint: Leave it empty if you do not need it
+      cards:
+        - id: c1
+          text: Drill
+        - id: c2
+          text: Is the ladder free on Saturday?
+        - id: c3
+          text: Extend my loan
+        - id: c4
+          text: The drill has a broken cable
+        - id: c5
+          text: How do I hang a heavy shelf?
+        - id: c6
+          text: Membership fee
+        - id: c7
+          text: Opening hours
+        - id: c8
+          text: Repair café on Thursday
+        - id: c9
+          text: Donate old tools
+        - id: c10
+          text: What have I borrowed?
+        - id: c11
+          text: Tent and camping stove
+        - id: c12
+          text: Deposit back
+      compare:
+        - name: By moment
+          note: Follows the visit. Very clear for members, who come every few weeks. Newcomers have to understand first that they are "before".
+          groups:
+            - label: Find and reserve
+              cards:
+                - c1
+                - c2
+                - c11
+            - label: My loans
+              cards:
+                - c3
+                - c4
+                - c10
+                - c12
+            - label: Learn and join in
+              cards:
+                - c5
+                - c8
+                - c9
+            - label: About the library
+              cards:
+                - c6
+                - c7
+        - name: By project
+          note: 'Starts from what people want to achieve: "hang a shelf" leads to the drill, wall plugs and instructions. Attractive for beginners. But whoever only wants the ladder has to guess which project it belongs to.'
+          groups:
+            - label: Build and repair
+              cards:
+                - c1
+                - c2
+                - c5
+                - c8
+            - label: Go outside
+              cards:
+                - c11
+            - label: My account
+              cards:
+                - c3
+                - c4
+                - c6
+                - c10
+                - c12
+            - label: Visit us
+              cards:
+                - c7
+                - c9
+      debrief: |-
+        Both structures work, for different people. Look at three cards. "The drill has a broken cable" is urgent and often lands in some leftover group. "Deposit back" belongs to money for the library and to returning for the member. And did you have a group for "everything else"? That is a sign that the principle does not fit.
+
+        You can only decide with the research: do more people come with a project in mind or with a tool? If both, the search or the home page can offer the second way in.
+projectStep:
+  prompt: |-
+    Draw the site map for your project. List everything your product has to contain for the first release, plus what already exists. Group it, name the groups in the words of your interview partners, and check it with two people.
+
+    Write it as an indented list. One line is one page or one screen.
+  artifact:
+    type: sitemap
+    title: Site map
+  buildsOn:
+    - "3.5"
+    - "5.4"
+  fields:
+    - id: site-map
+      label: Site map
+      hint: One line per screen, indented. Mark new ones with a star.
+      rows: 10
+    - id: the-principle-behind-it
+      label: The principle behind it
+      hint: By task, topic, moment …? Why?
+      rows: 2
+    - id: words-from-the-interviews-th
+      label: Words from the interviews that I used
+      rows: 2
+    - id: two-tasks-that-i-tested-with
+      label: Two tasks that I tested with someone
+      hint: Where did they look first?
+      rows: 4
+    - id: what-i-leave-out-or-delete
+      label: What I leave out or delete
+      rows: 2
+  rubric:
+    - Is there one principle for each level?
+    - Are the names understandable without the product?
+    - Did you try out at least two tasks with a real person?
+    - Did something get thrown out?
+  example: |-
+    **Site map (Clinic Queue).**
+    Home: "What do you want to do?"
+      Book an appointment
+        What is it about? (in everyday words) *
+        Choose a time
+        For me / for someone else *
+        Confirmation
+      Change or cancel my appointment *
+        Enter code from the letter
+      How long is the wait today? *
+      Contact and directions
+
+    **Principle.** By task. Nobody comes to look around.
+
+    **Words.** "Cancel" and not "Manage appointments" (Walter). "For my father" (Leyla).
+
+    **Tested.** "You can't come on Tuesday." Hanne's neighbor went to "Change or cancel" right away. "You want to know if it is worth leaving now." One person went to "Contact" first. I will put the waiting time on the home page as well.
+
+    **Out.** The list of departments with their Latin names. It stays on the page for doctors.
+  exampleWhy: Four entries at the top, each of them starting with an intention. The second test showed a wrong expectation, and it has consequences. "For someone else" comes from the insight that people book for each other.
+fieldTask:
+  prompt: 'Look for something on the website of your town or a large shop: "The lid of my bin is broken." Write down each click and what you expected. At which word did you go wrong?'
+  minutes: 15
+videos:
+  - id: v39z0JPeIc8
+    title: "Information Architecture: 3 Key Models"
+    channel: NNgroup
+    minutes: 2.9
+    why: Three basic models for structuring information.
+    watchFor: Which model fits your project best?
+    checkedOn: 2026-12-26
+  - id: P0WDO76300Q
+    title: Tree Testing to Evaluate Information Architecture Categories
+    channel: NNgroup
+    minutes: 3.1
+    why: How a tree test works and what you learn from it.
+    watchFor: What do people see in the test, and what do they not see?
+    checkedOn: 2026-12-26
+readings:
+  - title: The difference between information architecture and navigation
+    url: https://www.nngroup.com/articles/ia-vs-navigation/
+    publisher: Nielsen Norman Group
+    why: Clears up the most frequent mix-up.
+    checkedOn: 2026-12-26
+  - title: "Card sorting: uncover mental models"
+    url: https://www.nngroup.com/articles/card-sorting-definition/
+    publisher: Nielsen Norman Group
+    why: How to prepare, run and evaluate a sort.
+    checkedOn: 2026-12-26
+  - title: Tree testing
+    url: https://www.nngroup.com/articles/tree-testing/
+    publisher: Nielsen Norman Group
+    why: How to write tasks that do not give away the answer.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A website is arranged by department. Residents find nothing. What do you change first?
+    a: "The principle: group by what people want to do. Who is responsible stays in the background."
+  - q: In a card sort, half put "Register a dog" in one group and half in another. What do you do?
+    a: Look for a clearer name, or make it reachable in both places. Disagreement is a result.
+  - q: You want to know which words people use for your groups. Open or closed card sort?
+    a: Open. They form and name the groups themselves. A closed sort checks groups you already have.
+  - q: How do you test a structure before there is a design?
+    a: "With a tree test: only the names, a real task, and you watch where people go first and where they turn back."
+  - q: There are 1,800 old pages. What comes before sorting?
+    a: Ask what need each page answers, and delete or archive what answers none. Set up redirects for old links.
+---
+
+**Information architecture** is the way content is arranged, named and connected. Users do not see it directly. They notice it only as "it was where I expected it" or "I gave up".
+
+It is not the same as the menu. The architecture is the order of the whole house. The menu, in the next lesson, is the signs in the hallway.
+
+## Three decisions
+
+**1. How do we group?** For **organizing content** there are a few basic principles. Choose one for each level and stick to it.
+
+<Table caption="Five ways to arrange the same 200 recipes. Each one is good for a different question." head={["By", "Good when", "Example"]} rows={[["Task", "People come to get something done", "Use up leftovers, cook for guests"], ["Topic", "They want to look around", "Soups, bread, fish"], ["Audience", "The groups really need different things", "Beginners, professional kitchens"], ["Time or order", "Events, steps, news", "Season, latest first"], ["Alphabet", "They know the exact name", "Aioli to zucchini"]]} />
+
+Be careful with audiences. "For citizens / for companies" sounds tidy. But where does a self-employed baker look?
+
+**2. What do we call it?** A label is a promise. "Service", "Solutions" and "More" promise nothing. Use the words that you heard in the interviews. If two categories need an explanation, they are not different enough.
+
+**3. How deep?** Many choices on a level mean a lot of reading. Few choices with many levels mean a lot of guessing. If the names are clear, people do not mind one more click. What they mind is having to guess three times in a row.
+
+## Card sort: how do others group?
+
+In a **card sort** you write 30 to 50 things on cards and ask people to group them in a way that makes sense to them. In an **open** sort they name the groups themselves. This shows you their words. In a **closed** one you give the groups. This shows you whether yours work.
+
+About fifteen people are enough to see patterns. Listen while they sort. "I'd put this here, but really I'd look for it over there" is worth more than the table at the end.
+
+People will disagree. This is not a mistake but a result. Where nearly all agree, the matter is settled. Where they split, you need a better name, or the same thing has to be found in two places.
+
+## Site map: drawing the structure
+
+A **site map** shows all pages and what hangs below what. It is a working drawing, not decoration.
+
+<Fig caption="Part of the site map for the city. The marked page can be reached in two ways, because people looked for it in two places.">
+<svg viewBox="0 0 560 230" role="img" aria-label="Site map. Home leads to Report a problem, Apply, Look up. Report a problem leads to street and trees, lighting. Apply leads to passport and dog. A dashed line connects Report a problem with dog."><g class="f-line"><path d="M280 42 V62 M95 62 H465 M95 62 V78 M280 62 V78 M465 62 V78 M95 114 V134 M50 134 H145 M50 134 V150 M145 134 V150 M280 114 V134 M235 134 H330 M235 134 V150 M330 134 V150 M465 114 V150"/><path d="M182 104 L300 150" stroke-dasharray="5 4"/></g><g class="f-fill"><rect x="225" y="10" width="110" height="32"/><rect x="10" y="78" width="172" height="36"/><rect x="215" y="78" width="130" height="36"/><rect x="400" y="78" width="130" height="36"/><rect x="6" y="150" width="88" height="44"/><rect x="101" y="150" width="88" height="44"/><rect x="196" y="150" width="82" height="44"/><rect x="415" y="150" width="100" height="44"/></g><rect x="288" y="150" width="88" height="44" class="f-hot"/><text x="260" y="31">Home</text><text x="24" y="101">Report a problem</text><text x="258" y="101">Apply</text><text x="438" y="101">Look up</text><text x="16" y="177">Trees</text><text x="111" y="177">Lights</text><text x="206" y="177">Passport</text><text x="298" y="177" class="f-on">Dog</text><text x="425" y="177">Bin dates</text><text x="10" y="220" class="f-soft">Below each page, note: who maintains it?</text></svg>
+</Fig>
+
+Mark what is missing, what exists twice and what nobody maintains. A page without an owner will soon be wrong.
+
+## Tree test: does it work?
+
+A **tree test** is a search without a design. People see only the bare list of names and get a task: "A branch has fallen in front of your house. Where do you go?" You see where they go first and where they turn around. An afternoon with paper cards is enough. If they fail here, no design will save it later.
+
+## When not to rebuild everything
+
+A new structure breaks links, habits and bookmarks. If people only fail at two things, rename these two things.
+
+Do not do it for ten pages, either. And do not sort your way out of a different problem: with 2,400 pages, the honest answer is often to delete 1,500 of them.

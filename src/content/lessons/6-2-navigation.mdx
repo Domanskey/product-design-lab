@@ -1,0 +1,208 @@
+---
+id: "6.2"
+title: Navigation
+module: 6
+order: 2
+minutes: 36
+topics:
+  - navigation
+summary: "Build navigation that answers three questions: where am I, what is here, and how do I get back?"
+objectives:
+  - Choose what belongs in the main navigation
+  - Decide when hiding a menu is acceptable
+  - Fix a menu so that three real tasks succeed
+  - Spot labels that make people guess
+situation: |-
+  Your team is redesigning the website of a music school. It looks lovely: a large picture of a girl with a cello and three thin lines at the top right.
+
+  "So clean," says the headmistress.
+
+  You ask Mrs. Amini, whose son wants to learn drums, to find out what a lesson costs. She looks at the cello. She scrolls down. More pictures. She scrolls up again. "Is there something else?" she asks. Fifteen seconds go by. She taps on the logo. Nothing happens. She goes back to the search engine.
+
+  The three lines were in view the whole time. The price list was behind them, under "Offers", then "Info", then "Downloads".
+
+  "But everybody knows those three lines," says the headmistress. Do they?
+firstTry:
+  component: Decide
+  title: Three lines
+  intro: The page is to be opened mostly on phones, but a third of the visitors use a computer. The school has six areas. What do you suggest?
+  data:
+    scenes:
+      - id: a
+        text: The headmistress would like to keep the picture as large as possible.
+        choices:
+          - text: Keep the three lines and explain them with a small animation.
+            verdict: weak
+            feedback: If a menu needs instructions, it has cost you more than a line of text would have.
+          - text: Write the word "Menu" next to the three lines, on all devices.
+            verdict: partial
+            feedback: Better on the phone. The word helps. On the computer there is plenty of space, and the areas are still hidden.
+          - text: On the computer show all six areas. On the phone show the two most important ones, and the rest under "Menu".
+            verdict: strong
+            feedback: 'What people see, they use. On the computer there is no reason to hide anything. On the phone you choose: "Prices" and "Trial lesson" are what people come for.'
+          - text: Remove the menu and put everything on one long page.
+            verdict: weak
+            feedback: For four pieces of information this could work. With six areas people scroll and search without knowing whether it will ever come.
+    debrief: Hiding saves space and costs attention. On a small screen this can be a good deal. On a big one hardly ever.
+case:
+  company: Nielsen Norman Group measures hidden menus
+  story: |-
+    Designers had been arguing for years whether you may hide a menu behind three lines. In 2016 the researchers of Nielsen Norman Group tested it, together with a company for remote tests. 179 people did tasks on six real websites, on phones and computers.
+
+    On the computer, people used the hidden navigation in 27 percent of the cases. If it was visible, it was 48 percent. If one part was visible and one part hidden, it was 50 percent.
+
+    On the phone, too, they used hidden menus less often than partly visible ones: 57 against 86 percent. With hidden menus, people took longer and found the tasks harder.
+  question: On the phone, more than half did use the hidden menu. Why more than on the computer? And what does this say about "everybody knows those three lines"?
+  takeaway: |-
+    On the phone people have learned that a menu is hidden there, and less of the page is visible at a time. So they look for it sooner. On a large screen, they see so much content that they do not even suspect a menu.
+
+    So the sentence is half right. Many people know the icon. But knowing it and thinking of it at the right moment are different things. If something is not visible, it does not occur to you. That is why the mixed form is so strong: two or three visible entries also tell people that there is a menu.
+  caveat: The study is from 2016, and habits change. The sites also differed in more than their menus. The direction was the same on all devices, but do not treat the exact percentages as laws.
+  sources:
+    - title: Hamburger Menus and Hidden Navigation Hurt UX Metrics, Nielsen Norman Group
+      url: https://www.nngroup.com/articles/hamburger-menus/
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: Repair the menu
+    intro: The menu of a fictional clinic was built from the organization chart. Three people have to find something. Rename, move and remove until all three succeed.
+    data:
+      variant: menu
+      brief: Change the names and the order. After each change, the three tasks are tried out again. Pay attention to the words that each person has in mind.
+      debrief: "The biggest gains usually come from the names and not from the order. If you had to choose between two people, remember lesson 6.1: the same page can be reached in two ways. In a real project you would now test your version with people who have not seen it."
+projectStep:
+  prompt: |-
+    Turn your site map into navigation. Decide what is always visible, what is hidden, and how people see where they are.
+
+    Test it with a page from deep inside: could someone who lands there answer all three questions?
+  artifact:
+    type: navigation
+    title: Navigation
+  buildsOn:
+    - "6.1"
+  fields:
+    - id: always-visible
+      label: Always visible
+      hint: Names in the right order
+      rows: 4
+    - id: under-menu-or-more-and-why
+      label: Under "Menu" or "More", and why
+      rows: 3
+    - id: how-people-see-where-they-ar
+      label: How people see where they are
+      hint: On a page deep inside
+      rows: 2
+    - id: a-word-i-discarded
+      label: A word I discarded
+      hint: And the better one. Who used it?
+      rows: 2
+    - id: what-i-did-not-give-a-place
+      label: What I did not give a place to
+      hint: Who will complain, and what do I tell them?
+      rows: 3
+  rubric:
+    - Do the visible entries serve the most frequent tasks?
+    - Could you confuse two of the names?
+    - Is the current place marked by more than color?
+    - Did you say no to at least one entry?
+  example: |-
+    **Always visible (Leftovers).** "Tonight", "What we have", "Household". Three entries at the bottom.
+
+    **Under "More".** Settings, help, diet. You need them once at the beginning and then almost never.
+
+    **Where am I.** The entry is bold, has a line above it and the same word is the title of the screen. From a dish, an arrow leads back to "Tonight".
+
+    **Discarded.** "Inventory". Nobody says that. Marta: "I look at what we have."
+
+    **No place.** The scanner. Marek will ask. It is inside "What we have", at the place where you add something. People look for the food, not for the technology.
+  exampleWhy: "\"Tonight\" is first, because the decision at six o'clock is the core of the problem statement. The three names cannot be confused. The scanner was not deleted, but placed where it is needed."
+fieldTask:
+  prompt: "Open a website from a search result, not from its home page. Without scrolling: where are you, what else is there, and how do you get to the top level? Note which question remains open."
+  minutes: 10
+videos:
+  - id: rdeoPuPzONg
+    title: Hamburger Menus Hurt UX Metrics (Kara Pernice)
+    channel: NNgroup
+    minutes: 6
+    why: Kara Pernice explains the study from the real case.
+    watchFor: In which situations does she consider a hidden menu acceptable?
+    checkedOn: 2026-12-26
+  - id: zJLQdMmYWFQ
+    title: How Many Items in a Navigation Menu?
+    channel: NNgroup
+    minutes: 2.9
+    why: Is there a perfect number of entries?
+    watchFor: What does she say is more important than the number?
+    checkedOn: 2026-12-26
+readings:
+  - title: "Menu design: 17 guidelines"
+    url: https://www.nngroup.com/articles/menu-design/
+    publisher: Nielsen Norman Group
+    why: A checklist to go through with your own menu.
+    checkedOn: 2026-12-26
+  - title: Hamburger menus and hidden navigation
+    url: https://www.nngroup.com/articles/hamburger-menus/
+    publisher: Nielsen Norman Group
+    why: The complete study with method and charts.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: On a large screen, six areas are hidden behind three lines. What do you suggest?
+    a: Show them all. There is enough space, and hidden entries are used much less often.
+  - q: Your phone app has eight areas. How do you build the navigation?
+    a: Three to five visible ones for the most frequent tasks, the rest under "More", with a word next to the icon.
+  - q: A visitor lands deep inside from a search engine. What must the page tell them?
+    a: Where they are, what else there is, and how they get up or on.
+  - q: Marketing wants "Summer campaign" in the main navigation. What do you answer?
+    a: The home page is better for that. The menu is for lasting tasks. Ask how many people come for it and how often.
+  - q: A test person hesitates between "Courses" and "Classes". What does that mean?
+    a: 'The names are too similar. Combine them, or name the difference: "For children", "For adults".'
+---
+
+**Navigation** is the visible part of the structure. It has to answer three questions at any moment:
+
+1. **Where am I?** The current place is marked, and not only by color.
+2. **What is here?** The names tell me what I will find.
+3. **How do I get back, or on?** Without the browser's back button and without panic.
+
+People rarely arrive on the home page. They come from a search engine or a link and land right in the middle. So each page has to answer these three questions on its own.
+
+## The kinds, and what they are for
+
+<Table caption="You do not need all of them. Most products need the first two, and a search from a certain size on." head={["Kind", "Answers", "Good for"]} rows={[["Main navigation", "What is there?", "3 to 7 areas that people come for"], ["Local navigation", "What else belongs to this area?", "Pages on the same level"], ["Breadcrumbs", "Where am I in the whole?", "Deep structures, shops, authorities"], ["Links in the text", "What comes next?", "The next step, just when it is needed"], ["Search", "Where is exactly this?", "People who know the name"], ["Footer", "Where are the rest?", "Imprint, press, jobs"]]} />
+
+Navigation is not a list of everything you have. It is a choice. Start from the most frequent tasks from the research and give them the best places. The first and the last position are noticed most.
+
+## Words that carry weight
+
+The name of an area is the only thing people have to go on. They look for words that resemble their goal and follow the best trail. Four rules:
+
+- **Specific, not clever.** "Prices", not "Our offer".
+- **Different from each other.** "Courses", "Lessons" and "Classes" side by side make people guess.
+- **The important word first.** "Prices and enrollment", not "Information about our prices".
+- **The user's word.** In the interviews nobody said "tuition fee schedule".
+
+## Hidden or visible?
+
+<Pair caption="The same six areas. On the left the visitor has to suspect that there is something. On the right she can see it." weak="Everything hidden" strong="The most important visible" a={["A small icon", "All six areas behind it", "Good for the picture"]} b={["Prices, Trial lesson, Teachers, Contact", "The rest under the word 'Menu'", "Good for Mrs. Amini"]} />
+
+On phones, a bar with three to five entries at the bottom is a proven solution for apps: visible, within reach of the thumb, always the same. If you have more areas, put the rarest under "More".
+
+A hidden menu is acceptable if people come mainly for the content, such as reading an article, and the next step is on the page itself. Even then: write "Menu" next to the icon.
+
+## Checking it
+
+Three questions that you can ask anyone in the café:
+
+1. Show any page deep inside. "Where are you right now? How can you tell?"
+2. Show only the menu. "Where would you click to find out what drums cost?"
+3. Cover the page. "Which three things can you do here?"
+
+If somebody hesitates, do not explain it. Write down the word on which they hesitated. Three people are enough to find the worst one. Then change that word and ask three others.
+
+Pay attention to the first click. Whoever starts in the right area usually arrives. Whoever starts in the wrong one searches there for a surprisingly long time, because they trust the sign more than their doubts.
+
+## When not to add an entry
+
+Every department wants its own place in the main navigation. If you give in, you will have twelve entries, and the six that people need get lost among them. Ask instead: "Which task does this serve, and how often does it come up?" For a campaign, use the home page. It is over in three weeks, and the menu stays.
+
+And be careful with new kinds of navigation. People spend most of their time on other sites, and they expect it to work there as it does here. A round menu that you have to turn is something you will remember. Mrs. Amini will not.

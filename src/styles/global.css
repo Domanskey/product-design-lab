@@ -64,7 +64,7 @@ input[type='range'] { width: 100%; accent-color: var(--link); min-height: 28px; 
 .prose h2 { margin-top: 1.6em; } .prose h3 { margin-top: 1.7em; } .prose h2 + *, .prose h3 + * { margin-top: 0.5em; }
 .fig { margin-block: var(--s6) !important; border-block: 1px solid var(--line); padding-block: var(--s5) var(--s4); }
 .fig figcaption { margin-top: var(--s4); font-size: var(--t-sm); color: var(--soft); max-width: 60ch; }
-.fig svg { display: block; width: 100%; max-width: 560px; min-width: 460px; height: auto; } .fig text { font-family: var(--font-ui); fill: var(--ink); font-size: 14px; }
+.fig svg { display: block; width: 100%; max-width: 560px; min-width: 460px; height: auto; } .fig text { font-family: var(--font-ui); fill: var(--ink); font-size: 14px; } .fig text.f-on { fill: var(--on-blade); }
 .f-line { stroke: var(--edge); fill: none; stroke-width: 1.5; } .f-main { stroke: var(--link); fill: none; stroke-width: 3; } .f-fill { fill: var(--tint); stroke: var(--link); stroke-width: 1.5; } .f-hot { fill: var(--blade); } .f-soft { fill: var(--soft) !important; } .f-hot-t { fill: var(--on-blade) !important; }
 .f-flow { display: flex; flex-wrap: wrap; gap: var(--s3) 26px; list-style: none; padding: 0; } .f-flow li { flex: 1 1 130px; border-top: 4px solid var(--link); background: var(--tint); padding: var(--s3); position: relative; margin: 0; font-size: var(--t-md); line-height: 1.4; }
 .f-flow li:not(:last-child)::after { content: '→'; position: absolute; right: -22px; top: 30%; color: var(--soft); } .f-flow b { display: block; font-family: var(--font-ui); }
