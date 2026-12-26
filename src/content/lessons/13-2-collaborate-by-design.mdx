@@ -1,0 +1,306 @@
+---
+id: "13.2"
+title: Collaborate by design
+module: 13
+order: 2
+minutes: 34
+topics:
+  - collaboration-by-design
+summary: "Plan cooperation like a design: who joins, when, and to decide what."
+objectives:
+  - Plan a workshop around a decision
+  - Choose who joins, and who does not
+  - Decide what is written and what is discussed live
+  - Lead a group so that quiet people are heard
+situation: |-
+  Invitation: "Kick-off new registration, 2 hours, 14 people". Agenda: "Exchange".
+
+  14:00. A round of introductions. 14:35, somebody is sharing their screen. "Can you see it?"
+
+  14:50. Two people are discussing a detail that only they understand. Eleven are answering emails. You can see it by their eyes.
+
+  15:20. "I think we should involve marketing," says someone. Marketing is sitting there and looks up.
+
+  15:58. "Great, that was very productive. Let's have a follow-up meeting."
+
+  You do the math on a piece of paper: 14 people, 2 hours. 28 hours. Almost a week's work of a person.
+
+  You write below it: *What was decided?* The page stays white. If someone gave you those 28 hours as a present, how would you spend them?
+firstTry:
+  component: Sort
+  title: Meeting or message?
+  intro: Eight reasons to invite people. For which ones do they have to be there at the same time?
+  data:
+    groups:
+      - id: live
+        label: Together, at the same time
+      - id: write
+        label: In writing, everybody when it suits them
+    cards:
+      - id: a
+        text: To report on progress
+        answer:
+          - write
+        why: Three sentences and a picture. Everyone reads it in one minute.
+      - id: b
+        text: Two teams are angry with each other
+        answer:
+          - live
+        why: Tone and faces are needed for that. In writing it usually gets worse.
+      - id: c
+        text: To collect ideas for a new problem
+        answer:
+          - write
+        why: Begin alone and in writing. Then come together to build on them.
+      - id: d
+        text: To choose between two directions that both have good reasons
+        answer:
+          - live
+        why: But only once everybody has read the reasons beforehand.
+      - id: e
+        text: To have a text checked for mistakes
+        answer:
+          - write
+        why: Comments directly in the text. Nobody needs to watch.
+      - id: f
+        text: To get to know each other at the start of a project
+        answer:
+          - live
+        why: Trust begins with people, not with documents.
+      - id: g
+        text: To ask when someone has time
+        answer:
+          - write
+        why: Please.
+      - id: h
+        text: To watch a test with a user together
+        answer:
+          - live
+        why: Seeing it together brings people closer than any report.
+    debrief: "The rule of thumb: inform in writing, understand and decide live. And whoever is invited should know what they are needed for."
+case:
+  company: "GitLab: one name for every decision"
+  story: |-
+    GitLab has worked without an office for years, and its employees are spread over many countries. How they work together is in a public handbook. One of the terms there is the DRI, the "directly responsible individual". The idea comes from Apple.
+
+    For every project there is one person with the last word. They must consult everyone whom it concerns and collect their knowledge. But after that they decide alone. According to the handbook they do not even owe anybody an explanation, so that discussions do not go on forever.
+
+    Much of the rest happens in writing: documents that are prepared before a meeting and continued afterwards, and drafts to which everybody can add comments when it suits them.
+  question: '"Does not owe an explanation." Does that sound like freedom to you, or like a danger?'
+  takeaway: |-
+    Both. The rule solves a real problem: in large groups decisions die because somebody always has another question. With one name, it goes on.
+
+    But you should still say *why*, even if you do not have to. Not in order to justify yourself, but because others can decide better next time if they know your reasons. So take over the first half of the rule, one name and an obligation to ask, and be more generous with the second half. It costs you three sentences.
+  caveat: This is what the handbook says, not an examination of how it works in daily life. GitLab is a software company with people who like to write and are used to it. In a hospital or a workshop, the form would have to be different.
+  sources:
+    - title: Directly Responsible Individuals, The GitLab Handbook
+      url: https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/
+      checkedOn: 2026-12-26
+    - title: How do you collaborate and whiteboard remotely?, The GitLab Handbook
+      url: https://handbook.gitlab.com/handbook/company/culture/all-remote/collaboration-and-whiteboarding/
+      checkedOn: 2026-12-26
+practice:
+  - component: Canvas
+    title: Who joins, when, to decide what?
+    intro: Fictional practice data. A swimming pool operator is getting an online booking system for swimming courses. Eight weeks, and you plan the cooperation.
+    data:
+      task: "Fill in the plan for the four phases. Not everybody everywhere. In each cell: who joins, in which form, and what is decided. Use the information about the people."
+      layout: matrix
+      evidence:
+        - id: p1
+          text: Olga, front desk. Knows every question from parents. Is only free before 9:00.
+        - id: p2
+          text: Sven, head of the swimming teachers. Does not like meetings. "Show me something, then I'll tell you what's wrong."
+        - id: p3
+          text: Ms. Behrens, managing director. Has the last word on money and dates. Tends to speak first.
+        - id: p4
+          text: Tariq and Lin, engineers. Work in a different city.
+        - id: p5
+          text: Data protection, an external office. Needs ten days to answer.
+        - id: p6
+          text: Parents. Three have offered to help, in the evenings by phone.
+      columns:
+        - id: who
+          label: Who joins
+        - id: how
+          label: In what form
+        - id: what
+          label: To decide what
+      rows:
+        - id: r1
+          label: "Week 1: Understand"
+          hint: Who knows the problem?
+        - id: r2
+          label: "Week 2 to 3: Ideas and direction"
+          hint: Who has to be able to support it?
+        - id: r3
+          label: "Week 4 to 6: Draft and build"
+          hint: What needs a lead time?
+        - id: r4
+          label: "Week 7 to 8: Test and start"
+          hint: Who notices first if something is wrong?
+      rubric:
+        - Is there a decision in each row, and not only a topic?
+        - Does somebody deliberately *not* join in each phase?
+        - Did you think of the ten days for data protection?
+        - Do the forms suit the people (Olga before 9:00, Sven, the other city)?
+        - Can people disagree with Ms. Behrens?
+      example:
+        - label: Week 1
+          notes:
+            - Olga, two parents, Tariq
+            - "Olga: 8:00 at the front desk, for an hour. Parents by phone, Tariq listens in"
+            - Which three questions does the booking have to answer?
+        - label: Week 2 to 3
+          notes:
+            - "Ms. Behrens, Olga, Sven, Lin. Not: data protection"
+            - 90 minutes at 8:00. First everyone draws alone, Ms. Behrens speaks last
+            - Which direction, out of two?
+        - label: Week 4 to 6
+          notes:
+            - Tariq, Lin, me. Sven for 10 minutes every Thursday at the edge of the pool
+            - Written questions, one shared document. Data protection gets one page in week 4, so that the answer comes in week 5 or 6
+            - What goes into version one? (Lin decides on the technology, I decide on the process)
+        - label: Week 7 to 8
+          notes:
+            - Three parents, Olga. Ms. Behrens only for the start
+            - Parents test by phone in the evening. Olga keeps a tally sheet
+            - Do we start with one course or with all? (Ms. Behrens decides)
+      exampleWhy: Nobody is there everywhere. Sven does not have to attend a meeting, but sees something finished each week, exactly as he wished. Data protection was started in week 4 because of the ten days, and not in week 7, when it would have been too late.
+projectStep:
+  prompt: |-
+    Plan the cooperation for the next step of your project. If you are working alone, plan it as if there were a team, with the people from lesson 13.1.
+
+    Then write the invitation to the most important meeting: a maximum of six lines.
+  artifact:
+    type: collaboration
+    title: Collaboration plan
+  buildsOn:
+    - "13.1"
+  fields:
+    - id: phases
+      label: Phases
+      hint: Who, form, decision
+      rows: 6
+    - id: who-does-not-join-and-what-t
+      label: Who does not join, and what they get instead
+      rows: 2
+    - id: the-invitation
+      label: The invitation
+      hint: Purpose, result, preparation, who decides
+      rows: 4
+    - id: the-schedule
+      label: The schedule
+      hint: "With minutes: alone, in pairs, together"
+      rows: 4
+    - id: where-decisions-are-recorded
+      label: Where decisions are recorded
+      rows: 1
+  rubric:
+    - Does every meeting have a result?
+    - Is there one person for each decision?
+    - Does the schedule begin with silence?
+    - Do the people who do not join also get something?
+  example: |-
+    **Phases (Paid).** *Week 1:* Ji-woo and Amara (freelancers), Elin (engineering). Two phone calls, Elin listens. Decides: which reminder first? *Week 2:* Noor, Viktor, Elin, me. 60 minutes. Decides: tone and the 10 seconds. *Week 4:* lawyer, in writing. Decides: which sentences are not allowed?
+
+    **Not there.** Marketing. Gets a picture and three sentences every Friday.
+
+    **Invitation.** "Wednesday, 10:00 to 11:00. Afterwards we will know which of the two tones we are building. Please read the two texts beforehand (3 minutes) and bring one sentence that you would never write to a client. Viktor decides. If you can't come, write me your sentence."
+
+    **Schedule.** 0 to 5 silent reading. 5 to 15 everybody changes the text alone. 15 to 25 in pairs. 25 to 45 together: differences. 45 to 55 Viktor decides, with reasons. 55 to 60 who does what.
+
+    **Recorded.** At the very top of the project page, with the date.
+  exampleWhy: '"Bring one sentence that you would never write" is preparation that is fun and brings useful material. Whoever cannot come can still take part.'
+fieldTask:
+  prompt: 'Look at your calendar for the coming week. Write one sentence for each meeting: "Afterwards there will be …". For which one can you think of nothing? Cancel it, or ask.'
+  minutes: 10
+videos:
+  - id: P7Ml7PvFGp4
+    title: "Collaborating with Product Partners: 3 Tips"
+    channel: NNgroup
+    minutes: 3.7
+    why: Three tips for working with product partners.
+    watchFor: Which one could you use before the project even begins?
+    checkedOn: 2026-12-26
+  - id: aIq6ff-Mrcw
+    title: Tips for Remote UX Design Collaboration
+    channel: NNgroup
+    minutes: 4.3
+    why: Tips for working together remotely.
+    watchFor: Which tip would also help teams who sit in the same room?
+    checkedOn: 2026-12-26
+readings:
+  - title: UX workshops vs. meetings
+    url: https://www.nngroup.com/articles/workshops-vs-meetings/
+    publisher: Nielsen Norman Group
+    why: What the difference is and when you need which.
+    checkedOn: 2026-12-26
+  - title: "DACI: a decision-making framework"
+    url: https://www.atlassian.com/team-playbook/plays/daci
+    publisher: Atlassian Team Playbook
+    why: A template for who decides, advises and is informed.
+    checkedOn: 2026-12-26
+  - title: Directly responsible individuals
+    url: https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/
+    publisher: The GitLab Handbook
+    why: The original text on the case. Short.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Which question do you answer before you invite people?
+    a: "What will exist afterwards that does not exist now? Without an answer: cancel it."
+  - q: Eight people, two are doing the talking. What do you change?
+    a: Alone, in pairs, together. Everyone writes first, then you talk.
+  - q: When should the boss speak?
+    a: Last. Otherwise the others adapt to it.
+  - q: What belongs in writing, and what live?
+    a: Inform in writing. Understand, resolve conflicts and decide live, after everybody has read the documents.
+  - q: What does a "directly responsible individual" do?
+    a: Asks everybody whom it concerns, and then decides. One name instead of a vote.
+---
+
+Cooperation seems to be something that happens by itself when you put nice people in a room. It does not. You can **design** it, with the same questions as a screen: for whom, for what purpose, which steps, what happens at the end?
+
+## Four questions before every invitation
+
+1. **What will exist afterwards that does not exist now?** A decision, a list, a sketch. "Exchange" is not an answer.
+2. **Who is needed for it?** Those who decide, those who know something that nobody else knows, and those who will have to live with it.
+3. **When is the best time?** Too early, and there is nothing to talk about. Too late, and it is only for show.
+4. **What do people have to know beforehand?** Give it to them two days earlier, on one page, or let everyone read silently for the first ten minutes.
+
+If you cannot answer the first question, cancel it. Nobody has ever been angry about that.
+
+## Who, when, for what?
+
+Different phases need different people. A simple plan prevents 14 from always coming:
+
+<Table caption="A plan for a registration page. The third column is the most important one." head={["When", "Who joins", "To decide"]} rows={[["Beginning", "Support, engineering, product", "Which problem are we solving?"], ["Ideas", "The same, plus someone from outside", "Which two directions do we pursue?"], ["Draft", "Legal, accessibility", "What must not happen?"], ["Before building", "Engineering, tester", "What comes into version one?"], ["After the launch", "Support, analytics", "What do we improve first?"]]} />
+
+Support is there at the beginning and at the end. They hear every day what does not work.
+
+## Leading a workshop
+
+Work in the rhythm **alone, in pairs, together**. Alone, everybody thinks. In pairs, the shy ones dare to speak. Together you choose. This way, eight people bring eight ideas and not the ideas of the two loudest.
+
+- **Say at the start** what will be there at the end, and who decides.
+- **Set a time** for each step and make it visible. A shortage of time helps.
+- **Put the pen into everyone's hand.** Whoever writes is taking part.
+- **Park** what does not belong to it, on a visible list.
+- **Decide with a procedure:** first everyone votes silently, then you talk about the differences, and then the person who may decide does so.
+- **End with names and dates.** "Who does what by when?" Ten minutes before the end.
+
+When a boss is there, ask them to speak last. As soon as they say what they think, nobody will think any more.
+
+## Working at different times
+
+When people work in different places and at different times, a shared text is the most important room. Write so that somebody who was not there can understand it. Record decisions where everybody finds them, and not in a chat that is gone tomorrow.
+
+This costs effort. In return, people can think before they answer, and those who speak the language less well, have children or live in a different time zone can take part on an equal footing.
+
+Give each open question **one person who is responsible**. This person asks everybody that it concerns, and then decides. That is faster than agreement and fairer than a decision from above.
+
+## When you should not collaborate
+
+Some things need one mind and three quiet hours. A text written by six people sounds like it. Come together for the direction and for checking, and do the work itself alone or in pairs.
+
+And an invitation is not a gift. Whoever comes "just to be informed" would often be happier with five sentences. Give people back their time, and they will really be there when you need them.

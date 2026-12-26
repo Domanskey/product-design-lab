@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { allTopics, isReleased, modules, roadmapUrl, topicName, topicUrl } from '../data/curriculum';
+import { allTopics, modules, roadmapUrl, topicName, topicUrl } from '../data/curriculum';
 import { lessonPath } from '../lib/base';
 ---
 <Base title="Roadmap coverage"><header class="page-head"><h1>Roadmap coverage</h1><p>{allTopics.length} topics from the <a href={roadmapUrl}>product design roadmap on roadmap.sh</a>, and the lesson that teaches each one. Topic names link to the roadmap.</p></header>
-  {modules.map((m) => <section class="module" aria-labelledby={`c${m.n}`}><h2 id={`c${m.n}`}><span class="num">{m.n}</span> {m.title}</h2><ul class="lesson-list">{m.lessons.flatMap((l) => l.topics.map((t) => <li><a href={topicUrl(t)}>{topicName(t)}</a><span class="status" style="white-space:normal;text-align:right">{isReleased(m.n) ? <a href={lessonPath(l.slug)}>{l.id} {l.title}</a> : `${l.id} ${l.title}`}</span></li>))}</ul></section>)}
+  {modules.map((m) => <section class="module" aria-labelledby={`c${m.n}`}><h2 id={`c${m.n}`}><span class="num">{m.n}</span> {m.title}</h2><ul class="lesson-list">{m.lessons.flatMap((l) => l.topics.map((t) => <li><a href={topicUrl(t)}>{topicName(t)}</a><span class="status" style="white-space:normal;text-align:right"><a href={lessonPath(l.slug)}>{l.id} {l.title}</a></span></li>))}</ul></section>)}
 </Base>

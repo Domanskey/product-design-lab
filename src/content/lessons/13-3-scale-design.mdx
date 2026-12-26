@@ -1,0 +1,335 @@
+---
+id: "13.3"
+title: Scale design
+module: 13
+order: 3
+minutes: 39
+topics:
+  - designops
+  - operating-at-scale
+summary: Recognize what slows a growing design team down, remove two obstacles, and finish your portfolio.
+objectives:
+  - Diagnose what is slowing a design team down
+  - Pick two fixes and say why the others can wait
+  - Explain what DesignOps does
+  - Prepare your case study and present it in ten minutes
+situation: |-
+  Three years ago you were two designers with one table. When something was unclear, you turned around.
+
+  Now there are eleven of you. On Monday someone asks in the chat where the current logo is. There are four answers and three logos.
+
+  On Tuesday, two people notice that they have been drawing the same page for a week.
+
+  On Wednesday the new colleague says, "I've been here for five weeks, and I still don't have access to the research."
+
+  On Thursday the best designer in the team resigns. "I've been doing coordination for months," she says. "I'd like to design something again."
+
+  On Friday the boss asks, "Do we need more people?"
+
+  You look at the week. Would a twelfth person have solved a single one of these problems, or would there be five logos?
+firstTry:
+  component: Sort
+  title: More people, or something else?
+  intro: Eight complaints from a growing team. What would actually help?
+  data:
+    groups:
+      - id: more
+        label: More people would help
+      - id: way
+        label: A better way of working would help
+    cards:
+      - id: a
+        text: '"Nobody knows which file applies"'
+        answer:
+          - way
+        why: One place, clear names. A twelfth person would create one more file.
+      - id: b
+        text: '"We have three finished projects for research and no one who can do research"'
+        answer:
+          - more
+        why: Knowledge is missing. Here someone new helps, or training.
+      - id: c
+        text: '"Every project starts from zero"'
+        answer:
+          - way
+        why: Templates and a shared system.
+      - id: d
+        text: '"New people need two months to get started"'
+        answer:
+          - way
+        why: A plan for the first two weeks. Otherwise every new hire makes it worse.
+      - id: e
+        text: '"For half a year, everyone has been working ten hours a day on work that really matters"'
+        answer:
+          - more
+        why: If everything unnecessary has already been removed, then there are too few hands. Or too many projects.
+      - id: f
+        text: '"I spend half my time on coordination"'
+        answer:
+          - way
+        why: Coordination grows with every person. Someone has to take care of it, and it has to be made smaller.
+      - id: g
+        text: '"Two of us did the same thing"'
+        answer:
+          - way
+        why: A visible list of who is doing what.
+      - id: h
+        text: '"The same question 20 times a week"'
+        answer:
+          - way
+        why: An answer in a place that everybody can find.
+    debrief: More people make a team that does not work larger, not better. First remove what is in the way. Then you will also know whom you really need.
+case:
+  company: "Atlassian: requests in the queue at Burger King"
+  story: |-
+    In 2017 the design studio of the software company Atlassian published new guidelines and components for all of its products. They were well received. That was the problem.
+
+    Requests now came from all directions: by chat, in documents, through forms, in the corridor and, as the team wrote, even in the line at Burger King. The small team could not keep up. The others were frustrated, because they did not know how to reach the studio at all.
+
+    The team spoke to the people affected and created *one* place for all requests. Simple questions are answered at once, small changes go a short way, and difficult things go to experienced people. One of the principles: what can be settled immediately should be settled immediately.
+  question: 'They could have said: "Please use only the form." Why is the principle "settle it immediately if you can" so important next to it?'
+  takeaway: |-
+    Because otherwise the new entrance becomes a wall. A process that makes every question slower will be bypassed, and after a month you would be back at Burger King, plus a form.
+
+    The second clever thing: they asked people how satisfied they were with the cooperation *before* they announced it widely, in order to ask again six weeks later. That makes a feeling into a comparison, as in lesson 12.6. For your two fixes this means: write down how it is today. It takes an hour, and you cannot make up for it later.
+  caveat: The article was written at the beginning. It says what the team did, but not whether it helped. The results of the second survey are not in it.
+  sources:
+    - title: "DesignOps: Unleashing the potential of our design studio, Atlassian"
+      url: https://www.atlassian.com/blog/how-we-build/designops-atlassian-design-studio
+      checkedOn: 2026-12-26
+practice:
+  - component: Score
+    title: Two fixes for eleven people
+    intro: Fictional practice data. You interviewed five people from the team in the introduction. These are the six suggestions that came out of it. Rate them, then choose two.
+    data:
+      formula: sum
+      criteria:
+        - id: pain
+          label: Relief
+          hint: 1 nice to have, 5 people resign because of it
+          min: 1
+          max: 5
+        - id: reach
+          label: How many benefit
+          hint: 1 one person, 5 everyone
+          min: 1
+          max: 5
+        - id: ease
+          label: Ease
+          hint: 1 half a year, 5 this week
+          min: 1
+          max: 5
+      items:
+        - id: entry
+          text: One entrance for requests, with a weekly 20-minute sorting
+          note: On average, everyone gets 9 requests a week through 5 different channels. The colleague who resigned sorted most of them.
+          why: It takes away the coordination that drove the best designer away, and prevents double work at the same time. It can start next Monday.
+          expert:
+            pain: 5
+            reach: 5
+            ease: 4
+        - id: onboard
+          text: A plan for the first ten days, with all accesses
+          note: Two new people in the last half year, both needed over five weeks. Two more are coming in spring.
+          why: Half a day of work. It affects few people, but completely. And the sooner, the better, because someone will be needed after the resignation.
+          expert:
+            pain: 4
+            reach: 3
+            ease: 5
+        - id: system
+          text: A design system with 60 components
+          note: "Three logos, eight kinds of buttons. Estimate: seven months for two people."
+          why: "Right in the long run, too big now. The small version: one file with the logo, colors and five components, by Friday."
+          expert:
+            pain: 4
+            reach: 5
+            ease: 1
+        - id: hire
+          text: Hire two more designers
+          note: Everyone is working overtime. The boss would agree to it.
+          why: With today's way of working, two more people would mean more coordination. Decide in three months, when it is clear what the work really is.
+          expert:
+            pain: 3
+            reach: 4
+            ease: 2
+        - id: tool
+          text: A new project management tool
+          note: Two people have used it before and like it. The other nine have no opinion.
+          why: A tool does not settle who decides on the order. First the process, on paper if necessary.
+          expert:
+            pain: 2
+            reach: 3
+            ease: 2
+        - id: offsite
+          text: Two days away together
+          note: The mood is subdued after the resignation. Costs 9,000 euros.
+          why: Good for the mood, but on Monday the 9 requests a week will be back. Perhaps as a celebration, once something has got better.
+          expert:
+            pain: 2
+            reach: 5
+            ease: 3
+      pick:
+        ask: Which two do you begin with?
+        count: 2
+        best:
+          - entry
+          - onboard
+        feedback: "One entrance and a plan for the first ten days. One is felt right away by everybody, the other one prevents the next loss. Both fit into a week, and both can be measured: requests per channel, days until the first own work."
+      debrief: |-
+        Maybe you were attracted by the design system. This is typical of designers: we like to solve problems with components. But the team did not lose anyone because of buttons.
+
+        Always ask: what would the person who has resigned have needed three months ago?
+projectStep:
+  prompt: |-
+    This is the last step of the course. Turn your project into a case study and a presentation outline. Go through all your documents (you will find them all together on the "Portfolio" page), and choose one thread.
+
+    Then export the portfolio. You will find the button on the same page. Tell someone about it in ten minutes. Not perfectly, but really.
+  artifact:
+    type: case-study
+    title: Case study and presentation
+  buildsOn:
+    - "3.8"
+    - "5.7"
+    - "10.6"
+    - "12.6"
+  fields:
+    - id: one-sentence
+      label: One sentence
+      hint: For whom, what, and what is different now
+      rows: 2
+    - id: the-situation
+      label: The situation
+      hint: As a scene, not as a task
+      rows: 3
+    - id: the-finding-that-surprised-m
+      label: The finding that surprised me
+      hint: With evidence
+      rows: 3
+    - id: the-decision-and-what-i-gave
+      label: The decision, and what I gave up
+      rows: 4
+    - id: what-the-test-showed-and-wha
+      label: What the test showed, and what I changed
+      rows: 4
+    - id: what-i-would-do-differently
+      label: What I would do differently
+      rows: 2
+    - id: outline-for-ten-minutes
+      label: Outline for ten minutes
+      hint: Minute by minute, one picture each
+      rows: 6
+  rubric:
+    - Can somebody follow the thread without knowing the project?
+    - Does the decision clearly come from a finding?
+    - Is there something that did not work?
+    - Is it clear what is real and what is practice data?
+    - Does the outline fit into ten minutes?
+  example: |-
+    **One sentence (Clinic Queue).** People with a hospital appointment can say with one tap that they will be late or can't come, without an app and without fear of losing their place.
+
+    **Situation.** Leyla is sitting on a bus that is not moving. Next to her is her father, who does not speak German. It is 10:05. The appointment is at 10:20. The clinic's line is busy.
+
+    **Finding.** I thought people *forget* their appointments. But in all the interviews someone had tried to cancel and given up. Missed appointments are failed cancellations.
+
+    **Decision.** Therefore no reminders, but a way out: two buttons. I gave up the live queue display. It was the more beautiful idea, but not knowing was worse than waiting, and one honest line about the time was enough.
+
+    **Test.** Three of three hesitated at "I can't come". They were afraid of not getting a new appointment. I turned the order around: first look for a new one, and keep the old one until then. After that nobody hesitated any more.
+
+    **Differently.** I would test with someone who is really late. And show the letter first, not the screen: the code was the first hurdle.
+
+    **Outline.** 0:00 the bus (photo). 1:00 "They don't forget" (quote). 3:00 two directions (sketches). 5:00 the decision (screen). 7:00 the hesitation (before/after). 9:00 my mistake (the letter). *Note:* the interviews are fictional practice data from the course, the tests with three people were real.
+  exampleWhy: "The thread is a single sentence: they do not forget, they give up. Everything in the case study follows from it. The note at the end honestly says what was practice. This makes it credible, and nobody can catch you out."
+fieldTask:
+  prompt: Tell someone who has nothing to do with design about your project, in five minutes and without slides. At which point did they ask a question? That is the heart of your story.
+  minutes: 20
+videos:
+  - id: I-z1NCbQQ38
+    title: DesignOps 101
+    channel: NNgroup
+    minutes: 4.6
+    why: What DesignOps is and what belongs to it.
+    watchFor: Which of the areas has the most gaps where you work?
+    checkedOn: 2026-12-26
+  - id: 1jInG5aUX88
+    title: 4 Steps to Getting Started with DesignOps
+    channel: NNgroup
+    minutes: 2.6
+    why: Four steps for getting started.
+    watchFor: Why does it not begin with a tool?
+    checkedOn: 2026-12-26
+readings:
+  - title: DesignOps 101
+    url: https://www.nngroup.com/articles/design-operations-101/
+    publisher: Nielsen Norman Group
+    why: "The overview: people, work, effect."
+    checkedOn: 2026-12-26
+  - title: "DesignOps: study guide"
+    url: https://www.nngroup.com/articles/design-ops-study-guide/
+    publisher: Nielsen Norman Group
+    why: A collection for going further, sorted by topic.
+    checkedOn: 2026-12-26
+  - title: DesignOps
+    url: https://handbook.gitlab.com/handbook/upstream-studios/design-strategy/designops/
+    publisher: The GitLab Handbook
+    why: What such a role does in a real company, publicly described.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Your team is overloaded. The boss offers a new position. What do you check first?
+    a: Whether it is people that are missing or a better way of working. More people mean more coordination.
+  - q: What does DesignOps do?
+    a: It deliberately takes care of how a design team works (people, processes, effect), so that the others can design.
+  - q: You have found twelve problems in the team. What do you do?
+    a: "Group them by cause, and choose two: one that is felt quickly, and one that helps in the long run. Measure how it is today."
+  - q: Designers together or distributed among product teams?
+    a: "Both have disadvantages. Usually a mixture: a fixed place in a product team, a common home and one design system."
+  - q: What does a good case study show?
+    a: "How you think: a finding, the decision that followed from it, what you gave up, what the test showed, and what you would do differently."
+---
+
+With two people, you turn around. With eleven, there are 55 possible conversations between two people. This is why things that used to happen by themselves break when a team grows. **DesignOps** (design operations) means: somebody deliberately takes care of *how* the team works, so that the others can design.
+
+It does not have to be a position. It can start as two hours a week.
+
+## Three areas
+
+<Stack caption="Read it from the bottom up. Without people who are doing well, the best tools are of no use." items={[["Effect", "Show what design contributes, learn from it"], ["Work", "Processes, tools, templates, design system, research archive"], ["People", "Hiring, first weeks, development, exchange, workload"]]} />
+
+**People.** How are new people welcomed? Is it clear what is expected at which level? Does anybody work alone in a team without ever seeing other designers?
+
+**Work.** Where do requests come in? Who decides on the order? Where are files, research and decisions? What is done again and again, although once would be enough?
+
+**Effect.** What has changed for people because of our work? If only you know that, the budget is in danger with every crisis.
+
+## Diagnose before you repair
+
+Treat your team like a product. Interview five people with the questions from lesson 3.3: "Tell me about the last time you had to wait for something." Count: how many days pass between a request and the start? How many hours a week are spent on coordination?
+
+Then group by cause (lesson 10.6) and choose **two** things. No more. A team that is overloaded will not manage a program with twelve measures. Choose something that is felt quickly and something that helps in the long run.
+
+Good first steps are almost always small:
+
+- **One entrance** for all requests, with three questions: for whom, what is the problem, by when and why?
+- **One visible list:** who is working on what?
+- **A plan for the first ten days** of new people, including all accesses on day one.
+- **A fixed time** each week when everybody shows unfinished work.
+- **One place** for research, with one sentence per finding.
+
+Then measure whether it helped, just as with a product. If nobody uses the list after four weeks, it was the wrong list.
+
+## Structure
+
+As soon as there are several product teams, a question comes up: do designers all sit together, or are they distributed among the teams? If they are together, they learn from each other and work uniformly but are far away from the product. If they are distributed, they know their product but become lonely, and each product looks different.
+
+Most larger teams mix both: a fixed place in a product team, and a common home with a regular exchange and *one* design system. There is no perfect form. There is only the one whose disadvantages you know and balance out.
+
+## When not to add more order
+
+Every rule costs something. A form that saves five questions but takes ten minutes to fill in is a bad deal. So remove a rule for every new one that you introduce, and ask every six months: what would happen if we simply stopped doing this?
+
+And do not copy the processes of large companies. They solve the problems of large companies. If there are three of you, turn around.
+
+## Your last step
+
+You have now been through all six steps several times. One is missing: telling others about it. Your **case study** does not have to show everything. It has to show how you think.
+
+Choose *one* thread: the situation, the finding that surprised you, the decision you made because of it, what you gave up, what the test showed, what you would do differently. For a presentation of ten minutes: one minute for the problem, two for the finding, four for the decision and the design, two for the result and one for the mistake. The mistake is the part people remember.

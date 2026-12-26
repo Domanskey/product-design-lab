@@ -1,0 +1,374 @@
+---
+id: "13.1"
+title: Align people
+module: 13
+order: 1
+minutes: 38
+topics:
+  - stakeholder-alignment
+  - aligning-teams
+summary: Find out what the people around a project really need, make conflicts visible, and get a decision that holds.
+objectives:
+  - Map who has a say, and what each person needs
+  - Find the interest behind a position
+  - Lead people with conflicting goals to one decision
+  - Write a one-page text that shows whether everybody means the same thing
+situation: |-
+  Three conversations in the hallway of a public library, all on the same morning.
+
+  "The new website has to bring people into the building," says the director. "Otherwise the city will cut our money."
+
+  "It has to answer the questions that people call about," says Imke from the information desk. "I'm on the phone for four hours a day."
+
+  "It must not cost any more work," says the head of IT. "I'm on my own since August."
+
+  Three times you nod and say, "Of course."
+
+  Six weeks later you present the design. The director is looking for the events. Imke is looking for the opening hours. The head of IT asks who is supposed to maintain the calendar.
+
+  Nobody shouts. But at the end somebody says, "This is not what we discussed." And all three are right. When did it begin to go wrong?
+firstTry:
+  component: Sort
+  title: What is behind it?
+  intro: Eight sentences from the library. A position says *what* someone wants. An interest says *why*. Which is which?
+  data:
+    groups:
+      - id: pos
+        label: "Position: what"
+      - id: int
+        label: "Interest: why"
+    cards:
+      - id: a
+        text: '"The events have to be at the very top!"'
+        answer:
+          - pos
+        why: One possible solution. There may be others.
+      - id: b
+        text: '"I have to show the city that people need us"'
+        answer:
+          - int
+        why: Now you know what it is really about. There are many ways of showing that.
+      - id: c
+        text: '"No new system"'
+        answer:
+          - pos
+        why: What is he afraid of? Ask.
+      - id: d
+        text: "\"I can't look after one more thing in the evenings\""
+        answer:
+          - int
+        why: A reason with which you can work.
+      - id: e
+        text: '"We need a chatbot"'
+        answer:
+          - pos
+        why: Popular at the moment. The question "What should be better then?" helps.
+      - id: f
+        text: "\"I'd like to have time for people again who are standing in front of me\""
+        answer:
+          - int
+        why: Imke is not against the telephone. She is for the people at the desk.
+      - id: g
+        text: '"Make it like the one in the neighboring town"'
+        answer:
+          - pos
+        why: What does she like about it? Perhaps only the photo.
+      - id: h
+        text: "\"I don't want to be in the newspaper because of a mistake again\""
+        answer:
+          - int
+        why: This is rarely said aloud. And yet it explains many a "no".
+    debrief: "Positions collide: only one thing can be at the very top. Interests can often be combined. Fewer calls, more visits and less work do not contradict each other."
+case:
+  company: "Amazon: first the press release, then the product"
+  story: |-
+    In 2006 Werner Vogels, head of technology at Amazon, described how products are begun there. They call it "working backwards". Not with the technology but with what the customer will have in the end.
+
+    The first step is a press release about the finished product, before a single line has been programmed. It explains simply what the product does and why it exists. The second is a list of questions and answers, including the ones that colleagues asked while reading. Then come a description of how a customer uses it, and the manual.
+
+    According to Vogels, it is about gaining clarity on what is to be built. Only after that do they get to work.
+  question: "A press release for something that does not exist: is that not a waste of time? Why not a list of requirements?"
+  takeaway: |-
+    Because contradictions can hide in a list. "More visitors, fewer calls, no additional work": three lines, and everybody nods. In a text that tells a mother what she gets, you have to decide what is in the first sentence. And then the director will say: "Wait, that's not what I meant." This is exactly the sentence that you want to hear in week one and not in week six.
+
+    You can do this in an hour. Write half a page, as if it were finished. Give it to the three people, separately. Ask: "What is missing? What is wrong?" The differences are your real task.
+  caveat: This is a description from the company's own point of view, almost 20 years old. Amazon has also had failures with this method. It ensures clarity, but not a good idea.
+  sources:
+    - title: Working Backwards, All Things Distributed
+      url: https://www.allthingsdistributed.com/2006/11/working_backwards.html
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Three people, one homepage
+    intro: "Fictional practice data. You are back in week one at the library. This time you do it differently. Two values are running along: trust, and clarity about what is to be built."
+    data:
+      meters:
+        - id: trust
+          label: Trust
+          start: 40
+        - id: clear
+          label: Clarity
+          start: 10
+      scenes:
+        - id: s1
+          text: 'The director says: "I want the events at the very top. Big." What do you say?'
+          choices:
+            - text: "\"Of course, we'll do that.\""
+              verdict: weak
+              feedback: The first nod. She now considers it a promise.
+              next: s2
+              effects:
+                trust: 5
+                clear: -5
+            - text: '"Suppose they are at the top. What would be different for you in a year?"'
+              verdict: strong
+              feedback: 'She thinks. "I have to show the city that people come." Then more quietly: "They want to close the branch." So that is what it is about.'
+              next: s2
+              effects:
+                trust: 20
+                clear: 20
+            - text: "\"People don't scroll through events. Research says …\""
+              verdict: partial
+              feedback: Perhaps true. But she now hears that you are against her.
+              next: s2
+              effects:
+                trust: -15
+                clear: 5
+        - id: s2
+          text: All three are sitting together for the first time. How do you begin?
+          choices:
+            - text: "\"You've told me three things: more visits, fewer calls, no extra work. All of them are justified. We can't put all three first. Let me show you what people ask.\""
+              verdict: strong
+              feedback: 'Silence, then the head of IT laughs: "Finally somebody says it." Imke has brought a tally sheet: 7 of 10 callers want the opening hours.'
+              next: s3
+              effects:
+                trust: 15
+                clear: 25
+            - text: '"What should the homepage look like?"'
+              verdict: partial
+              feedback: After ten minutes, you are talking about the shade of the green.
+              next: s3
+              effects:
+                clear: -5
+            - text: You show a first design.
+              verdict: weak
+              feedback: Everyone looks for their own part. The conversation about goals does not take place.
+              next: s3
+              effects:
+                trust: -10
+                clear: -10
+        - id: s3
+          text: 'Imke says: "The opening hours at the top." The director: "Then nobody will see the events." Both are looking at you.'
+          choices:
+            - text: "\"Then we'll put both of them at the top, half and half.\""
+              verdict: weak
+              feedback: The middle between two positions. On the phone neither can be seen properly.
+              next: s4
+              effects:
+                trust: 0
+                clear: -10
+            - text: "\"The mother at 17:40 wants to know if you are open. And if the answer is 'Yes, until 19:00', what's on tonight?\""
+              verdict: strong
+              feedback: '"The reading for children!" says the director. Now the events are in second place, but at the moment when somebody is about to come over anyway.'
+              next: s4
+              effects:
+                trust: 20
+                clear: 25
+            - text: '"The director decides."'
+              verdict: partial
+              feedback: Correct as a last resort. But it was still possible to look for something better, and Imke will say nothing next time.
+              next: s4
+              effects:
+                trust: -10
+                clear: 10
+        - id: s4
+          text: 'The head of IT: "And who will maintain the calendar? Not me."'
+          choices:
+            - text: '"Where are the events today? Can we take them from there, without anybody typing them twice?"'
+              verdict: strong
+              feedback: They are in the booking system for rooms. He knows how to get at them. "Half a day. I can do that." He sounds almost pleased.
+              next: s5
+              effects:
+                trust: 20
+                clear: 15
+            - text: "\"We'll settle that later.\""
+              verdict: weak
+              feedback: Later is week six. Then the calendar will be empty.
+              next: s5
+              effects:
+                trust: -15
+                clear: -10
+            - text: '"Imke could do that."'
+              verdict: partial
+              feedback: Imke, who is on the phone for four hours a day. She looks at the table.
+              next: s5
+              effects:
+                trust: -15
+                clear: 5
+        - id: s5
+          text: After an hour everyone is nodding. What do you do in the next 60 minutes?
+          choices:
+            - text: "Write five lines and send them: decision, reason, what we are not doing, objections, when we'll look at it again."
+              verdict: strong
+              feedback: "The director replies: \"One small thing: 'visits', not 'clicks'.\" A misunderstanding, cleared up for free."
+              next: end
+              effects:
+                trust: 10
+                clear: 20
+            - text: Start designing at once, while the energy is there.
+              verdict: weak
+              feedback: In four weeks, there will be three memories of this conversation.
+              next: end
+              effects:
+                clear: -10
+            - text: Send the 14-page minutes tomorrow.
+              verdict: partial
+              feedback: Complete, and unread.
+              next: end
+              effects:
+                clear: 5
+      ends:
+        - id: end
+          title: Six weeks later
+          text: 'You present it. At the top: "Open today until 19:00." Below: "17:00, reading for children." If your clarity is above 70, somebody says, "Yes, exactly as discussed." It is the most boring and the most beautiful sentence that you can hear in a presentation.'
+      debrief: Nobody had to give in. That does not always work, but more often than you think. The turning point was not an argument but a tally sheet and a mother at 17:40.
+projectStep:
+  prompt: |-
+    Map the people around your project. If you are working with a practice pack, take the people in it and add those who would exist in reality.
+
+    Then write half a page of a press release, as if everything were finished. Give it to someone, and ask what the product does. Do they say what you meant?
+  artifact:
+    type: alignment
+    title: People and press release
+  buildsOn:
+    - "2.6"
+    - "4.4"
+    - "12.2"
+  fields:
+    - id: who-has-a-say-or-is-affected
+      label: Who has a say or is affected
+      hint: Influence, concern
+      rows: 4
+    - id: what-they-need
+      label: What they need
+      hint: Position and interest
+      rows: 5
+    - id: where-it-collides
+      label: Where it collides
+      rows: 2
+    - id: press-release
+      label: Press release
+      hint: "Half a page: for whom, what, why now. Without technical words"
+      rows: 7
+    - id: five-lines-about-the-decisio
+      label: Five lines about the decision
+      hint: Including the objection
+      rows: 5
+  rubric:
+    - Is there someone with little influence and a lot of knowledge?
+    - Do you know the interest behind each position?
+    - Can someone understand the press release without having been there?
+    - Is an objection recorded fairly?
+  example: |-
+    **Who (Clinic Queue).** Head of the clinic (much, little). Petra (little, a lot). Data protection officer (much, medium). Doctors (medium, a lot). Patients like Leyla's father (none, everything).
+
+    **Needs.** *Data protection:* "No text messages!" Interest: no diagnosis may end up in the wrong hands. *Doctors:* "Don't let them move appointments!" Interest: no empty hours, no chaos. *Petra:* fewer calls between 8 and 10.
+
+    **Collides.** Patients want to change things simply. Doctors want a full schedule.
+
+    **Press release.** "From March on, patients of the Lindenhof clinic can say with one tap that they will be late or can't come. All they need is the code in their letter. No app, no account, no password. 'I used to sit on the bus with my heart pounding,' says a patient. 'Now I press a button, and they know.' Appointments that become free go to people who are waiting. Whoever prefers to call can still do so."
+
+    **Decision.** Changing is possible until two hours before. *Reason:* later, nobody can fill the gap. *Not:* choosing a doctor. *Objection from Dr. Weiss:* two hours are too short. We will look at it on May 1, with numbers.
+  exampleWhy: The quote is invented and belongs to a press release about a future product. The objection is recorded with a name, a reason and a date. That way, Dr. Weiss can support the decision.
+fieldTask:
+  prompt: 'The next time someone says firmly what they want, ask: "What would be better for you then?" Write down the position and the interest. How far apart were they?'
+  minutes: 10
+videos:
+  - id: M8YhaXg6H8I
+    title: Collaborating With Stakeholders
+    channel: NNgroup
+    minutes: 4.2
+    why: Working with stakeholders.
+    watchFor: Which piece of advice would have prevented the three nods in the hallway?
+    checkedOn: 2026-12-26
+  - id: sS301Cw9h2U
+    title: Innovation and Transformation - Working Backwards | Amazon Web Services
+    channel: Amazon Web Services
+    minutes: 4.5
+    why: Working backwards, explained by Amazon.
+    watchFor: Which question do they ask first?
+    checkedOn: 2026-12-26
+readings:
+  - title: Working backwards
+    url: https://www.allthingsdistributed.com/2006/11/working_backwards.html
+    publisher: All Things Distributed
+    why: The original, only one page.
+    checkedOn: 2026-12-26
+  - title: Stakeholder interviews 101
+    url: https://www.nngroup.com/articles/stakeholder-interviews/
+    publisher: Nielsen Norman Group
+    why: Questions and procedure for the one-to-one conversations.
+    checkedOn: 2026-12-26
+  - title: Stakeholder analysis for UX projects
+    url: https://www.nngroup.com/articles/stakeholder-analysis/
+    publisher: Nielsen Norman Group
+    why: How to map influence and interest.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: What is the difference between a position and an interest?
+    a: The position says what someone wants, the interest why. Positions collide, interests can often be combined.
+  - q: Two people contradict each other. Do you take the middle?
+    a: Rarely. First look for the interests behind it, and for a real person whose situation you can use to decide.
+  - q: Why do you talk to people one by one first?
+    a: In a group you hear positions. Alone, people tell you what they are worried about.
+  - q: What do you write down after a decision?
+    a: What, why, what not, which objection and by whom, when we will look at it again.
+  - q: What does alignment mean?
+    a: Not that everybody is happy, but that everybody knows what has been decided and why, and supports it.
+---
+
+**Stakeholders** are all those who have a say in a project or are affected by its result. **Alignment** does not mean that everybody is happy. It means that everybody knows what has been decided, why, and that they will support it even if they would have decided differently.
+
+## Who is it?
+
+Write down everyone, including those who are easily forgotten: legal, support, the person who will maintain it later. Then consider two things: how much **influence** do they have, and how much does it **concern** them?
+
+<Quad caption="The library. Imke has little power and knows the most. This corner is overlooked the most often." x={["Concerns them little", "Concerns them a lot"]} y={["Much influence", "Little influence"]} cells={[["Keep informed", "City council"], ["Decide together", "Director, head of IT"], ["Tell briefly", "Neighboring libraries"], ["Listen carefully", "Imke, the visitors"]]} hot={3} />
+
+Talk to each of the important ones **individually** before you draw anything. Twenty minutes are enough. Ask:
+
+- "What should be different in a year, so that you would say it was worth it?"
+- "What are you worried about?"
+- "What have you already tried?"
+- "Who else should I talk to?"
+- "How will you decide whether it is good?"
+
+In a group you hear positions. In a one-to-one conversation you hear interests.
+
+## Making conflicts visible
+
+If goals contradict each other, do not hide it. The mistake in the hallway was not the design but the friendly nod. Say it aloud, early and without blame: "The director wants more visitors, Imke fewer calls, and IT less work. We have six weeks. What comes first?"
+
+Three things help in this conversation:
+
+1. **A shared sentence about people.** "A mother wants to know at 17:40 whether you are still open." Suddenly you are no longer talking about departments.
+2. **An order instead of a list.** Everything is important. But if two things get in each other's way, which one wins?
+3. **Two or three options with their consequences.** Not "What do you want?", but "A gives us this and costs that."
+
+## One person decides
+
+Settle this before it becomes difficult: who **decides**, who **advises**, who is **informed**? One name for the first. If two people decide, in truth nobody does.
+
+Then record it, the same day, in five lines: what was decided, why, what we are *not* doing, who objected and with what reason, and when we will look at it again. The fourth line is worth gold. People support a decision more easily if their objection is written down in it.
+
+Someone who disagrees may do so, openly and *before* the decision. After that, everyone pulls together. This is called "disagree and commit".
+
+## Aligning teams
+
+If several teams work on the same product, one meeting will not be enough. They need a common goal that can be measured (lesson 2.5), a common language for the same things (lesson 8.1), and a place where everybody can see who is working on what. Most conflicts between teams are not about opinions. Two teams have simply built on the same page without knowing it.
+
+## Not everything needs agreement
+
+Whoever asks everybody about everything gets a compromise that nobody loves. If something can be undone and hardly concerns anyone, decide and tell people about it.
+
+And alignment is not persuasion. If the head of IT says "I can't manage that", then this is not resistance but information. Perhaps the most important one in the entire project.

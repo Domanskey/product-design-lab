@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Status from '../islands/Status';
-import { isReleased, modules } from '../data/curriculum';
+import { modules } from '../data/curriculum';
 import { getMeta } from '../lib/lessons';
 const metas = await getMeta();
 ---
@@ -10,9 +10,7 @@ const metas = await getMeta();
   {modules.map((m) => (
     <section class="module" aria-labelledby={`m${m.n}`}>
       <div><h2 id={`m${m.n}`}><span class="num">{m.n}</span> {m.title}</h2><p class="hint">Project: {m.outcome}</p></div>
-      {isReleased(m.n)
-        ? <ul class="lesson-list">{m.lessons.map((l) => { const x = metas.find((y) => y.id === l.id)!; return <li><a href={x.href}><span class="num">{l.id}</span> {l.title}</a><Status client:load lesson={l.id} minutes={x.minutes} /></li>; })}</ul>
-        : <p class="hint">In production. {m.lessons.length} lessons: {m.lessons.map((l) => l.title).join('; ')}.</p>}
+      <ul class="lesson-list">{m.lessons.map((l) => { const x = metas.find((y) => y.id === l.id)!; return <li><a href={x.href}><span class="num">{l.id}</span> {l.title}</a><Status client:load lesson={l.id} minutes={x.minutes} /></li>; })}</ul>
     </section>
   ))}
 </Base>
