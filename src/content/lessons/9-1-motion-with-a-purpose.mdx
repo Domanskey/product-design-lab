@@ -1,0 +1,238 @@
+---
+id: "9.1"
+title: Motion with a purpose
+module: 9
+order: 1
+minutes: 35
+topics:
+  - motion--interaction
+  - motion-principles
+summary: Use motion to explain what has changed, keep it short, and switch it off for people who need that.
+objectives:
+  - Give every animation a purpose or remove it
+  - Choose duration and easing
+  - Design for people who get dizzy from motion
+  - Describe motion so that a developer can build it
+situation: |-
+  The new booking app for a theater has won a prize for its animations. When you choose a performance, the curtain opens. The seats fly in from the left, row by row. It takes three seconds and is beautiful.
+
+  Your friend Marisol books for her choir: 14 seats, 14 times choosing. After the fourth one she is tapping impatiently on the screen. After the eighth one she says something that you will not repeat here.
+
+  Then her father wants to have a look. He has a disorder of the inner ear. When the seats fly in, he turns away and holds on to the table. "Switch that off," he says. "I'm feeling sick."
+
+  You look for a switch. There is none.
+
+  What exactly was the curtain good for?
+firstTry:
+  component: Sort
+  title: What is it good for?
+  intro: Seven animations. Which ones explain something, and which ones only decorate?
+  data:
+    groups:
+      - id: explain
+        label: Explains something
+      - id: decor
+        label: Only decorates
+    cards:
+      - id: a
+        text: The deleted line folds up, and the others move closer
+        answer:
+          - explain
+        why: You see what is gone and that nothing else has disappeared.
+      - id: b
+        text: The logo turns while you move your mouse over it
+        answer:
+          - decor
+        why: Nobody learns anything from it. Once may be fun.
+      - id: c
+        text: The picture grows out of the thumbnail you tapped
+        answer:
+          - explain
+        why: You know where you are and where Back will lead.
+      - id: d
+        text: All the sections fade in as you scroll
+        answer:
+          - decor
+        why: It only delays reading. You notice it most when you are looking for something.
+      - id: e
+        text: The field shakes briefly when the password is wrong
+        answer:
+          - explain
+        why: Like shaking your head. It also needs words, for those who do not see it.
+      - id: f
+        text: A curtain opens before every selection
+        answer:
+          - decor
+        why: Lovely the first time, and an obstacle the fourteenth.
+      - id: g
+        text: A bar fills up during the upload
+        answer:
+          - explain
+        why: It shows that something is happening and how much is left.
+    debrief: 'The question is always: what would people not understand if the motion were missing? If the answer is "nothing", it is decoration. Decoration is allowed, but it must be short and rare.'
+case:
+  company: Google puts motion into words
+  story: |-
+    With its design system Material Design, Google also published rules for motion. They begin not with effects but with a claim: motion should show how an app is organized and what it can do.
+
+    Then it becomes concrete. Large animations on phones should take 300 to 400 milliseconds, smaller ones may take only 150 to 200. If they are longer or shorter, they feel sluggish or are hard to follow.
+
+    The rules also describe what goes wrong: several things that cross each other's paths. Many elements that start one after the other, so that the whole takes longer and longer. Movement should lead the eye to the right spot at the right time.
+  question: Why does a company with thousands of designers put a number to something as artistic as movement?
+  takeaway: |-
+    Because "quick" means something different to everyone. A designer who has worked on an animation for two days looks at it with love, and slowly. The user sees it for the two hundredth time. A number protects the users from the enthusiasm of the maker.
+
+    Pay attention to the order, too. First the purpose (show how things are organized), then the attention, then the numbers. If you copy only the 300 milliseconds, you may build a very well-timed curtain.
+  caveat: This is an older version of the guidelines, chosen because it explains the reasons in a compact way. The newer version uses different curves and names. The numbers are experience, not laws of nature.
+  sources:
+    - title: Material motion, Material Design
+      url: https://m1.material.io/motion/material-motion.html
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: Tame an animation
+    intro: A fictional app shows a list, and a tap opens the details. The animation was made by somebody who loves the theater. Set duration, curves, origin and the version with reduced motion.
+    data:
+      variant: motion
+      brief: "Play it once as it is. Then ask what the movement should explain: where do the details come from? Change one thing at a time and play it again. At the end, play it ten times in a row."
+      debrief: Ten times in a row is the most important test. What is charming the first time is a toll the tenth. If you now hardly notice the animation but still know where the panel came from, it is right.
+projectStep:
+  prompt: |-
+    Decide on the motion in your main flow. Look for the two or three places where something changes and people could lose track. Describe the motion there so precisely that it can be built.
+
+    For everything else: no animation. Write that down as well.
+  artifact:
+    type: motion
+    title: Motion specification
+  buildsOn:
+    - "6.3"
+    - "7.7"
+  fields:
+    - id: values-for-the-product
+      label: Values for the product
+      hint: Two or three durations, two curves
+      rows: 2
+    - id: place-1
+      label: Place 1
+      hint: What moves, trigger, from where to where, duration and curve, reduced
+      rows: 4
+    - id: place-2
+      label: Place 2
+      rows: 4
+    - id: where-nothing-moves-on-purpo
+      label: Where nothing moves, on purpose
+      rows: 2
+  rubric:
+    - Can you say for each place what would not be understood without the motion?
+    - Is everything under half a second?
+    - Is there a version for reduced motion that still shows the change?
+    - Would it still be pleasant the fiftieth time?
+  example: |-
+    **Values (Leftovers).** 120 ms for buttons and fields. 280 ms for screens. Arriving ease-out, leaving ease-in.
+
+    **Place 1: from the three things to the dish.** Trigger: "Show me one dish". The words "cauliflower" and "chickpeas" move from their fields into the title of the dish. 280 ms, ease-out. It explains that the suggestion is made from *their* things. Reduced: fade, 120 ms, and the words are in the title anyway.
+
+    **Place 2: "Used up".** Trigger: tap on the tick. The line folds up in 200 ms, the others move closer. For five seconds it says "Undo". Reduced: the line disappears at once, "Undo" remains.
+
+    **Nothing moves.** While the dish is being searched for: no turning pot. It takes less than a second. And no confetti for food that has been saved.
+  exampleWhy: 'The first motion carries the core idea of the product: something is made of what you have. "No confetti" follows from the voice guide and from the insight about guilt.'
+fieldTask:
+  prompt: Switch on "Reduce motion" on your phone (under Accessibility). Use it for a while. Which animations do you miss because they explained something? Those are the good ones.
+  minutes: 10
+videos:
+  - id: nV0ahPAxSbI
+    title: UX Animations
+    channel: NNgroup
+    minutes: 4.2
+    why: When and how animations help in interfaces.
+    watchFor: Which reasons for an animation does the video give?
+    checkedOn: 2026-12-26
+  - id: mqyBPuq3enI
+    title: Animations are Distracting!
+    channel: NNgroup
+    minutes: 2.4
+    why: "The other side: animations that distract."
+    watchFor: Which product comes to mind while you are watching?
+    checkedOn: 2026-12-26
+readings:
+  - title: "Executing UX animations: duration"
+    url: https://www.nngroup.com/articles/animation-duration/
+    publisher: Nielsen Norman Group
+    why: The numbers in detail, with reasons.
+    checkedOn: 2026-12-26
+  - title: prefers-reduced-motion
+    url: https://web.dev/articles/prefers-reduced-motion
+    publisher: web.dev
+    why: Why the setting exists and how products can react to it.
+    checkedOn: 2026-12-26
+  - title: Choosing the right easing
+    url: https://web.dev/articles/choosing-the-right-easing
+    publisher: web.dev
+    why: A short text with moving examples of the curves.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: How do you find out if an animation is needed?
+    a: Ask what people would not understand without it. If the answer is "nothing", leave it out or make it very short and rare.
+  - q: A panel opens. Which curve and roughly which duration?
+    a: Ease-out, so that it lands softly, around 200 to 300 milliseconds. Closing is faster, with ease-in.
+  - q: Someone has set their phone to reduced motion. What does your product do?
+    a: Replace movement by a short fade or an immediate change, so that the change can still be understood.
+  - q: Your animation takes 400 milliseconds and people see it 200 times a day. What do you think about?
+    a: Halve it or remove it. What pleases once becomes waiting time through repetition.
+  - q: What do you write down so that a developer can build a motion?
+    a: What moves, trigger, from where to where, duration and curve, and the version for reduced motion.
+---
+
+On a screen, things can appear and vanish in an instant. In the real world, nothing does. **Motion** closes this gap: it shows where something comes from, where it goes and what belongs together.
+
+## Four good reasons
+
+1. **Show a connection.** The detail grows out of the card, so it belongs to the card.
+2. **Show a change.** A line folds up, a number counts to its new value.
+3. **Give feedback.** The button gives way when you press it.
+4. **Guide attention.** One thing moves, and everybody looks. This is a strong tool. Use it at most once at a time.
+
+If you cannot name any of them, leave the animation out. The eye *cannot help* looking at movement. An endless animation next to a text takes something away from every sentence.
+
+## How long?
+
+<Table caption="Rules of thumb for duration. The larger the distance, the longer, but hardly ever over half a second." head={["What moves", "Duration", "Feels"]} rows={[["Button, checkbox, color", "100 to 150 ms", "Immediate"], ["Menu, small window", "150 to 250 ms", "Quick"], ["Whole page, large area", "250 to 400 ms", "Calm"], ["More than 500 ms", "Rarely", "You are waiting"]]} />
+
+Disappearing may be faster than appearing. Whoever closes something has already decided.
+
+Nobody should have to wait for an animation. A tap during the movement must count at once. If several things appear one after the other, the whole sequence must fit into the same half second, and not each part of it.
+
+And count the repetitions. A 300-millisecond animation that somebody sees 200 times a day costs them a minute. For daily tools, halve everything.
+
+## How does it move? Easing
+
+Nothing in nature starts at full speed and stops dead. **Easing** is the curve that describes the speed.
+
+<Fig caption="Three curves. Things that arrive slow down. Things that leave speed up. Constant speed looks mechanical.">
+<svg viewBox="0 0 560 190" role="img" aria-label="Three curves of position over time. Ease-out rises steeply and flattens, for arriving. Ease-in starts flat and becomes steep, for leaving. Linear is a straight line, for progress bars."><g class="f-line"><path d="M20 150 H170 M20 20 V150 M205 150 H355 M205 20 V150 M390 150 H540 M390 20 V150"/></g><g class="f-main" fill="none"><path d="M20 150 C50 50 90 25 170 25"/><path d="M205 150 C290 150 325 120 355 25"/><path d="M390 150 L540 25"/></g><text x="20" y="176">Arrives: ease-out</text><text x="205" y="176">Leaves: ease-in</text><text x="390" y="176">Bar fills: linear</text></svg>
+</Fig>
+
+- **Ease-out** for everything that comes in. It lands softly.
+- **Ease-in** for everything that leaves the screen.
+- **Linear** only for what runs evenly, such as a progress bar.
+- **Bouncing** seems playful. In a banking app it seems like a mistake.
+
+These are the basic **motion principles**: purposeful, quick, natural, and the same everywhere in the product. Choose two or three durations and two curves, just like a spacing scale, and use only these.
+
+## When not to move anything
+
+For some people, large movements on a screen trigger dizziness, nausea or a migraine. This is not a matter of taste. Phones and computers therefore have a setting, **reduce motion**, and your product can read it.
+
+What should happen then? Not simply everything off. **Replace** the movement by a short fade, so that the change is still understandable. Large things that fly, zoom, spin or move at different speeds when scrolling are what triggers it most.
+
+Three more rules for everyone:
+
+- What moves by itself for more than five seconds needs a way to pause it.
+- Nothing may flash more than three times a second. This can trigger seizures.
+- No information may exist only in the movement.
+
+## Describing it for the developers
+
+"Make it nice and smooth" cannot be built. Write five things: **what** moves, **trigger**, **from where to where**, **duration and curve**, and **with reduced motion**. For example: "The detail view opens when the card is tapped. It grows from the card to full width, 300 ms, ease-out. Closing: 200 ms, ease-in. Reduced: fade, 150 ms."
+
+If you cannot fill in the third part, you do not know yet what the movement should explain.

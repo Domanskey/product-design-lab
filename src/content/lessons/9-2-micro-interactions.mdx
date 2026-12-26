@@ -1,0 +1,207 @@
+---
+id: "9.2"
+title: Micro-interactions
+module: 9
+order: 2
+minutes: 35
+topics:
+  - micro-interactions
+summary: "Design the small moments: what starts them, what rules apply, what people see, and how they feel after the hundredth time."
+objectives:
+  - Break a micro-interaction into its four parts
+  - Design the feedback for success, waiting and failure
+  - Judge whether a playful moment serves people or a number
+situation: |-
+  At your dentist's there are two light switches in the waiting room. One gives a soft click, and the light is on. The other one is a glass plate, very elegant. You touch it. Nothing. You touch it again. After a second the light goes on, and then off again.
+
+  "You have to wait," says the receptionist. "It's thinking."
+
+  An old man comes in, touches the plate, waits, touches it. On, off. He looks at you. "Broken?"
+
+  "No," you say. "It just doesn't tell you anything."
+
+  Both switches do the same thing. One of them has been in millions of homes for a hundred years, and nobody has ever praised it. The other one won a design prize. What does the old one know that the glass plate does not?
+firstTry:
+  component: Decide
+  title: Repair the glass plate
+  intro: You may change only one thing. The light still needs a second to come on.
+  data:
+    scenes:
+      - id: a
+        text: People touch it twice because nothing happens.
+        choices:
+          - text: 'A sign: "Please touch only once."'
+            verdict: partial
+            feedback: It helps those who read it. A sign on a light switch is an admission.
+          - text: The plate glows softly at once when it is touched, and ignores further touches until the light is on.
+            verdict: strong
+            feedback: "Now it says immediately: I noticed you. And the rule protects against the second touch. Feedback and a rule, that is all it took."
+          - text: A pleasant sound as soon as the light is on.
+            verdict: weak
+            feedback: The sound comes when the light comes. The gap in between, in which the doubt arises, remains.
+          - text: A faster lamp.
+            verdict: partial
+            feedback: That would be the best of all, if you can get one. If not, you have to bridge the second.
+    debrief: The old switch answers in the same moment, in your fingertip. A delay is not bad as long as somebody says "I got it".
+case:
+  company: Duolingo makes the streak easier
+  story: |-
+    The language app Duolingo counts the days in a row on which you practice: the streak. According to the company, learners who reach seven days are 2.4 times more likely to come back the next day than those without a streak.
+
+    Then the team noticed something strange. Many people practiced on two days in a row and still had no streak. The reason was a rule: the day only counted if you reached your daily goal. Whoever had chosen the most ambitious goal failed most often. Almost 40 percent of these cases came from the highest level.
+
+    So the most motivated people were punished. The team separated the two: from now on, one lesson was enough for the streak, and the daily goal was shown next to it.
+  question: Which of the four parts did they change? And why did they not simply make the flame prettier?
+  takeaway: |-
+    They changed a rule. The trigger, the picture and the reward stayed the same. The team tested it against the old version. According to Duolingo, the number of learners with a streak of seven or more days grew by more than 40 percent.
+
+    The number of 2.4 needs a second look. People with a streak come back more often. But perhaps they have a streak *because* they are more eager anyway. Only the test with two groups shows that the change had an effect. And one question the text leaves open: do these people learn more, or do they only open the app more often?
+  caveat: The company reports on its own feature. An easier rule naturally makes more streaks, so the 40 percent partly measures the new rule itself. Whether a streak motivates or puts pressure on you is something many users experience differently.
+  sources:
+    - title: "Improving the streak: Forming habits one lesson at a time, Duolingo Blog"
+      url: https://blog.duolingo.com/improving-the-streak/
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: A save button that you can trust
+    intro: A fictional notes app. The button works, but people press it twice, are unsure, or lose their text. Set trigger, rules and feedback.
+    data:
+      variant: save-button
+      brief: "Try the button out before you change it. Think of the three moments: noticed, working on it, finished or not. Then the rules: what if someone presses twice, or if there is no connection?"
+      debrief: "Most of the settings that you changed were rules and words, not effects. Confetti was the only effect to choose from, and it was wrong. An even better solution would save by itself. Then you would need new rules: how often, and how do you get an older version back?"
+projectStep:
+  prompt: |-
+    Choose the most important small moment of your project, the one on which trust or doubt depends. Take it apart into the four parts.
+
+    Then design the feedback for all three moments, including the failure.
+  artifact:
+    type: micro
+    title: A key micro-interaction
+  buildsOn:
+    - "6.5"
+    - "8.1"
+    - "9.1"
+  fields:
+    - id: the-moment-and-why-this-one
+      label: The moment, and why this one
+      rows: 2
+    - id: trigger
+      label: Trigger
+      rows: 1
+    - id: rules
+      label: Rules
+      hint: Double press, no connection, changed mind
+      rows: 4
+    - id: feedback
+      label: Feedback
+      hint: "Noticed, working on it, finished, failed: with real words"
+      rows: 5
+    - id: the-fiftieth-time
+      label: The fiftieth time
+      hint: What gets shorter, what disappears?
+      rows: 2
+  rubric:
+    - Do the rules cover at least three "what if" cases?
+    - Does the first reaction come immediately?
+    - Does the feedback reach people who do not see or hear it?
+    - Is it still pleasant the fiftieth time?
+  example: |-
+    **Moment (Paid).** Sending the reminder. This is where the courage is needed (Sofia: "I press and then feel sick").
+
+    **Trigger.** Button "Send to Studio Falk".
+
+    **Rules.** It is only really sent after ten seconds. Until then it can be stopped. A second press does nothing. Without a connection it stays as a draft and is *not* sent later by itself, since the client may have paid by then. If the bank reports the payment in these ten seconds, it stops by itself.
+
+    **Feedback.** *Noticed:* the button becomes "Sending in 10 seconds" with "Stop". *Finished:* "Sent at 9:14. If you get an answer, it will be in your email." *Failed:* "Not sent. Your text is still here." *Screen reader:* each status is announced once, but not every second.
+
+    **Fiftieth time.** The ten seconds stay. The sentence about the answer disappears after the third time.
+  exampleWhy: 'The most important design decision is a rule: ten seconds in which you can change your mind. It answers a feeling from the interviews. "Not sent later by itself" prevents the most serious mistake from lesson 6.5.'
+fieldTask:
+  prompt: "Take three things in your home that respond to you: the washing machine, the elevator, the key fob. For each one: trigger, rule, feedback. Which one leaves you in doubt?"
+  minutes: 10
+videos:
+  - id: ZBLRzsmLy5w
+    title: Why Microinteractions are Important for UX
+    channel: NNgroup
+    minutes: 2.8
+    why: Why small interactions matter, with examples.
+    watchFor: Which purpose from the video does your key moment have?
+    checkedOn: 2026-12-26
+  - id: cCWYiCMEQDk
+    title: The Psychology Behind Duolingo's Streak
+    channel: Tarek Reslan
+    minutes: 3.5
+    why: The psychology behind the streak from the case.
+    watchFor: Which effect do you find helpful, and which one questionable?
+    checkedOn: 2026-12-26
+readings:
+  - title: Microinteractions in user experience
+    url: https://www.nngroup.com/articles/microinteractions/
+    publisher: Nielsen Norman Group
+    why: The four parts explained with many examples.
+    checkedOn: 2026-12-26
+  - title: Improving the streak
+    url: https://blog.duolingo.com/improving-the-streak/
+    publisher: Duolingo Blog
+    why: The case in the words of the team, with a chart.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: People press the save button twice. Which two of the four parts do you look at?
+    a: "Feedback: is there an immediate reaction? And rules: does a second press do any harm?"
+  - q: Something takes two seconds. What do people have to see?
+    a: "At once: noticed. During it: working on it. Afterwards: finished, or failed with a next step."
+  - q: Saving is celebrated with confetti. What is wrong?
+    a: The strength does not fit the importance. What happens forty times a day needs a quiet confirmation.
+  - q: You are planning a streak. Which question do you ask first?
+    a: What do people gain from it, and what happens to those who take a break? If the answer is only good for our numbers, change it.
+  - q: '"People with a streak come back 2.4 times more often." Does the streak cause this?'
+    a: Not necessarily. Perhaps the more eager ones have streaks. Only a comparison of two random groups can show it.
+---
+
+A **micro-interaction** is a single small moment with one job: switching something on, liking something, saving, pulling to refresh. You hardly notice them when they are good. The sum of them makes the difference between "it works" and "I like using it".
+
+## The four parts
+
+The designer Dan Saffer describes them with four parts. With these, you can take any small moment apart.
+
+<Flow caption="The four parts of a micro-interaction, shown on a save button." items={[["Trigger", "What starts it? The person presses, or a condition is met"], ["Rules", "What happens, and what must not? Press twice, save once"], ["Feedback", "What do you see, hear, feel? 'Saving', 'Saved'"], ["Loops", "And next time? Shorter, different, or never again?"]]} />
+
+**Trigger.** A person starts it (a tap) or the system does (a new message). If it is the system, ask whether the person wants to be interrupted at this moment.
+
+**Rules.** The invisible part, and the most important one. What happens with a double press? Without a connection? If someone changes their mind halfway? Most annoying moments have no missing animation, but a missing rule.
+
+**Feedback.** Show what has happened, as briefly as possible. The first reaction must come within about a tenth of a second. Then it feels as if you had moved the thing yourself.
+
+**Loops and modes.** What changes with repetition? The first "like" may explain itself. The fiftieth should not.
+
+## Three moments of feedback
+
+Every action with a delay has three moments. If one of them is missing, people press again.
+
+1. **Noticed.** At once. The button gives way or changes.
+2. **Working on it.** From about one second on. "Saving …"
+3. **Finished, or not.** "Saved." Or: "Not saved. Your text is still here. Try again."
+
+Choose the strength of the feedback by the importance. Saving happens forty times a day: a small tick. Passing an exam happens once: here you may celebrate.
+
+And never rely on one channel. Color alone is not seen by everyone, sound is switched off, vibration is not noticed on a table. For screen readers, "Saved" has to be *announced*, not just displayed.
+
+## Habits, streaks and little rewards
+
+Small moments can form habits: a trigger, an easy action, a reward, and again the next day. This is how brushing your teeth works. This is also how gambling machines work.
+
+So ask three questions about every playful element:
+
+- **What does the person gain** if they come back every day? Or is it only good for our number?
+- **What happens when they stop?** Can they pause without being punished?
+- **Would we explain it openly?** "We are counting your days so that you are afraid of losing them." If this sentence embarrasses you, change the mechanism.
+
+More on this in lesson 10.5.
+
+## When not to add anything
+
+The best micro-interaction is sometimes none. If the result can be seen immediately, you do not need a message on top of it. Whoever moves a card can see that it has been moved. The change itself is the feedback, and a message would only get in the way.
+
+Be sparing with delight. A joke when loading is funny three times. A sound that you cannot turn off will cost you the user, on the train.
+
+And first repair what is missing before you polish what is there. A lovely heart animation in an app that loses texts is an insult.

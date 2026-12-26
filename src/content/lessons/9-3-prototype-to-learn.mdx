@@ -1,0 +1,316 @@
+---
+id: "9.3"
+title: Prototype to learn
+module: 9
+order: 3
+minutes: 37
+topics:
+  - prototyping
+summary: Build the cheapest thing that answers your question, and throw it away with a clear conscience.
+objectives:
+  - Choose the fidelity by the question
+  - Build a prototype that can be tested without help
+  - Decide which parts to fake
+  - Plan what you want to learn before you build
+situation: |-
+  Two teams at the same company have two weeks. Both are to find out whether carers would dictate their notes instead of typing them.
+
+  Team A builds. They connect speech recognition and design eleven screens in high resolution. On the last day it is finished, almost. Dictation does not work in the dialect of the region. The test is postponed.
+
+  Team B borrows a dictation device from the 1990s from someone's uncle. They hang it around the neck of a carer called Yusuf. In the evening, one of them types up the tape.
+
+  After two days they know: Yusuf never dictates in the patients' rooms. "I can't talk *about* Mrs. Lenz while she is lying there." He only does it in the car.
+
+  Which of them built the better prototype?
+firstTry:
+  component: Sort
+  title: How finished does it have to be?
+  intro: Six questions about the dictation app. For which ones is something rough enough?
+  data:
+    groups:
+      - id: rough
+        label: Rough is enough
+      - id: real
+        label: It has to look or feel real
+    cards:
+      - id: a
+        text: Would they use it at all, and where?
+        answer:
+          - rough
+        why: A dictation device answers this in two days.
+      - id: b
+        text: In which order do they want to tell things?
+        answer:
+          - rough
+        why: Paper cards or a conversation are enough.
+      - id: c
+        text: Do they find the button while they are wearing gloves?
+        answer:
+          - real
+        why: Size, position and resistance matter. This needs a real device.
+      - id: d
+        text: Do they trust the text that the app has made?
+        answer:
+          - real
+        why: They have to see a text that looks real, with typical mistakes. It can be faked.
+      - id: e
+        text: Do they understand the words in the menu?
+        answer:
+          - rough
+        why: A sheet of paper with the menu is enough.
+      - id: f
+        text: How annoying is a wait of four seconds?
+        answer:
+          - real
+        why: You cannot feel four seconds on paper.
+    debrief: '"Real" does not mean "programmed". For question d, someone in the next room could type the text. What matters is what people experience, not how it is made.'
+case:
+  company: A piece of wood in a shirt pocket
+  story: |-
+    In the early 1990s, small computers for the pocket were a big topic, and several of them failed. Jeff Hawkins, the founder of Palm, wanted to know if he would really carry such a thing around with him and use it.
+
+    Before the real device existed, he had a model made of wood, in the size of the planned device. It could do nothing. He carried it around with him. In meetings he took it out and pretended to write notes on it, with a chopstick as a pen. He also counted how many steps he needed for the most common tasks.
+
+    The PalmPilot that came of it was small, quick and cost 299 dollars. It became a success. The wooden model is in a museum today.
+  question: What can a piece of wood find out that a survey of 1,000 people could not?
+  takeaway: |-
+    Whether you *reach for it*. In a survey people say whether they like the idea. The wood showed when he took it out, whether it bothered him in his pocket, and what he wanted to do first. It answered one question, and he had turned up just one dial: the size.
+
+    Notice also what he did not test. He was the inventor, and he wanted it to work. A piece of wood in the pocket of its inventor says less than one in the pocket of a nurse. It was a good first step, and not proof.
+  caveat: The story has been told very often and has grown rounder in the telling. The museum confirms the model, the chopstick and the meetings. The success had other reasons too, such as the synchronization with the computer and the price.
+  sources:
+    - title: The PalmPilot, Computer History Museum
+      url: https://www.computerhistory.org/revolution/mobile-computing/18/321
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Which prototype for which question?
+    intro: "A fictional city wants to introduce shared grills in its parks. You unlock them with your phone. Budget for all the tests together: 100 points. Choose what you build for each question."
+    data:
+      meters:
+        - id: budget
+          label: Budget
+          start: 100
+        - id: learn
+          label: Learned
+          start: 0
+      scenes:
+        - id: s1
+          text: "**Question 1: would people use a shared grill that strangers have used before?**"
+          choices:
+            - text: Put a normal grill in the park for one Saturday, with a brush, a sign and one of you sitting nearby.
+              verdict: strong
+              feedback: 'You see who comes, who turns around, and what they do first. They look at the grid. Many ask: "Who cleans it?"'
+              next: s2
+              effects:
+                budget: -10
+                learn: 30
+            - text: A clickable prototype of the app for 12 people.
+              verdict: partial
+              feedback: They find their way around well. Nobody in the living room sees a dirty grid. You have answered another question.
+              next: s2
+              effects:
+                budget: -25
+                learn: 8
+            - text: Build one grill with an electronic lock.
+              verdict: weak
+              feedback: After six weeks it is standing there, and the lock is great. The question about the dirt comes up on the first day. You could have had it for the price of a brush.
+              next: s2
+              effects:
+                budget: -60
+                learn: 20
+        - id: s2
+          text: "**Question 2: do people understand how to unlock it?** You know now that they arrive in groups, with their hands full."
+          choices:
+            - text: A cardboard box with a code on the grill, and linked screens on a phone. Outside, with shopping bags.
+              verdict: strong
+              feedback: Three of five look for the code at the back. One person has wet hands. You would not have seen either of these at a desk.
+              next: s3
+              effects:
+                budget: -15
+                learn: 30
+            - text: The same screens in a quiet room.
+              verdict: partial
+              feedback: The words are understandable. That is useful. The bags, the sun and the wet hands are missing.
+              next: s3
+              effects:
+                budget: -10
+                learn: 15
+            - text: Show it in a presentation and ask if it is clear.
+              verdict: weak
+              feedback: '"Yes, sure." Everybody nods. Nobody had to do it.'
+              next: s3
+              effects:
+                budget: -5
+                learn: 2
+        - id: s3
+          text: "**Question 3: how long are people willing to wait until the lock opens?** The technicians say it will take between 2 and 8 seconds."
+          choices:
+            - text: Someone opens it by remote control after 2, 5 and 8 seconds. On the phone it says "Opening".
+              verdict: strong
+              feedback: With 8 seconds, four of five pull at the lid. With "Opening" and a sound, 5 seconds are fine. You can now tell the technicians a number.
+              next: end
+              effects:
+                budget: -15
+                learn: 30
+            - text: 'Write the seconds on a sheet of paper: "Imagine that this takes 5 seconds."'
+              verdict: weak
+              feedback: Nobody can imagine 5 seconds. Everyone says, "That's okay."
+              next: end
+              effects:
+                budget: -2
+                learn: 2
+            - text: Wait for the finished lock and measure it then.
+              verdict: partial
+              feedback: You will get an exact answer when it is too late to change anything.
+              next: end
+              effects:
+                budget: -40
+                learn: 15
+      ends:
+        - id: end
+          title: Three questions, three prototypes
+          text: "Compare the two meters. The best answers were also cheap ones here. This is not always the case, but surprisingly often. Each of them turned up a different dial: first the reality of the place, then the interaction, then the time."
+      debrief: "Look at what never appeared in the good answers: a finished app. After three questions, you know that the cleaning matters more than the lock. If you had begun with the app, you would have found that out last."
+projectStep:
+  prompt: |-
+    Build the prototype for your project. The question comes from your bet in lesson 5.5, the screens from Modules 6 and 7, and the words from Module 8.
+
+    You can use Figma, a slide program with links, or paper. All three are good enough. It has to be possible to carry out the task from your main flow, with at least one wrong turn.
+  artifact:
+    type: prototype
+    title: Clickable prototype
+  buildsOn:
+    - "5.5"
+    - "6.3"
+    - "7.7"
+    - "8.3"
+  fields:
+    - id: the-question
+      label: The question
+      hint: We want to find out whether … We will see it by …
+      rows: 2
+    - id: what-i-built-and-with-what
+      label: What I built, and with what
+      hint: Which dials did I turn up?
+      rows: 3
+    - id: what-is-faked
+      label: What is faked
+      rows: 2
+    - id: the-path
+      label: The path
+      hint: Start, steps, wrong turn, end
+      rows: 5
+    - id: link-or-where-it-is
+      label: Link, or where it is
+      rows: 1
+    - id: trial-run
+      label: Trial run
+      hint: With whom, and what broke?
+      rows: 2
+  rubric:
+    - Does the prototype have a question that could be answered with "no"?
+    - Is only the necessary dial turned up?
+    - Are all the words and data real and consistent?
+    - Was there a trial run?
+  example: |-
+    **Question (Clinic Queue).** We want to find out whether people who are late change their appointment themselves instead of calling. We will see it by whether four out of five manage it in under two minutes, without help.
+
+    **Built.** Seven linked screens in Figma, on a phone. Content and look turned up, technology not at all. In addition, a printed letter with a code.
+
+    **Faked.** Any code works. There are always the same two alternative times.
+
+    **Path.** Letter → enter the code → "Today, 10:20" → "I'll be late" → 20 minutes → new time → check → confirmation with a number. *Wrong turn:* "I can't come" → cancel → Back.
+
+    **Link.** In my files, "Queue prototype v2".
+
+    **Trial run.** With my flatmate. On the letter it said Tuesday, on the screen Thursday. He thought he had the wrong letter. Corrected.
+  exampleWhy: The letter is part of the prototype, because the real task starts with it. The trial run found exactly the kind of contradiction that would have ruined all five tests.
+fieldTask:
+  prompt: Build a prototype for something physical in your home, such as a key rack or a shopping list on the fridge. Use cardboard and tape, and use it for two days. What did you not expect?
+  minutes: 20
+videos:
+  - id: LfbLRT4QtWs
+    title: "#4:  An Introduction to Pretotyping: The Palm Pilot Examples"
+    channel: "The Right It: Video lessons by Alberto Savoia"
+    minutes: 9.2
+    why: Alberto Savoia on the wooden model and on what he calls pretotyping.
+    watchFor: What is the difference between his "pretotype" and a prototype?
+    checkedOn: 2026-12-26
+  - id: 2tmb1fbRkJ8
+    title: When is High-fidelity Worth It?
+    channel: NNgroup
+    minutes: 3.5
+    why: When is the effort of high fidelity worth it?
+    watchFor: Which of the reasons applies to your project?
+    checkedOn: 2026-12-26
+readings:
+  - title: "UX prototypes: low fidelity vs. high fidelity"
+    url: https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/
+    publisher: Nielsen Norman Group
+    why: Goes through the dials one by one.
+    checkedOn: 2026-12-26
+  - title: Paper prototyping
+    url: https://www.nngroup.com/articles/paper-prototyping/
+    publisher: Nielsen Norman Group
+    why: Why paper is still worth it, and how to test with it.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: What do you write down before you build a prototype?
+    a: The question it has to answer, and what you will see if the answer is yes or no.
+  - q: You want to know if anyone would carry the device around with them. Which dials do you turn up?
+    a: Only size and weight. It does not have to be able to do anything. A piece of wood is enough.
+  - q: Your idea needs artificial intelligence that does not exist yet. How do you test it?
+    a: A person behind the curtain gives the answers. That way you learn what a good answer would be.
+  - q: The prototype looks finished, and the boss wants to launch it. What do you say?
+    a: It has no error handling, no real data and no protection. It was built to answer a question. This is the answer.
+  - q: Which dial is almost always worth turning up?
+    a: The content. Real words, names and numbers cost little and show problems that placeholders hide.
+---
+
+A **prototype** is something you build in order to learn. It is not an early version of the product. It is a **question that you can touch**. Whoever forgets this builds too much, too late, and cannot throw it away.
+
+So begin with a sentence before you build anything: **"We want to find out whether … . We will see it by … ."**
+
+## Fidelity has several dials
+
+**Fidelity** says how close to the finished product something is. It is not one dial, but at least four:
+
+- **Look.** Pencil or finished design?
+- **Interaction.** Do you flip pages by hand, or does it react?
+- **Content.** Placeholder, or real names and numbers?
+- **Technology.** Is there something behind it, or is someone sitting behind it?
+
+Turn up only the dial that your question needs. Leave the rest rough. For almost every question, you should turn up the **content**. Real words cost little and change a lot.
+
+<Table caption="First the question, then the tool." head={["You want to know", "Build", "Time"]} rows={[["Does anyone want this?", "An imitation with things that exist: phone, paper, chat", "Hours"], ["Do they understand the way?", "Paper, or simple linked screens", "Half a day"], ["Do they find and understand everything?", "Clickable prototype with real words", "One to three days"], ["Does it feel right? Gesture, speed", "Coded, only this one part", "Days"], ["Does it last in everyday life?", "Simple real version for a few people", "Weeks"]]} />
+
+## Faking it on purpose
+
+You do not have to build what people cannot see.
+
+- **Person behind the curtain.** You type the answers that "the system" gives. Suitable for anything that is supposed to seem intelligent.
+- **Fixed path.** Only one route works. The others say, "Not in this test."
+- **Finished data.** The search always finds the same three things, whatever is typed in.
+
+Decide beforehand what happens when someone leaves the fixed path. A friendly "What did you expect here?" often brings more than the path itself.
+
+Say at the beginning that it is a trial and that not everything works. This does not spoil the test, and it takes the pressure off. If people entrust you with real data or make real decisions, they have to know what is behind it.
+
+## Building it so that it can be tested
+
+1. **Write the task first.** "Your bus is late. Let the clinic know." Then build only what is needed for it, plus one or two wrong turns.
+2. **A realistic starting point.** The letter in the hand, not the home page.
+3. **Real content that hangs together.** If the date is Tuesday on one page and Friday on the next, you will test confusion.
+4. **An end.** People have to notice that they are done.
+5. **Try it out on somebody** the day before. You will find a dead end. Everyone does.
+
+## Rough or polished?
+
+A rough prototype invites criticism. A polished one gets politeness and comments about colors. So stay rough for as long as you can. Polished pays off if you test trust, feeling or details, or if you have to convince somebody who cannot imagine anything.
+
+## When not to build one
+
+If you can ask a question by *looking*, look. If the thing itself is quickly built and easy to take back, build it for real.
+
+And beware of the prototype that is so good that someone says: "Great, let's launch it." Nobody thought about errors, data protection or 10,000 people at once. Write "Prototype" on it, visibly. Then throw it away, and keep what you have learned. Write it down on the same day.

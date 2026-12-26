@@ -1,0 +1,322 @@
+---
+id: "9.4"
+title: Design with AI
+module: 9
+order: 4
+minutes: 38
+topics:
+  - ai-assisted-design
+summary: Use AI tools for breadth and speed, and bring the judgment yourself.
+objectives:
+  - Decide which design tasks you can hand to AI
+  - Spot the typical weaknesses of generated screens
+  - Write a brief that contains the context
+  - Check a result before others rely on it
+situation: |-
+  "Make me a dashboard for a beekeeper," Lionel types. Eleven seconds later it is there. Four cards with large numbers at the top, a purple gradient, a chart that rises, a list called "Recent Activity".
+
+  "Wow," says Lionel. "I would have needed two days for that."
+
+  You show it to his aunt. She has 40 colonies. She looks at it for a long time.
+
+  "What does 'Total Honey: 1,284' mean?" she asks. "Kilos? This year?" She taps on the chart. "Why does it go up? In winter nothing goes up." Then: "Where do I write down that number 17 has lost its queen? That's the only thing I ever write down. With gloves on."
+
+  The screen has everything that a dashboard has. What was missing when Lionel typed his sentence?
+firstTry:
+  component: Sort
+  title: Hand it over, or do it yourself?
+  intro: Eight tasks on the beekeeper project. What could an AI tool do for you well, what only with you checking it, and what not?
+  data:
+    groups:
+      - id: give
+        label: Hand it over, take a quick look
+      - id: check
+        label: "Together: check carefully"
+      - id: self
+        label: Do it yourself
+    cards:
+      - id: a
+        text: Twenty different names for a button
+        answer:
+          - give
+        why: Breadth is cheap, and you recognize the good one yourself.
+      - id: b
+        text: Find out what the aunt really writes down
+        answer:
+          - self
+        why: It has never stood in front of her beehives. It can only guess, and it guesses convincingly.
+      - id: c
+        text: Sort 40 interview notes into topics
+        answer:
+          - check
+        why: Good as a second opinion after your own. It likes to smooth over what is strange, and the strange is what is valuable.
+      - id: d
+        text: Three variants of a layout as a starting point
+        answer:
+          - give
+        why: Good for warming up, as long as you do not fall in love with the first one.
+      - id: e
+        text: Decide whether the reminder is worth building
+        answer:
+          - self
+        why: This is weighed up with goals, money and people. You are responsible for it.
+      - id: f
+        text: A clickable prototype from your sketch
+        answer:
+          - check
+        why: Fast and useful. Check the states, words and contrasts.
+      - id: g
+        text: Invent five interview partners to replace real ones
+        answer:
+          - self
+        why: No. Invented people confirm what you believe. Use real ones.
+      - id: h
+        text: Find spelling mistakes in the interface
+        answer:
+          - give
+        why: It is good at that. A second pair of eyes that never gets tired.
+    debrief: "A rule of thumb: hand over what you can check faster than do yourself. Keep what you cannot check, because you would have to know the answer already."
+case:
+  company: Nielsen Norman Group sends AI tools to work
+  story: |-
+    In 2025 the researchers of Nielsen Norman Group wanted to know what AI tools are worth in a real project. They took a task they had already solved themselves: redesigning a profile page for participants of their online courses.
+
+    They gave the tools three kinds of briefs. First a short one with only the goal. Then a detailed one with components, style and states. Then one with a sketch or a design as well.
+
+    The short brief led to very different results. Several tools built something like a page in a social network, because of the word "profile". With the detailed brief, the results came close to the human design. But in the details there was a lack: weak grouping, too many colors, poor contrast, uneven spacing.
+  question: The best results came from the briefs with a finished design attached. What is the catch?
+  takeaway: |-
+    The article says it with some irony: if you can attach the design, you have already done most of the design work. The quality came from the brief. The tools translated it.
+
+    The mistake with "profile" is the most instructive one. A person would have asked: "Profile for whom?" The tool did not ask, but chose the most common meaning. So look for the words in your brief that can mean two things. "Dashboard" was one of them for Lionel.
+  caveat: The test looked at one task, at certain tools and at one moment. These tools change every few months, so individual weaknesses may have been fixed by the time you read this. The dependence on a good brief is likely to last longer.
+  sources:
+    - title: AI Prototyping in Real Design Contexts, Nielsen Norman Group
+      url: https://www.nngroup.com/articles/ai-prototyping/
+      checkedOn: 2026-12-26
+practice:
+  - component: SpotIssues
+    title: Review a generated screen
+    intro: "This is what Lionel's tool produced (rebuilt as fictional practice material). Check it for the aunt: 40 colonies, thick gloves, bright sun, and one thing that she writes down."
+    data:
+      brief: |-
+        She is standing in front of colony 17 and has seen that the queen is missing. She has 20 seconds.
+
+        Mark what is typical of a generated screen and does not help her. Not everything in it is bad.
+      screen: '<div class="m-frame"><div class="m-bar"><span class="m-h" data-spot="welcome" data-label="Headline: Welcome back, Beekeeper!">Welcome back, Beekeeper! 👋</span><span class="m-small" data-spot="search" data-label="Search field for a colony">Search colony</span></div><div class="m-grid"><div class="m-card" data-spot="cards" data-label="Four equal cards: Total Honey 1,284, Active Hives 40, Productivity 94%, Growth 12.5%"><b>1,284</b><div class="m-small">Total Honey</div><b>94%</b><div class="m-small">Productivity</div><b>+12.5%</b><div class="m-small">Growth</div></div><div class="m-card" data-spot="chart" data-label="Rising line chart: Hive Performance, January to June"><div class="m-small">Hive Performance</div><div class="m-img">↗ Jan to Jun</div></div></div><p class="m-sub">Recent Activity</p><div class="m-row m-between" data-spot="list" data-label="List: Hive 17 inspected, 2 h ago"><span>Hive 17 inspected</span><span class="m-small m-faint" data-spot="faint" data-label="Pale gray time: 2 h ago">2h ago</span></div><div class="m-row"><span class="m-btn2" data-spot="add" data-label="Small button at the bottom: + Add">+ Add</span><span class="m-btn" data-spot="insights" data-label="Large button: Generate AI Insights">✨ Generate AI Insights</span></div></div>'
+      issues:
+        - id: cards
+          severity: critical
+          title: Numbers without a unit or a reason
+          why: 1,284 what? Productivity compared to what? They are invented and look important. The largest things on the screen are those that say the least.
+          fix: 'Delete them. If numbers, then hers: "3 colonies need attention".'
+        - id: chart
+          severity: major
+          title: A chart because there is always one
+          why: It rises because rising looks good. A beekeeper sees at once that it is not true.
+          fix: Leave it out, or show something she decides with, such as when each colony was last checked.
+        - id: add
+          severity: critical
+          title: The only important action is the smallest one
+          why: She came to write something down. "Add" what? And with gloves she will not hit it.
+          fix: 'Large, at the top: "Note for colony 17", with "Queen missing" as a ready-made choice.'
+        - id: insights
+          severity: major
+          title: A function nobody ordered
+          why: The loudest button belongs to something she did not ask for and that does not say what it does.
+          fix: Remove it.
+        - id: faint
+          severity: major
+          title: Pale gray in bright sunlight
+          why: In the sun she will see nothing here. And when the last check was is quite important.
+          fix: 'Dark text, and a date: "Checked today, 10:15".'
+        - id: welcome
+          severity: minor
+          title: A greeting that takes up the best place
+          why: She has 20 seconds and knows what she is called.
+          fix: The best place belongs to colony 17.
+      fine:
+        - id: search
+          why: With 40 colonies a quick way to number 17 makes sense. It could be larger, or a row of numbers.
+        - id: list
+          why: What was last done where is useful. This part comes closest to her work.
+      debrief: "Imagine the same screen with real data. It would not get better. What is wrong is not the execution, but the pattern: she needs a notepad and got a control center. You only notice this if you know the aunt."
+  - component: Write
+    title: Write the better brief
+    intro: Now do what Lionel left out. Write a brief for the same tool, with everything you know about the aunt.
+    data:
+      task: Use the seven points from the theory. Write so that even a tool that does not ask any questions cannot go wrong on the important things.
+      fields:
+        - id: who-and-where-and-what-for
+          label: Who and where, and what for
+          rows: 3
+        - id: what-has-to-be-on-it-in-what
+          label: What has to be on it, in what order
+          rows: 5
+          hint: With real words
+        - id: what-not-to-do
+          label: What not to do
+          rows: 2
+        - id: limits-and-states
+          label: Limits and states
+          rows: 4
+        - id: how-i-check-the-result
+          label: How I check the result
+          rows: 3
+      rubric:
+        - Would a stranger know from your brief who is standing where?
+        - Are the words on the screen already decided?
+        - Do you exclude the usual surplus?
+        - Do you ask for at least two states besides the normal one?
+        - Can you check the result with something other than taste?
+      example: |-
+        **Who, what for.** A beekeeper, 61, standing outdoors in front of one of 40 beehives. Bright sun, thick gloves, phone in her left hand. In 20 seconds she wants to record what she has seen at this colony.
+
+        **On it, in this order.** 1. "Colony 17", very large, with arrows to 16 and 18. 2. "What did you see?" with six large buttons: Queen missing, Queen seen, Brood, Little food, Mites, Everything fine. 3. "Say it" (record). 4. "Last time: May 2, everything fine."
+
+        **Not.** No statistics, no charts, no greeting, no gradient, no menu, no AI function.
+
+        **Limits, states.** Phone, one column. Buttons at least 64 pixels high, 12 apart. Black on white, contrast at least 7:1. Also show: saved without a connection ("Saved on this phone"), and after a tap "Queen missing, 10:15. Undo".
+
+        **Check.** On my phone, outside at noon, with gardening gloves. Can I do it in 20 seconds? Then with the aunt.
+      exampleWhy: The six buttons come from what she writes down, not from what an app usually offers. The contrast is higher than required, because of the sun. The test with gardening gloves costs nothing.
+projectStep:
+  prompt: |-
+    Finish Module 9. Use an AI tool for one task on your project, if you have access to one: variants of a screen, names, a prototype from your sketch. If you have none, write the brief all the same and check it with a person.
+
+    Record what you handed over, what you changed and what you decided yourself. In your portfolio, this honesty is a strength.
+  artifact:
+    type: ai-notes
+    title: "Working with AI: brief and review"
+  buildsOn:
+    - "7.7"
+    - "9.3"
+  fields:
+    - id: the-task-and-why-i-handed-ov
+      label: The task, and why I handed over this one
+      rows: 2
+    - id: my-brief
+      label: My brief
+      hint: With context, limits and what not to do
+      rows: 7
+    - id: what-came-back
+      label: What came back
+      hint: Good, wrong, surprising
+      rows: 4
+    - id: what-i-changed-or-rejected
+      label: What I changed or rejected
+      rows: 3
+    - id: what-i-would-not-hand-over
+      label: What I would not hand over
+      rows: 2
+  rubric:
+    - Does the brief contain knowledge from your research?
+    - Did you check the result with the list and not only by feeling?
+    - Is it clear what is yours?
+    - Did you keep personal data out of it?
+  example: |-
+    **Task (Leftovers).** Ten different ways of showing "one dish from three things". I had been looking at my own sketch for too long.
+
+    **Brief.** "Marta, 38, stands in the kitchen at 17:40, a child is pulling at her sleeve. She has typed in cauliflower, chickpeas and cream. She wants to know within five seconds whether it will work. Show the dish with the time and what she already has. Do not show: photos, stars, calories, similar recipes. Ten approaches that differ in principle, each in two sentences."
+
+    **Back.** Seven were recipe cards in different colors. One was good: "Show first what she does *not* need to buy." One suggested a video.
+
+    **Changed.** "You already have everything" is now the first line. The rest I threw away.
+
+    **Not handed over.** Which food is still safe to eat. A confident wrong answer could make somebody ill. That comes from the food authority's list.
+  exampleWhy: One of ten ideas was used. That is a normal and honest yield. The limit is not set by technology but by the harm that a mistake could do.
+fieldTask:
+  prompt: Ask an AI tool for a design or a text on a subject you know very well, such as your hobby or your hometown. Mark everything that sounds right and is wrong. Remember this feeling for subjects that you do not know well.
+  minutes: 15
+videos:
+  - id: XavthHrTjIY
+    title: "AI-Assisted Prototyping: Promise and Pitfalls"
+    channel: NNgroup
+    minutes: 5.5
+    why: The researchers from the case summarize what the tools can and cannot do.
+    watchFor: Which weakness would you have overlooked yourself?
+    checkedOn: 2026-12-26
+  - id: orvtAMGBgPE
+    title: "Outcome-Oriented Design: The Era of AI Design"
+    channel: NNgroup
+    minutes: 3.6
+    why: A look at how the work could change if interfaces are generated for each person.
+    watchFor: What would still be the task of the designer?
+    checkedOn: 2026-12-26
+readings:
+  - title: AI prototyping in real design contexts
+    url: https://www.nngroup.com/articles/ai-prototyping/
+    publisher: Nielsen Norman Group
+    why: The test with all three kinds of briefs and pictures of the results.
+    checkedOn: 2026-12-26
+  - title: Promptframes
+    url: https://www.nngroup.com/articles/promptframes/
+    publisher: Nielsen Norman Group
+    why: A way of combining wireframes with instructions for AI tools.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: An AI tool delivers a beautiful dashboard in eleven seconds. What do you check first?
+    a: Whether the pattern fits the task at all. Then content, hierarchy, states, contrast and surplus.
+  - q: Which tasks can you hand to an AI tool without much risk?
+    a: Those whose result you can check faster than you could do them yourself, such as variants, names and proofreading.
+  - q: What belongs in a brief for an AI tool?
+    a: Who and where, what for, content in order, what not to do, limits, examples and states.
+  - q: A colleague wants to let the AI play five users, to save time. What do you say?
+    a: It repeats what is likely and confirms our assumptions. Use it to rehearse the interview, and then talk to real people.
+  - q: In a review somebody asks about a wrong number on your screen. "The AI wrote it." Is that enough?
+    a: No. Whoever hands something in is responsible for it. Check every number and every source beforehand.
+---
+
+AI tools can write text, produce layouts and build working prototypes. They have made one thing cheap that used to be expensive: **a first version**. What has not become cheap is knowing whether it is the right one.
+
+## What they are good at, and what they are not
+
+A language or image model has learned from very many examples. It produces what is *likely*. This explains its strengths and weaknesses at the same time.
+
+<Pair caption="The same property, two sides." weak="Do not rely on it for" strong="Good for" a={["Facts about your users", "Priorities and trade-offs", "The unusual, the exception", "Knowing when it is wrong"]} b={["Many variants quickly", "Getting past the empty page", "Usual patterns, tidy-up work", "Building your sketch"]} />
+
+Lionel got the *average dashboard*. It is right for no one, but nobody notices at first, since it looks so familiar.
+
+## Typical weaknesses of generated screens
+
+Go through this list with every result:
+
+- **The pattern does not fit.** A dashboard, although someone wants to write something down.
+- **Everything is equally important.** Four equal cards at the top, no leading role.
+- **Invented content.** Numbers without units, trends without a reason, names that sound nice.
+- **Only the good state.** No empty state, no error, no long name.
+- **Contrast and grouping.** Light gray text, things that belong together lie far apart.
+- **Same look.** It could belong to any product.
+- **Surplus.** Functions that nobody ordered, because they are usually there.
+
+## A brief that contains the context
+
+The tool does not know what you know. A good brief for it looks like a good brief for a colleague who begins today:
+
+1. **Who and where.** "A beekeeper, 61, outdoors, thick gloves, bright sun."
+2. **What for.** "In 20 seconds she wants to note what she has seen at one colony."
+3. **What has to be on it, and in what order.** With real words.
+4. **What not to do.** "No statistics, no gradient, no navigation."
+5. **Limits.** "Phone, one column, buttons at least 60 pixels high, contrast 4.5:1."
+6. **Examples.** Your sketch, your style guide.
+7. **States.** "Also show: no connection, colony not found."
+
+If you can write this down, you have already done most of the design. That is not a joke, it is the point. The brief is the thinking. The tool does the drawing.
+
+If you want breadth, leave parts open on purpose and ask for five *different* approaches. If you want precision, attach a sketch.
+
+## Working with it responsibly
+
+- **Protect people.** Do not enter any names, recordings or health data unless this has been agreed and permitted. Ask what happens to the data.
+- **Check facts.** Every number, every quote, every source. Models make up what is missing, in the same confident tone.
+- **Rights and origin.** Find out what your company allows, and say openly where you used AI.
+- **Test with real people.** A model that plays a user is not a user.
+- **You sign.** "The AI did that" is not an answer in a review.
+
+## When the product itself contains AI
+
+Then you design with something that is sometimes wrong. People need to see what it is based on, correct it easily, and be able to do without it. Show uncertainty: "Probably", with a reason, is better than a false certainty. And plan the case in which it is wrong first. It will come.
+
+## When not to use it
+
+When you want to learn something. If you have never set a page yourself, let the tool be. You would not notice what is wrong with it. And not in the first ten minutes of a new problem. Whoever sees a finished screen first can no longer think of another one.
