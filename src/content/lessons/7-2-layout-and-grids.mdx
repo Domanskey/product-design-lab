@@ -1,0 +1,196 @@
+---
+id: "7.2"
+title: Layout and grids
+module: 7
+order: 2
+minutes: 35
+topics:
+  - layout--grid
+summary: Use distance to show what belongs together, and a small scale of steps so that everything lines up without effort.
+objectives:
+  - Use distance to group things
+  - Set up a spacing scale and stick to it
+  - Build a layout that survives small and large screens
+  - Spot broken alignment
+situation: |-
+  You are looking at the form of a small insurance company together with your colleague Irmgard, who has been processing claims for 30 years.
+
+  "Look at this," she says, and points at the screen. Under the word "Email" there is a gap, then a field, then right below it, almost touching it, the word "Phone". "Every week somebody writes their phone number in the email field. I always thought that people were not reading carefully."
+
+  You measure it. 14 pixels from the word to its own field. 6 pixels to the field above.
+
+  So "Phone" is closer to the wrong field than to the right one. For nine years, Irmgard has been correcting something that eight pixels could have prevented.
+firstTry:
+  component: Decide
+  title: Which field does the word belong to?
+  intro: You may change only one thing on the form. What helps most?
+  data:
+    scenes:
+      - id: a
+        text: People enter their phone number in the email field.
+        choices:
+          - text: Make the word "Phone" bold.
+            verdict: weak
+            feedback: It becomes louder but stays in the wrong place. People will now see even more clearly what belongs to the wrong field.
+          - text: Reduce the gap to its own field to 4 pixels and increase the gap to the field above to 24.
+            verdict: strong
+            feedback: Now the distance tells the truth. What is close belongs together. Nobody has to read or think.
+          - text: Draw a line between the entries.
+            verdict: partial
+            feedback: It separates them clearly, but a form with ten fields gets nine lines. Space does the same job without adding anything.
+          - text: 'Add an error message: "Please enter a valid email address."'
+            verdict: weak
+            feedback: It catches the mistake after it has been made. That is good as a safety net, but the cause stays.
+    debrief: Your eye groups by distance before you read a single word. If the distance and the meaning contradict each other, the distance wins.
+case:
+  company: GOV.UK has numbers for empty space
+  story: |-
+    Hundreds of teams build services for the British government. They do not know each other, and yet everything should look as if it came from one hand. So their common design system does not only specify colors and buttons, but also distances.
+
+    There is a scale with numbered steps. A team writes "spacing 6" and not "30 pixels". On small screens, step 6 becomes 20 pixels, and on large ones 30. The smallest steps, from 0 to 3, are the same on all screens.
+
+    There are therefore two kinds: a responsive scale that adapts, and a static one that always stays the same.
+  question: Why do the large distances shrink on a phone, while the smallest ones stay as they are?
+  takeaway: |-
+    Because they do different jobs. Large gaps separate sections. On a phone, 60 pixels would be a large part of the screen, and 40 already separate clearly. Small gaps hold things together, such as a word and its field. Five pixels are five pixels, and if you make them smaller, things touch.
+
+    What matters is not the size, but that the order stays the same: small, medium, large. If you name steps and not pixels, you can change a decision in a single place. You will meet this idea again in lesson 11.2, under the name of design tokens.
+  caveat: This is a rule and not a study. It shows how a large organization keeps things consistent, but not that these particular values are better than others.
+  sources:
+    - title: Spacing, GOV.UK Design System
+      url: https://design-system.service.gov.uk/styles/spacing/
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: Give the form some order
+    intro: A fictional form in which the distances contradict the meaning. Set them so that you can see the groups at a glance, even if you cannot read the words.
+    data:
+      variant: spacing
+      brief: "Start with the smallest distance: word to field. Then the next larger one. Only use steps from the scale. Look at it from two meters away at the end."
+      debrief: If you now double all of the values, the groups stay visible. If you make all of them equal, they vanish. It is the relation that counts. Irmgard would have had nine quieter years.
+projectStep:
+  prompt: |-
+    Give your key screen a spacing scale and a layout. Decide which distance is used for what, and how the screen changes when there is more space.
+
+    These decisions are the first part of your small style guide.
+  artifact:
+    type: layout
+    title: Spacing and layout
+  buildsOn:
+    - "7.1"
+  fields:
+    - id: my-scale
+      label: My scale
+      hint: Which steps, and what is each one for?
+      rows: 4
+    - id: groups-on-the-key-screen
+      label: Groups on the key screen
+      hint: What belongs together, and what separates it?
+      rows: 3
+    - id: left-edges
+      label: Left edges
+      hint: How many are there, and which ones?
+      rows: 1
+    - id: narrow-and-wide
+      label: Narrow and wide
+      hint: What changes, and at which point?
+      rows: 3
+  rubric:
+    - Are the distances inside a group always smaller than the ones around it?
+    - Are there no more than eight steps?
+    - Do you manage with two or three left edges?
+    - Does the change on wide screens follow the content?
+  example: |-
+    **Scale (Leftovers).** 4: icon and word. 8: title and explanation. 16: between fields, and padding at the edge. 24: inside a card. 40: between sections. I do not need more.
+
+    **Groups.** The three input fields are one group (16 apart). The button belongs to them, but it gets 24, because something new happens there. "Or take a photo" is 40 below, because it is a different way.
+
+    **Edges.** One, at 16. Only the word on the button is centered.
+
+    **Narrow and wide.** From about 700 pixels the dish moves to the right of the input. You can change an ingredient and see what happens. The input stays 420 wide, because nobody writes a longer word than "cauliflower".
+  exampleWhy: "Each step has a job, not only a number. The change on wide screens has a benefit: you see cause and effect side by side."
+fieldTask:
+  prompt: Take a screenshot of a form or settings page. Draw boxes around things that seem to belong together, judging only by distance. Does this match the meaning?
+  minutes: 10
+videos:
+  - id: ohF93_k3IMk
+    title: You'll Regret NOT Using The 8pt Grid in Figma (UI/UX Beginner Tutorial)
+    channel: Tim Gabe
+    minutes: 7.9
+    why: Shows how to work with an 8-point grid in a design tool.
+    watchFor: When does he deviate from multiples of 8?
+    checkedOn: 2026-12-26
+readings:
+  - title: Proximity principle in visual design
+    url: https://www.nngroup.com/articles/gestalt-proximity/
+    publisher: Nielsen Norman Group
+    why: Many good and bad examples of the most important layout rule.
+    checkedOn: 2026-12-26
+  - title: Layout
+    url: https://design-system.service.gov.uk/styles/layout/
+    publisher: GOV.UK Design System
+    why: Columns and line length, with reasons.
+    checkedOn: 2026-12-26
+  - title: Responsive web design basics
+    url: https://web.dev/articles/responsive-web-design-basics
+    publisher: web.dev
+    why: How breakpoints follow from content.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: People fill in the wrong field. What do you check first?
+    a: The distances. A label must be clearly closer to its own field than to the one above.
+  - q: A form looks like one lump, although there are two sections. What do you change?
+    a: Make the gap between the sections clearly larger than the gap between the fields.
+  - q: Why use a scale such as 4, 8, 16, 24 instead of your eye?
+    a: Fewer decisions, clear differences between steps, and everyone on the team gets the same result.
+  - q: How do you find a breakpoint?
+    a: Start narrow and make it wider until the content looks wrong. Not according to a list of devices.
+  - q: A screen looks restless. What do you count?
+    a: The left edges and the different distances. Reduce both.
+---
+
+## Close means: belongs together
+
+This is the most important rule about layout, and it has a name: **the principle of proximity**. We see things that are close to each other as a group. You do not need boxes, lines or colors for this, only different distances.
+
+The rule for it is simple: **the space inside a group is smaller than the space around it.** Always, at every level. The word is closer to its field than to the next field. The field is closer to the next field than to the next section.
+
+<Fig caption="Distances in three steps: 4 inside, 16 between fields, 40 between sections. You can see the groups without a single line.">
+<svg viewBox="0 0 560 250" role="img" aria-label="Form with labels close to their fields, more space between fields, and even more space between two sections. The distances 4, 16 and 40 are marked."><text x="30" y="24">Name</text><rect x="30" y="30" width="260" height="30" class="f-fill"/><text x="30" y="92">Email</text><rect x="30" y="98" width="260" height="30" class="f-fill"/><text x="30" y="196">Street</text><rect x="30" y="202" width="260" height="30" class="f-fill"/><g class="f-line"><path d="M310 24 H330 M310 30 H330 M310 60 H330 M310 80 H330 M310 128 H330 M310 182 H330 M320 60 V80 M320 128 V182"/></g><text x="342" y="32">4: label and field</text><text x="342" y="75">16: field to field</text><text x="342" y="160">40: section to section</text></svg>
+</Fig>
+
+## A scale instead of a feeling
+
+If you choose every distance by eye, you will have 13, 14, 17 and 22 pixels after a week. It looks restless, and nobody knows why. So limit yourself to a few steps. A widely used **spacing scale** is based on 4 or 8:
+
+**4 · 8 · 12 · 16 · 24 · 32 · 48 · 64**
+
+The numbers are not magic. The advantage is that you only have to choose between *eight* values, and neighbors clearly differ from each other. Is 16 too tight? Take 24. You will not spend any time on 19.
+
+It also makes conversations with developers easier. "Level 5" cannot be misunderstood.
+
+## Grid and alignment
+
+A **grid** divides the page into columns to which everything is aligned. Often it is 12 columns on large screens, 4 on phones. Twelve can be divided by 2, 3, 4 and 6.
+
+But you do not align things because of the grid. You do it for the eye, which looks for **edges**. Every edge that several things share gives calm. Every additional edge costs a bit of attention. Count the left edges on your screen: two or three are fine. With seven, it falls apart.
+
+Centered text is an example of this. Each line has a different beginning. For a headline that is fine, for a paragraph it is not.
+
+## Small and large screens
+
+Do not design for certain devices, but for **amounts of space**. Begin narrow, with one column. Then pull the window wider until it looks wrong. At this point the layout has to change. That point is called a **breakpoint**. Where it is depends on your content, not on the latest phone.
+
+Three questions for the jump:
+
+- **What moves next to each other?** Things you want to compare.
+- **What stays narrow?** Text. A line across the whole screen cannot be read.
+- **What changes its order?** Nothing, if possible. Whoever uses the keyboard goes through the page in the original order.
+
+<Table caption="What to look for when a layout 'somehow does not look right'." head={["You see", "Often the cause is", "Try"]} rows={[["Restless", "Too many different distances", "Only values from the scale"], ["Everything is one lump", "Inside and outside gaps are the same", "Double the outside gap"], ["Falls apart", "Too many left edges", "Align to two edges"], ["Feels cramped", "Too little padding in the box", "At least as much inside as between the elements"]]} />
+
+## When not to follow the grid
+
+A grid is a tool, not a law. A round icon sometimes has to be moved by one pixel, because it only *looks* centered then. Trust your eye here.
+
+And more space is not always better. If someone compares 60 orders every day, generous spacing means scrolling. Tight can be friendly, as long as the *relations* are right: 2 inside, 8 outside.

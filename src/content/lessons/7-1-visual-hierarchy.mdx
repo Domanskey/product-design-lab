@@ -1,0 +1,213 @@
+---
+id: "7.1"
+title: Visual hierarchy
+module: 7
+order: 1
+minutes: 37
+topics:
+  - visual-foundations
+  - visual-hierarchy
+summary: Lead the eye to what matters, with size, weight, color and space, and give one thing the leading role.
+objectives:
+  - Explain what people will see first, second and third on a screen
+  - Make one action clearly lead
+  - Use size, weight, contrast and space on purpose
+  - Test a hierarchy in five seconds
+situation: |-
+  The parking machine at the hospital has a new screen. It shows the time, the date, the weather, the logo, three tariffs, a photo of the hospital, "Welcome!" in five languages and two buttons of the same size: "Cancel" on the left in green, "Pay" on the right in gray.
+
+  You are standing behind a man whose wife is giving birth. He looks at the screen. His eyes wander from the logo to the sun to the green button. He presses it. The machine starts again from the beginning.
+
+  "I did press the green one," he says.
+
+  Someone from the technical service explains to you that everything is on there. "All the information is available." He is right. How is it possible that everything is there and the man still does not find it?
+firstTry:
+  component: Decide
+  title: What should be loudest?
+  intro: You may make exactly one thing on the parking machine large. Which one?
+  data:
+    scenes:
+      - id: a
+        text: The man has put in his ticket. He wants to get to the third floor.
+        choices:
+          - text: The logo of the hospital, so that he knows where he is.
+            verdict: weak
+            feedback: He knows where he is. A logo is never the reason why somebody is standing in front of a machine.
+          - text: '"4.50 euros" and right next to it "Pay".'
+            verdict: strong
+            feedback: "The amount and the action answer the only two questions that he has: how much, and what do I do? They belong together."
+          - text: The instructions, with four numbered steps.
+            verdict: partial
+            feedback: Well meant. But whoever is in a hurry does not read any steps. If the amount and the button are clear, you hardly need instructions.
+          - text: All of it, a bit larger.
+            verdict: weak
+            feedback: If everything grows, the relation between the things stays the same. Only differences lead the eye.
+    debrief: Hierarchy means that something else has to become quieter. That is the hard part, because behind every element there is somebody who finds it important.
+case:
+  company: Citibank and three checkboxes
+  story: |-
+    In August 2020 Citibank wanted to pay 7.8 million dollars in interest to lenders of the company Revlon. In the payment program Flexcube there was a trick for this. You entered the repayment of the whole loan and redirected the principal to an internal account, so that it did not leave the bank.
+
+    There were three fields for the internal account: "principal", "front" and "fund". The person doing it filled in only "principal". That sounded right. In fact, all three were needed.
+
+    Three people checked the payment. The last one wrote: "looks good, please proceed. Principal is going to wash." The next morning almost 900 million dollars had left the bank.
+  question: Three people looked at the same screen, and all of them were satisfied. What did the screen not show them?
+  takeaway: |-
+    The consequence. The most important fact at that moment was: "900 million dollars will leave the bank." This was apparently not what stood out on the screen. They saw fields with technical names and compared them with their belief about what they meant. Three people with the same wrong belief are not three checks.
+
+    A good hierarchy for a check puts the result at the top, large, in words: how much, to whom, from which account. The fields that lead there belong below. So ask of every confirmation screen: could someone who is mistaken notice it here?
+  caveat: "The bank said it was human error, and it was a badly prepared process as well. How things went on: a court first let the lenders keep about 500 million dollars. In September 2022 an appeals court decided in favor of the bank."
+  sources:
+    - title: Citibank just got a $500 million lesson in the importance of UI design, Ars Technica
+      url: https://arstechnica.com/tech-policy/2021/02/citibank-just-got-a-500-million-lesson-in-the-importance-of-ui-design/
+      checkedOn: 2026-12-26
+    - title: Citigroup wins appeal in $500 million Revlon transfer case, American Banker
+      url: https://www.americanbanker.com/articles/citigroup-wins-appeal-in-500-million-revlon-transfer-case
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: Make one thing lead
+    intro: A fictional payment screen. Everything has the same weight, and "Cancel" is louder than "Pay". Change size and style until someone can check the amount at a glance and knows what to do.
+    data:
+      variant: hierarchy
+      brief: 'Before you move anything, say the sentence: "Whoever opens this screen wants to know … first and then …". Then change one thing at a time, and squint in between.'
+      debrief: You probably needed to make more things quieter than louder. The amount leads, because the person has to check it before acting. If the button were larger than the amount, people would pay faster and check less.
+projectStep:
+  prompt: |-
+    Choose the key screen of your project. It is the one that will carry your case study, and you will improve it in every lesson of this module.
+
+    Take the wireframe from lesson 6.4 and decide on the hierarchy. You can draw it in a tool of your choice and link it. The decisions belong here in words.
+  artifact:
+    type: key-screen
+    title: "Key screen: hierarchy"
+  buildsOn:
+    - "6.4"
+  fields:
+    - id: the-sentence
+      label: The sentence
+      hint: Whoever opens this screen wants to know … first and then …
+      rows: 2
+    - id: level-1-the-leading-role
+      label: "Level 1: the leading role"
+      hint: What is it, and what makes it lead?
+      rows: 2
+    - id: level-2-supporting-roles
+      label: "Level 2: supporting roles"
+      rows: 3
+    - id: level-3-background
+      label: "Level 3: background"
+      rows: 2
+    - id: five-second-test
+      label: Five-second test
+      hint: Whom did you ask, and what did they say?
+      rows: 3
+    - id: link-to-the-design-if-there
+      label: Link to the design (if there is one)
+      rows: 1
+  rubric:
+    - Is there exactly one thing on level 1?
+    - Does each level use no more than two or three tools?
+    - Does it still work without color?
+    - Did a real person see it for five seconds?
+  example: |-
+    **Sentence (Clinic Queue).** Whoever opens this screen wants to know if they will be seen soon, and then decide whether to leave home now.
+
+    **Level 1.** "About 25 minutes" in very large type, with a lot of space around it.
+
+    **Level 2.** "Your number: B 14", bold, in normal size. The button "I'll be late", with an outline. It is needed, but most people do not need it.
+
+    **Level 3.** Name of the clinic, "As of 10:05", telephone number. Small, but dark enough to read.
+
+    **Five seconds.** My neighbor, 68: "It's about waiting. 25 minutes. And I could say that I'm late." She did not remember the number, and she asked if 25 minutes were certain. So I will write "20 to 30 minutes".
+  exampleWhy: The button is deliberately not filled, because the screen is about knowing and not about doing. The test led to a change in the content, not only in the look.
+fieldTask:
+  prompt: Photograph a ticket machine, a menu or a timetable. Squint at the photo. Write down what you see first, second and third. What should have been first?
+  minutes: 10
+videos:
+  - id: 8OTbyWndY9M
+    title: Visual Hierarchy
+    channel: NNgroup
+    minutes: 4
+    why: The basics of visual hierarchy with examples.
+    watchFor: Which tool do they show that you use least?
+    checkedOn: 2026-12-26
+  - id: YUMdv4yFlQU
+    title: Visual Design Principles in Action
+    channel: NNgroup
+    minutes: 6
+    why: Visual principles applied to real pages.
+    watchFor: Which principle can you find on your own key screen?
+    checkedOn: 2026-12-26
+readings:
+  - title: Visual hierarchy in UX
+    url: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+    publisher: Nielsen Norman Group
+    why: Defines the term and explains the tools one by one.
+    checkedOn: 2026-12-26
+  - title: 5 principles of visual design in UX
+    url: https://www.nngroup.com/articles/principles-visual-design/
+    publisher: Nielsen Norman Group
+    why: Scale, hierarchy, balance, contrast and Gestalt in one place.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Everything on a screen seems equally important. What do you do first?
+    a: "Write the sentence: who opens this wants to know X first and then do Y. Then make everything else quieter."
+  - q: Three filled buttons are next to each other. What do you change?
+    a: Fill only the one that most people need. Give the others an outline or make them text.
+  - q: How do you test a hierarchy without any tools?
+    a: Squint, show it for five seconds, or view it without color. What still stands out is your real hierarchy.
+  - q: A table with 200 rows. Should one row stand out?
+    a: Usually not. People compare here, so calm and alignment matter more than emphasis.
+  - q: What should lead on a screen where somebody confirms a large payment?
+    a: "The thing that has to be checked: how much, to whom. In words, large, above the button."
+---
+
+People do not read a screen. They look at one spot, jump to the next one, and stop when they think they have found what they need. **Visual hierarchy** is the order in which they see things. It exists on every screen. The only question is whether you have decided on it.
+
+## The five tools
+
+These are the **foundations of visual design**. All of them work by *difference*.
+
+- **Size.** The strongest signal. Large is important.
+- **Weight and contrast.** Dark on light stands out, light gray steps back.
+- **Color.** One colored thing among gray ones attracts attention. Ten colored things attract none.
+- **Position.** What is at the top and at the beginning of the line is seen first.
+- **Space.** An object with a lot of empty space around it looks important. Things that are close to each other seem to belong together.
+
+You do not need all five at once. Two differences are usually enough. A large, bold, red, underlined headline in capitals is shouting.
+
+<Fig caption="The same four elements. On the left the eye wanders. On the right it has a path: amount, button, rest.">
+<svg viewBox="0 0 560 230" role="img" aria-label="Two parking machine screens. Left: logo, welcome, amount and two equal buttons, all the same strength. Right: large amount 4.50, one filled button Pay, small text link Cancel."><g class="f-line" fill="none"><rect x="10" y="10" width="250" height="210" rx="6"/><rect x="300" y="10" width="250" height="210" rx="6"/></g><g class="f-fill"><rect x="26" y="26" width="218" height="34"/><rect x="26" y="70" width="218" height="34"/><rect x="26" y="114" width="218" height="34"/><rect x="26" y="168" width="104" height="36"/><rect x="140" y="168" width="104" height="36"/></g><text x="38" y="48">City Hospital</text><text x="38" y="92">Welcome!</text><text x="38" y="136">Amount: 4.50 euros</text><text x="52" y="191">Cancel</text><text x="176" y="191">Pay</text><text x="318" y="42" class="f-soft">City Hospital</text><text x="318" y="102" font-weight="700" style="font-size:44px">4.50 €</text><rect x="318" y="130" width="214" height="46" class="f-hot"/><text x="410" y="158" class="f-on">Pay</text><text x="318" y="204" class="f-soft">Cancel</text></svg>
+</Fig>
+
+## First decide, then design
+
+Hierarchy does not begin in the design tool. It begins with a sentence: **"Whoever opens this screen wants to know X first and then do Y."** You have this order already from your wireframes in lesson 6.4.
+
+Then assign three levels. No more:
+
+1. **The leading role.** One thing. The amount, the next appointment, the headline.
+2. **The supporting roles.** What people need to act: the button, two or three facts.
+3. **The background.** Everything that has to be there but that nobody looks for: conditions, date, logo.
+
+If you have four things on level 1, you have none.
+
+## Buttons: one leads
+
+Per screen, **one** action gets the filled button. The others get an outline, or are only text. This is not decoration. The filled button says: "Most people go on here."
+
+Be careful with the opposite. If you make "Accept all" large and green, and "Decline" small and gray, you are using hierarchy *against* people. It is the same tool. Ask yourself: am I leading them where they want to go, or where we want them to go?
+
+## Test it in five seconds
+
+Three quick tests that cost nothing:
+
+- **Squint.** Close your eyes until everything is blurred. What still stands out? That is your real hierarchy.
+- **Five seconds.** Show the screen to someone for five seconds. "What was it about? What could you do?"
+- **Turn it gray.** Without color, is it still clear what leads? If not, it only works for people who see colors as you do.
+
+## When a clear hierarchy is wrong
+
+Not every screen needs a star. In a table with 200 flights, all the rows should be equal, because the person is comparing. Here **calm** is better than emphasis: good alignment and few lines. The same is true for tools in which experts work all day.
+
+And sometimes slowing down is right. When someone transfers a large sum, it is not the button that should lead but the thing that has to be checked: to whom, and how much?

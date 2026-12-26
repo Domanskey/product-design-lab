@@ -1,0 +1,278 @@
+---
+id: "7.5"
+title: Icons and interface craft
+module: 7
+order: 5
+minutes: 37
+topics:
+  - icons
+  - interface-design
+summary: Use icons that people understand, and give every control the details that make it feel reliable.
+objectives:
+  - Decide when an icon needs a word
+  - Test an icon without giving it away
+  - Spot weak controls in an interface
+  - Check size, states and alignment before handover
+situation: |-
+  In the tractor's new control system everything is done with symbols. "Language-independent," says the manufacturer. The farmer, Mrs. Oduya, 58, sits in the cab, and you sit next to her on the fold-down seat.
+
+  There are nineteen symbols on the screen. A snail. A drop with an arrow. Something that could be a comb. "This one raises the harrow," she says, and presses the comb. The light goes on.
+
+  "And the snail?"
+
+  "No idea. I pressed it once, in the first week. Then the tractor drove very slowly, and I couldn't get it to stop. I had to phone my son."
+
+  She has covered it with a piece of tape.
+
+  Under the tape is a very useful function. What was the snail missing?
+firstTry:
+  component: Sort
+  title: Do you need a word?
+  intro: Seven icons in a photo app for grandparents. Which ones could stand alone, and which ones need a word next to them?
+  data:
+    groups:
+      - id: alone
+        label: Understandable on its own
+      - id: word
+        label: Needs a word
+    cards:
+      - id: a
+        text: Magnifying glass for "Search"
+        answer:
+          - alone
+        why: One of the very few that nearly everybody knows. A word does not hurt all the same.
+      - id: b
+        text: Heart
+        answer:
+          - word
+        why: Like, save, favorites, health? Each app uses it differently.
+      - id: c
+        text: House for "Home"
+        answer:
+          - alone
+        why: Widely known. In an app about flats it would be ambiguous.
+      - id: d
+        text: Three dots
+        answer:
+          - word
+        why: It says "there is more", but not what. For rare things that is acceptable, for important ones it is not.
+      - id: e
+        text: Arrow pointing up out of a box
+        answer:
+          - word
+        why: Share, export, upload? Even professionals mix this one up.
+      - id: f
+        text: Printer for "Print"
+        answer:
+          - alone
+        why: A thing that looks like what it does.
+      - id: g
+        text: Clock
+        answer:
+          - word
+        why: History, reminder, opening times, wait? In one test, nobody pressed it.
+    debrief: If you hesitated, a grandmother will hesitate longer. The list of icons that are understood without a word is very short. When in doubt, write the word.
+case:
+  company: A clock that nobody pressed
+  story: |-
+    The researchers of Nielsen Norman Group watched people on a website that had a clock in its main navigation. Behind it was something useful: a list of the pages you had looked at most recently.
+
+    Everyone recognized the drawing. It was clearly a clock. But what does a clock mean in a navigation bar? Opening times? An appointment? How long something takes?
+
+    Not one of the participants clicked on it.
+
+    In the same article, the researchers list icons that nearly everyone understands. The list is remarkably short. They name the house, the printer and the magnifying glass.
+  question: People recognized the clock and still did not know what it meant. What is the difference, and how would you have found it before the launch?
+  takeaway: |-
+    Recognizing answers "what is drawn here?". Understanding answers "what will happen when I press it?". A test that only asks the first question would have been passed by the clock with full marks.
+
+    You would have found it with the second question: "What do you expect to happen?" Five people and ten minutes would have been enough. And the repair would have been cheap: the words "Recently viewed" next to it. The function was good. It was invisible, although everybody could see it.
+  caveat: The article gives neither the number of participants nor the name of the website. It is an observation from practice. The advice to add words is supported by many tests, but here you only see one.
+  sources:
+    - title: Icon Usability, Nielsen Norman Group
+      url: https://www.nngroup.com/articles/icon-usability/
+      checkedOn: 2026-12-26
+practice:
+  - component: SpotIssues
+    title: Check the controls
+    intro: The screen of a fictional app with which neighbors can lend each other things. It works. But it does not feel reliable.
+    data:
+      brief: |-
+        Mrs. Oduya's neighbor wants to return a borrowed drill and write a short message.
+
+        Mark controls that make her guess, miss or doubt. Leave alone what is well made. There are some things that look plain and are right.
+      screen: '<div class="m-grid"><div class="m-frame"><div class="m-bar"><span data-spot="back" data-label="Arrow with the word Back">‹ Back</span><span data-spot="icons" data-label="Three icons without words: arrow, clock, star">⤴ ◷ ☆</span></div><div class="m-h" data-spot="title" data-label="Title: Drill, borrowed from Emil">Drill, borrowed from Emil</div><p class="m-small" data-spot="due" data-label="Line: back by Friday, 12 May">Back by Friday, 12 May</p><p data-spot="extend" data-label="Colored word: longer?" style="color:#2b6cb0">longer?</p><div class="m-row"><span class="m-btn2" data-spot="small" data-label="Very small button: Message" style="padding:1px 5px;font-size:11px">Message</span></div><span class="m-btn m-faint" data-spot="disabled" data-label="Gray button: Return">Return</span></div><div class="m-frame"><div class="m-h">Return</div><div class="m-row" data-spot="switch" data-label="Switch: everything complete, with a Save button below"><span>Everything complete</span><span class="m-btn2">◉ On</span></div><span class="m-input" data-spot="field" data-label="Field with the label above: Message to Emil">Message to Emil (optional)</span><div class="m-row"><span class="m-btn" data-spot="ok" data-label="Button: OK">OK</span><span class="m-btn2" data-spot="cancel" data-label="Button: Cancel">Cancel</span></div></div></div>'
+      issues:
+        - id: icons
+          severity: critical
+          title: Three icons that you can only guess
+          why: Share, history, favorites? Or send back, extend, rate? On a page about lending, each one is ambiguous.
+          fix: Words next to them, or put them under "More" with words. Ask whether the star is needed at all.
+        - id: extend
+          severity: major
+          title: You cannot see that you can press it
+          why: A colored word with a question mark. For Reto from lesson 7.4 it is ordinary text.
+          fix: 'A button or an underlined link: "Ask for more time".'
+        - id: small
+          severity: major
+          title: The area is too small
+          why: With a finger, and with work gloves even more so, she will hit the button underneath.
+          fix: At least 44 pixels high, and more distance to the next one.
+        - id: disabled
+          severity: critical
+          title: Locked, without a reason
+          why: She came for exactly this. The gray button does not say what is missing.
+          fix: 'Leave it active, or write below it: "Emil has to confirm the date first."'
+        - id: switch
+          severity: minor
+          title: A switch that needs saving
+          why: A switch promises to work at once. Here nothing happens until she presses the button below.
+          fix: 'A checkbox: "Everything is complete".'
+        - id: ok
+          severity: major
+          title: '"OK" does not say what happens'
+          why: Does it send the message, end the loan, or both?
+          fix: '"Return drill". Then she knows that it is finished afterwards.'
+      fine:
+        - id: back
+          why: Arrow and word, in the usual place. Well made.
+        - id: title
+          why: Says what it is about and to whom it belongs.
+        - id: due
+          why: Weekday and date. Many people only think in weekdays, others need the date.
+        - id: field
+          why: The label is there, and "optional" takes away the pressure.
+        - id: cancel
+          why: Clear and quieter than the main action.
+      rate: true
+      debrief: None of these points is a bug. Each one costs a second of doubt. Six seconds of doubt on a small screen are the difference between "I like using it" and "I'd rather call Emil".
+projectStep:
+  prompt: |-
+    Go through all the controls on your key screen with the list from the theory. Improve at least three of them.
+
+    Then decide on the icons: which ones do you use, which have words, and which did you delete?
+  artifact:
+    type: controls
+    title: Controls and icons
+  buildsOn:
+    - "7.1"
+    - "7.4"
+  fields:
+    - id: controls-on-the-key-screen
+      label: Controls on the key screen
+      hint: Each with size, states and wording
+      rows: 5
+    - id: three-improvements
+      label: Three improvements
+      hint: Before, after, reason
+      rows: 5
+    - id: icons
+      label: Icons
+      hint: Which ones, with or without a word? Which set?
+      rows: 3
+    - id: one-icon-tested
+      label: One icon tested
+      hint: What did people expect?
+      rows: 2
+  rubric:
+    - Are all the touch areas at least 44 pixels high?
+    - Does every button say what it does?
+    - Does every icon that is not among the very well-known ones have a word?
+    - Did you ask "What do you expect to happen?"
+  example: |-
+    **Controls (Leftovers).** Three fields, each 52 high, with the label above. "Show me one dish", 56 high, across the full width. "Take a photo instead", as a link, underlined, 44 high.
+
+    **Improvements.** 1. The button was gray until something was entered. Now it is active, and without an entry it says: "One thing is enough. What is in the fridge?" 2. The cross for deleting had 20 pixels. Now 44, the drawing stayed the same. 3. "Next" became "Show me one dish".
+
+    **Icons.** Only two, both from the same set: a camera with the words "Take a photo", and the cross in the field, with "Delete cauliflower" for screen readers. The chef's hat is gone.
+
+    **Tested.** The chef's hat. Three people: "Recipes?", "Premium?", "A restaurant?" It stood for "Suggest something". Now it says so.
+  exampleWhy: The gray button turned into a friendly hint. Three people gave three different answers to one icon, and deleting it was the right consequence.
+fieldTask:
+  prompt: Choose five icons from apps on your phone. Show them to somebody and ask what will happen when you press them. Write down the most surprising answer.
+  minutes: 10
+videos:
+  - id: 8R94Y51_Iok
+    title: Yes, Icons Need Text Labels
+    channel: NNgroup
+    minutes: 2.8
+    why: A short plea for words next to icons.
+    watchFor: What does the video say about words that only appear on hover?
+    checkedOn: 2026-12-26
+  - id: ZF_25i-be8k
+    title: Tips for Icon Usability
+    channel: NNgroup
+    minutes: 3.7
+    why: Tips for icons that people understand.
+    watchFor: Which test could you run today with three people?
+    checkedOn: 2026-12-26
+readings:
+  - title: Icon usability
+    url: https://www.nngroup.com/articles/icon-usability/
+    publisher: Nielsen Norman Group
+    why: The source of the case, with advantages and disadvantages of icons.
+    checkedOn: 2026-12-26
+  - title: Making clickable elements recognizable
+    url: https://www.nngroup.com/articles/clickable-elements/
+    publisher: Nielsen Norman Group
+    why: How people can tell what can be pressed.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: Everyone recognizes your icon as a clock, but nobody presses it. What did you forget to ask?
+    a: '"What do you expect to happen if you press it?" Recognizing the drawing is not understanding the function.'
+  - q: A colleague wants to remove the words under the icons, to make it tidier. What do you say?
+    a: Few icons are understood without words. Visible labels help everyone, above all on phones, where nothing can be hovered over.
+  - q: A button is gray, and people do not know why. Two solutions?
+    a: Say next to it what is missing, or leave it active and explain it when it is pressed.
+  - q: The drawing of the cross is 16 pixels. Does it have to be larger?
+    a: "Not necessarily the drawing, but the area that can be touched: at least about 44 pixels."
+  - q: When do you use a switch and when a checkbox?
+    a: A switch works at once. If the choice is only applied with "Save", use a checkbox.
+---
+
+## What an icon can do, and what it cannot
+
+An **icon** is a small picture that stands for a thing or an action. It is good at being *found again*: once you know that the trash can means delete, you see it faster than the word. It is bad at *explaining* something for the first time.
+
+That is why the most important rule is short: **icon plus word.** Always visible, not only when you move the mouse over it. On a phone there is no mouse.
+
+There are exceptions: magnifying glass, house, printer, the cross for closing. And tools that somebody uses for hours every day. But even there, the word has to be reachable.
+
+<Table caption="Three kinds of icons. The further down, the more urgently they need a word." head={["Kind", "Example", "Understood because"]} rows={[["Similar: shows the thing", "Printer, camera, calendar", "It looks like it"], ["Symbolic: shows something related", "Trash can for delete, cogwheel for settings", "You learned it at some point"], ["Arbitrary: a convention", "Three lines, share arrow, snail", "Somebody told you"]]} />
+
+## Testing an icon
+
+Do not ask "do you like it?" or "do you think this is a good icon for sharing?". With the second question, you have given away the answer. Ask instead:
+
+1. Show the icon without a word: **"What do you think this is?"**
+2. Show it on the screen: **"What do you expect to happen if you press it?"**
+3. Give a task: **"Send this photo to your sister."** Where do they look?
+
+If three of five people guess wrong, a more beautiful drawing will not help. Then take the word.
+
+## A set, not a collection
+
+Icons from five sources look like a ransom note. Take one set and pay attention to four things: the same **line thickness**, the same **corners**, the same **filling**, the same **visual size**. The last one is tricky. A circle and a square of 24 pixels do not look equally large. The square seems larger.
+
+## Interface design: the craft of small things
+
+**Interface design** is the work on everything that people touch: buttons, fields, switches, lists. The hierarchy, spacing, type and color of the last lessons come together here. People can seldom name good craft. They say "it feels solid".
+
+Check each control against this list:
+
+- **Can you see that it can be pressed?** A blue word among black words is a guess. A shape, an underline or an arrow is an answer.
+- **Is it large enough?** At least 44 pixels in height for fingers. The *area* counts, not the drawing.
+- **Does it have all its states?** Normal, touched, reached with the keyboard, disabled, in progress (lesson 6.5).
+- **Does it look like its siblings?** Same height, same corners, same behavior.
+- **Does it say what it does?** "Send invoice" and not "OK".
+- **Is it honest?** What looks like a switch works at once. What needs "Save" is a checkbox.
+
+<Pair caption="The same function. On the right it took half an hour longer to make." weak="Works" strong="Feels reliable" a={["Icon without a word", "Tap area of 24 pixels", "Nothing happens for a second", "Disabled button without a reason"]} b={["Icon and 'Delete photo'", "Tap area of 48 pixels", "Reacts at once, then 'Undo'", "'Choose a photo first'"]} />
+
+The last point deserves attention. A gray button that does not say what it is waiting for is a locked door without a sign. It is often better to leave it active and to explain what is missing when it is pressed.
+
+## When not to use an icon
+
+Not every line in a list needs a picture. If there are ten entries with ten icons, none of them stands out, and people read the words anyway. Use an icon if it makes something easier to find again, or if it carries a status that would otherwise only be a color.
+
+Do not invent a new one for something that already has a convention. And do not use humor for it. The snail was funny exactly once.

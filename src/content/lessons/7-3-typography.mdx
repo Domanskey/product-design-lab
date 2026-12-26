@@ -1,0 +1,230 @@
+---
+id: "7.3"
+title: Typography
+module: 7
+order: 3
+minutes: 35
+topics:
+  - typography
+summary: "Set text so that people can read it without noticing: size, line length, line height and clear levels."
+objectives:
+  - Set body text that is comfortable to read
+  - Build a type scale with few clear levels
+  - Judge a typeface by the task and not by taste
+  - Diagnose why a text feels exhausting
+situation: |-
+  Your aunt has got a letter from her health insurance: she is entitled to a cure at the seaside, four weeks, almost free. She has not applied. "I didn't read it to the end," she says. "It was so much."
+
+  You look at the web page. It really is not much, about 300 words. But they run across the entire screen, in thin gray letters, line after line after line, without a gap. The headings have the same size as the text. In the middle, in CAPITALS, it says IMPORTANT INFORMATION REGARDING YOUR DEADLINE.
+
+  You copy the text into an email, make it a bit larger, add headings and send it to her. After five minutes she calls. "Oh, *that's* what they meant! Why don't they write it that way?"
+
+  You did not change a word.
+firstTry:
+  component: Sort
+  title: What makes reading hard?
+  intro: Seven features of the web page. Which ones slow people down, and which ones help?
+  data:
+    groups:
+      - id: hard
+        label: Makes it harder
+      - id: easy
+        label: Makes it easier
+    cards:
+      - id: a
+        text: 160 characters in a line
+        answer:
+          - hard
+        why: At the end of the line, the eye has to find its way back to the beginning. If the way is long, it lands on the wrong line.
+      - id: b
+        text: A heading for each section
+        answer:
+          - easy
+        why: People look for the part that concerns them. Headings are the handles.
+      - id: c
+        text: A light weight in gray
+        answer:
+          - hard
+        why: It looks elegant on a designer's screen. In the sun, or at 70, it disappears.
+      - id: d
+        text: Space between paragraphs
+        answer:
+          - easy
+        why: The eye gets a rest and the thought gets an end.
+      - id: e
+        text: A whole sentence IN CAPITALS
+        answer:
+          - hard
+        why: All words become equally tall boxes. You read them more slowly, and it sounds like shouting.
+      - id: f
+        text: Line height one and a half times the size
+        answer:
+          - easy
+        why: Enough air for the eye to find the next line.
+      - id: g
+        text: The heading is the same size as the text
+        answer:
+          - hard
+        why: Without a clear difference nobody sees that something new begins.
+    debrief: None of this has to do with the choice of typeface. Beginners spend an hour choosing a typeface and one minute on the rest. The other way round is better.
+case:
+  company: GOV.UK makes the text on phones larger
+  story: |-
+    The British government has millions of readers, among them people who see badly, are tired, or have an old phone. Its design system has a type scale: a fixed list of sizes, each with its own line height.
+
+    The numbers show how carefully this was thought out. Each line height is a multiple of five pixels, so that lines, headings and gaps form an even rhythm.
+
+    For most pages the system also recommends a column of two thirds of the width. The reason given is not beauty. It is that lines should have no more than about 75 characters. Later, with version 6, the type on small screens was made *larger* than before.
+  question: Many designers make text smaller on a phone, because there is little space. Why did they do the opposite?
+  takeaway: |-
+    Because the problem on a phone is not a lack of space, but distance, light and movement. You can scroll as far as you like. But you cannot read more easily by scrolling. The team gives legibility and accessibility as the reason.
+
+    The second point is more general. The scale is a decision that has been written down and *can be changed*. When they learned something new, they changed one list, and hundreds of services can take it over. If every team had chosen its own sizes, there would be nothing to improve.
+  caveat: The page mentions testing on various devices, but it does not publish any results. The limit of 75 characters is a widespread rule of thumb. Others give ranges up to 90.
+  sources:
+    - title: Type scale, GOV.UK Design System
+      url: https://design-system.service.gov.uk/styles/type-scale/
+      checkedOn: 2026-12-26
+    - title: Layout, GOV.UK Design System
+      url: https://design-system.service.gov.uk/styles/layout/
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: Make the article readable
+    intro: A fictional article about herbs, set as badly as the letter from the insurance. Repair it with eight controls.
+    data:
+      variant: type
+      brief: Begin with the size of the body text, then the width, then the line height. Only then the headings. Watch how the number of characters per line changes when you change the size.
+      debrief: Did you notice that the settings depend on each other? Larger type shortens the line without touching the width. This is why you always begin with the size. Now read the article once again and see if you still notice the typography. If not, it is good.
+projectStep:
+  prompt: |-
+    Set up the type for your project: one typeface (at most two), four or five levels, and the four numbers. Then apply it to your key screen.
+
+    You can use typefaces from Google Fonts or the one that comes with the system. "System font" is a good answer, if you can say why.
+  artifact:
+    type: type
+    title: Type scale
+  buildsOn:
+    - "7.1"
+    - "7.2"
+  fields:
+    - id: typeface-and-why
+      label: Typeface, and why
+      hint: Which task does it fulfil?
+      rows: 2
+    - id: levels
+      label: Levels
+      hint: Size, weight, what for
+      rows: 5
+    - id: the-four-numbers
+      label: The four numbers
+      hint: Size, line length, line height, paragraph spacing
+      rows: 2
+    - id: tested
+      label: Tested
+      hint: On which device, at which enlargement, what broke?
+      rows: 3
+  rubric:
+    - Is the body text at least 16 pixels?
+    - Does each level have a job, and is it clearly different from the next one?
+    - Is there a reason for the typeface apart from taste?
+    - Did you test it with enlarged type?
+  example: |-
+    **Typeface (Clinic Queue).** Atkinson Hyperlegible. It was made for people with poor eyesight, and I, l and 1 are easy to tell apart. We show codes such as "B1I4".
+
+    **Levels.** 56 bold: the waiting time. 26 bold: title. 20 normal: text. 20 bold: labels and buttons. 17 normal: "As of 10:05". Nothing smaller, since many of the readers are over 65.
+
+    **Numbers.** 20 pixels, at most 60 characters, line height 1.5, 20 between paragraphs.
+
+    **Tested.** On my mother's phone, whose type is set to "very large". "About 25 minutes" broke into three lines and pushed the button off the screen. Now the number is on a line of its own, and "minutes" stands below it.
+  exampleWhy: The choice of typeface follows from the codes and the age of the people. The test with the mother's phone found something that would never have shown up on the designer's own screen.
+fieldTask:
+  prompt: Set the type size on your phone to the largest level and use it for ten minutes. Which app falls apart, and which one copes?
+  minutes: 10
+videos:
+  - id: uboGmQN21-8
+    title: Typography for beginners (UI Design Tutorial)
+    channel: GleanUX
+    minutes: 5.7
+    why: An introduction to typography for beginners.
+    watchFor: Which piece of advice in the video goes beyond the four numbers?
+    checkedOn: 2026-12-26
+readings:
+  - title: Typography
+    url: https://web.dev/learn/design/typography
+    publisher: web.dev
+    why: How to set type so that it works on all screens.
+    checkedOn: 2026-12-26
+  - title: Line length
+    url: https://practicaltypography.com/line-length.html
+    publisher: Butterick's Practical Typography
+    why: One page about the number that is most often ignored.
+    checkedOn: 2026-12-26
+  - title: Typography
+    url: https://designsystem.digital.gov/components/typography/
+    publisher: U.S. Web Design System
+    why: Clear recommendations with reasons, including line length.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: A text feels exhausting, but the words are good. What do you check?
+    a: Size, line length, line height, paragraph spacing. Then contrast and weight.
+  - q: The text runs across the whole wide screen. What do you do?
+    a: Limit the column to about 45 to 75 characters. The rest of the space may stay empty.
+  - q: Heading 17, text 16. What is wrong?
+    a: The difference is too small and looks like a mistake. Make a clear step, for example 20 or 22, or use bold.
+  - q: How do you choose a typeface for a product with codes?
+    a: Check whether I, l, 1 and O, 0 can be told apart, and if it has all the languages and weights you need.
+  - q: The label does not fit on the button. Do you make the type smaller?
+    a: No. Shorten the text. Type that is too small excludes people, and with enlarged type it would break anyway.
+---
+
+**Typography** is the way you set text. Good typography goes unnoticed. People only notice that they have understood something.
+
+## The four numbers that count
+
+If these are right, almost any typeface will work. If they are wrong, none will.
+
+1. **Size.** At least 16 pixels for body text. For long reading, 18 to 20 are good.
+2. **Line length.** 45 to 75 characters, including spaces. This means that the text column has a *maximum width*, even if the screen is wide.
+3. **Line height.** 1.4 to 1.7 times the size for body text. Headings need less, 1.1 to 1.3, otherwise they fall apart.
+4. **Paragraph spacing.** Clearly more than the line spacing, about one line.
+
+They depend on each other. If you make the line longer, it needs more height. If you make the text larger, the line gets shorter.
+
+<Pair caption="The same letter from the health insurance. No word was changed." weak="Exhausting" strong="Comfortable" a={["13 px, thin, light gray", "160 characters per line", "Line height 1.1", "Headings in CAPITALS, same size"]} b={["18 px, normal weight, dark", "65 characters per line", "Line height 1.5", "Headings in 24 px, bold"]} />
+
+## Few levels, clear differences
+
+A **type scale** is a small set of sizes. Multiply by a fixed factor, for example 1.25: 16, 20, 25, 31. The factor matters less than two rules:
+
+- **Use few.** Four or five levels are enough for almost every product.
+- **Make the difference visible.** 16 and 17 look like a mistake. 16 and 20 look like a decision.
+
+Size is not the only means. Bold at the same size is often enough for a small heading. Avoid using everything at once.
+
+<Stack caption="Five levels for a whole product. Each one has a job. If you need a sixth, ask what is wrong with the other five." items={[["31 bold", "Title of the page. Once per screen."], ["22 bold", "Sections"], ["18 normal", "Body text"], ["18 bold", "Labels, small headings, buttons"], ["15 normal", "Additional information. Never for something that has to be read."]]} />
+
+## Choosing a typeface
+
+Do not begin with "modern" or "friendly". Begin with the task:
+
+- **Are the characters easy to tell apart?** Look at I, l, 1 and O, 0. For codes and medicine this is vital.
+- **Does it have everything?** All languages of your users, bold, numbers of equal width for tables.
+- **Is it readable when small?** Open shapes, not too tight.
+- **Does it load quickly?** Every weight is a file. Two or three are enough.
+
+One typeface is enough for most products. If you use two, they should be clearly different: one for headings with character, one for text that stays in the background.
+
+A tip for numbers: in tables use **tabular figures**, so that the digits stand below each other, and align them to the right. Then you can see at a glance which amount is larger.
+
+## Test with real people and real devices
+
+Read your text on your phone, outside, at arm's length. Enlarge the type in the system settings to 200 percent. Many people have done this permanently. Read one paragraph aloud as well. If you lose your place, the line is too long or too tight. Does the text still wrap properly, or does it run out of the button?
+
+## When not to follow the rules
+
+A poster, a logo, a game: here typography may be loud, strange and hard to read. It then carries a feeling, not information.
+
+And tight tools for professionals need smaller type and shorter lines. A trader with six windows does not want 18 pixels. But let them choose.
+
+Do not shrink type to make something fit. If the text does not fit, it is too long. That is a job for lesson 8.1.

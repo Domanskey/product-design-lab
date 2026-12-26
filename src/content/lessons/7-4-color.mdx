@@ -1,0 +1,213 @@
+---
+id: "7.4"
+title: Color
+module: 7
+order: 4
+minutes: 38
+topics:
+  - color
+summary: Give colors jobs, check them with numbers, and never let color carry a message alone.
+objectives:
+  - Give every color one job
+  - Check contrast against the accepted limits
+  - Build a palette that works in light and dark
+  - Find messages that only color conveys
+situation: |-
+  The new water app for the canton is beautiful. Lakes in which you may swim are green, the others red. The type is a soft gray-green on white, "like the lake in the morning".
+
+  On the first warm Saturday, Reto calls. He is standing on the shore with his two children. "Which color is Lake Aeger?"
+
+  "Red. You can't swim there."
+
+  "For me they all look the same." Reto is colorblind, like about one in twelve men. He had already taken off his shoes.
+
+  Then his mother takes the phone. She cannot read anything at all, because the sun is shining on the screen. "Just gray," she says. "Is that supposed to be writing?"
+
+  You look at the app in your darkened office. It is still beautiful.
+firstTry:
+  component: Decide
+  title: Help for Reto
+  intro: You can change the map today. What do you do?
+  data:
+    scenes:
+      - id: a
+        text: Green and red dots on 40 lakes.
+        choices:
+          - text: Replace red and green with blue and orange.
+            verdict: partial
+            feedback: Better, because most colorblind people can tell these two apart. But what does orange mean? And in the sun, both fade.
+          - text: 'Keep the colors and add a sign: a tick for "swimming allowed", a crossed-out wave for "not allowed", and the word when you tap it.'
+            verdict: strong
+            feedback: Now the shape says it as well. Reto sees it, his mother sees it in the sun, and it works in a black and white printout.
+          - text: 'Add an explanation: "Green = allowed, red = not allowed."'
+            verdict: weak
+            feedback: Reto knows what the colors mean. He cannot see which is which.
+          - text: Offer a special mode for colorblind people in the settings.
+            verdict: weak
+            feedback: He would have to find it first, and it would help neither his mother nor anyone else in the sun.
+    debrief: Color may support a message. It may not be the only one who delivers it. If you take away the color, everything must still be understandable.
+case:
+  company: Stripe rebuilds its colors
+  story: |-
+    Stripe makes software for payments, with a dashboard full of small colored text. In 2019 the designers checked the contrast. Apart from black, not one of their standard colors for small text reached the limit of 4.5:1.
+
+    The obvious solution was to make each color darker until it passed. They tried it. The colors became dark and muddy, and it was hard to tell them apart.
+
+    So they looked for the cause. Common color models calculate brightness differently from how the eye sees it. At the same calculated value, yellow looks lighter than blue. They built a tool that works with *perceived* lightness and created every color in the same steps.
+  question: What can a team do now that it could not do before, apart from having better colors?
+  takeaway: |-
+    It can rely on a simple rule. In the new system, two colors that are at least five steps apart always have enough contrast for small text, whichever colors they are. Nobody has to calculate for each pair any more or know the guidelines by heart.
+
+    This is the difference between a palette and a color *system*. A palette is a collection of nice colors. A system makes the right choice the easy one, even for someone in a hurry who has never heard of contrast.
+  caveat: Stripe describes its own work. How many people could use the dashboard better afterwards is not reported. The limits come from the public accessibility guidelines and do not depend on Stripe.
+  sources:
+    - title: Designing accessible color systems, Stripe
+      url: https://stripe.com/blog/accessible-color-systems
+      checkedOn: 2026-12-26
+practice:
+  - component: FixIt
+    title: A palette for day and night
+    intro: A fictional app that shows what has to be used up. The colors look gentle and fail almost every check, in light and in dark.
+    data:
+      variant: palette
+      brief: Twelve colors, two themes. Start with the text on the background, then the button, then the field border. Try to keep the green character. The checks show you the contrast as you go.
+      debrief: You probably noticed that the button needs a different green in the dark theme, and dark type on it. That is normal. The job stays the same, the value changes. This is why you name colors by their job, such as "action", and not "green 700".
+projectStep:
+  prompt: |-
+    Give your project a palette with jobs, for light and dark. Calculate the contrast of each pair that occurs. The palette tool in this lesson can do it for you, and so can your browser.
+
+    Then find one place in your project where color is the only carrier of a message, and add a second sign.
+  artifact:
+    type: color
+    title: Color palette
+  buildsOn:
+    - "7.1"
+    - "7.3"
+  fields:
+    - id: colors-with-jobs
+      label: Colors with jobs
+      hint: Name by job, value for light, value for dark
+      rows: 7
+    - id: contrast-calculated
+      label: Contrast, calculated
+      hint: Pairs with their numbers, in both themes
+      rows: 6
+    - id: what-is-not-said-by-color-al
+      label: What is not said by color alone
+      hint: Which second sign?
+      rows: 3
+    - id: a-color-i-left-out
+      label: A color I left out
+      hint: Why is it not needed?
+      rows: 2
+  rubric:
+    - Does each color have exactly one job?
+    - Do all text pairs reach at least 4.5:1, in both themes?
+    - Is there a second sign for every status?
+    - Is the action color used only for actions?
+  example: |-
+    **Colors (Paid).** Background #ffffff / #16191d. Text #1a1f24 / #eceff2. Quiet text #59636e / #a3adb8. Action #2b4acb / #a9b8ff. Late #9a3412 / #ffb38a. Received #1d6b43 / #86d9ab.
+
+    **Contrast.** The background and text pairs lie far above 4.5 in both themes. Quiet text: about 6 in light and 7 in dark. White on the action color: about 7. In the dark theme the button gets dark text on light blue, since white failed there.
+
+    **Not by color alone.** An invoice that is late says "12 days late". The color is only an addition. "Received" has a tick.
+
+    **Left out.** A color for "open". Open is the normal state. If everything is colored, nothing stands out. Late is not red but a burnt orange. Red looked like blame, and the interviews were full of shame.
+  exampleWhy: The choice of orange instead of red comes from the research. "Open" gets no color, so that "late" is seen. The failed attempt with white text in the dark theme shows that the numbers were really checked.
+fieldTask:
+  prompt: Set your phone to shades of gray for one hour (look for "color filter" in the settings). Which app can you no longer use properly, and what is missing?
+  minutes: 10
+videos:
+  - id: X55zsNZ9xow
+    title: The Visual Principle of Contrast in UI Design
+    channel: NNgroup
+    minutes: 2.2
+    why: Why contrast leads the eye and helps people read.
+    watchFor: Which kinds of contrast besides color do they name?
+    checkedOn: 2026-12-26
+  - id: UWwNIMHFdW4
+    title: 60-30-10 Color Rule
+    channel: Jesse Showalter
+    minutes: 6.3
+    why: The 60-30-10 rule applied to interfaces.
+    watchFor: Where would you break the rule?
+    checkedOn: 2026-12-26
+readings:
+  - title: Contrast and color accessibility
+    url: https://webaim.org/articles/contrast/
+    publisher: WebAIM
+    why: The limits explained with many examples. The best reference for doubtful cases.
+    checkedOn: 2026-12-26
+  - title: Designing accessible color systems
+    url: https://stripe.com/blog/accessible-color-systems
+    publisher: Stripe
+    why: The whole story of the case, with pictures.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: The brand color is red. What do you have to watch out for?
+    a: "Errors are often red too. Separate the jobs: a different action color, or errors with an icon and text as well."
+  - q: What contrast does normal text need, and what do large text and field borders need?
+    a: 4.5:1 for normal text, 3:1 for large text and for borders and icons that you need in order to use something.
+  - q: A map shows open and closed pools in green and red. What is missing?
+    a: "A second sign: symbol, shape or word. Otherwise colorblind people and people in the sun cannot tell them apart."
+  - q: How do you turn a light theme into a dark one?
+    a: Do not invert it. Very dark gray instead of black, lighter action colors, height through light, and check all contrasts again.
+  - q: A pair has 4.6:1 but is hard to read. How is that possible?
+    a: The number is a lower limit. Thin or small type needs more. Look at it on a real device.
+---
+
+## Color is a job, not a mood
+
+Beginners look for a pretty palette. It is more useful to ask: **what does color have to do in this product?** There are only a few jobs:
+
+- **Background and text.** Ninety percent of the area. Quiet.
+- **Action.** One color that means "you can press here". It is used for *nothing else*.
+- **Status.** Success, warning, error. Rare, so that it is noticed.
+- **Grouping.** For example, categories in a chart.
+- **Character.** What makes the product recognizable.
+
+The most frequent mistake is a color with two jobs. If the brand is red, and errors are red too, every button looks like a problem.
+
+<Table caption="A small palette with jobs. The names describe the job and not the color, so that they still fit in the dark theme." head={["Name", "Light", "Dark", "Job"]} rows={[["Background", "White", "Almost black", "Surface"], ["Text", "Almost black", "Almost white", "Everything that is read"], ["Text, quiet", "Medium gray", "Light gray", "Additions"], ["Action", "Dark green", "Light green", "Buttons, links"], ["Error", "Dark red", "Light red", "Errors only"]]} />
+
+As a rough guide for the amount there is the **60-30-10 rule**: 60 percent background, 30 percent a second quiet color, 10 percent the strong one. The strong color stands out *because* it is rare.
+
+## Contrast is a number
+
+You cannot trust your eye. You sit in front of a good screen, know the text by heart and have good light. So we calculate. **Contrast** compares the brightness of two colors, from 1:1 (the same) to 21:1 (black on white).
+
+The international guidelines for accessibility (WCAG, level AA) ask for:
+
+- **4.5:1** for normal text
+- **3:1** for large text (from about 24 pixels, or 19 if bold)
+- **3:1** for borders of fields, icons and other parts that you need in order to use something
+
+Gray placeholder text and the thin borders of input fields fail most often. Many tools do the calculation for you. In your browser, too, you will find it under the developer tools when you click on a color.
+
+## Never by color alone
+
+About one in twelve men and one in two hundred women have trouble telling certain colors apart. Add bright sun, old projectors, black and white printouts. So always give a second sign:
+
+- Error: red **and** an icon **and** a sentence
+- Link in the text: colored **and** underlined
+- Lines in a chart: colored **and** labeled directly
+
+The test is quick: view your screen in shades of gray. Is anything missing?
+
+## Dark is not the opposite of light
+
+A dark theme is not made by swapping black and white. Three things change:
+
+- **Do not use pure black** with pure white text. This flickers for many people. Take very dark gray and slightly muted white.
+- **Strong colors become lighter.** A dark green that works on white is lost on black.
+- **Height is shown by light**, not by shadow. What is on top is a little lighter. You cannot see a shadow on black.
+
+Check the contrast again for each theme. A palette that passes in light can fail in dark.
+
+Also remember that colors mean different things in different places. In many countries red stands for danger, and in China for luck. On the stock market there, red means rising.
+
+## When not to rely on the number
+
+Passing the limit does not yet make it pleasant. 4.6:1 in thin 12-pixel type is allowed and hard to read. The number is the lower limit, not the target.
+
+And it does not say whether something *looks* right. Yellow and blue with the same calculated lightness do not look equally light. Calculate first, then look.

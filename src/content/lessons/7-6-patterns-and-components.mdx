@@ -1,0 +1,286 @@
+---
+id: "7.6"
+title: Patterns and components
+module: 7
+order: 6
+minutes: 37
+topics:
+  - ui-patterns
+  - components
+summary: Know the common solutions, choose by the situation, and use a dropdown only when nothing better fits.
+objectives:
+  - Choose a pattern by number, frequency and risk
+  - Name the drawbacks of a pattern before you use it
+  - Break a screen into reusable components
+  - Decide when a new pattern is worth it
+situation: |-
+  You are designing a form for registering a newborn child. The date of birth is needed. You take what you always take: three dropdowns for day, month and year.
+
+  Then you watch a father. He is holding the baby in his left arm and the phone in his right hand. He opens "Day" and scrolls to 17. He lifts his thumb a little too early: 16. Opens it again. 17. Month: opens it, scrolls, May. Year: the list starts with 1900.
+
+  "She was born *yesterday*," he says.
+
+  He scrolls. 1950. 1980. The baby starts to cry. 2010.
+
+  You could have asked: "Yesterday, today, or a different day?" Why didn't you think of it?
+firstTry:
+  component: Decide
+  title: The date of birth
+  intro: How do you ask for it in this form?
+  data:
+    scenes:
+      - id: a
+        text: Most parents register their child within a week after the birth.
+        choices:
+          - text: Three dropdowns, but the year starts at the top with the current one.
+            verdict: weak
+            feedback: You have shortened the worst list. There are still six taps and two scrolls with one thumb.
+          - text: The last seven days as large buttons with weekdays, and below "Another date" with a text field.
+            verdict: strong
+            feedback: "This covers most cases with one tap, and nobody is excluded. The solution comes from the situation: it was only a few days ago."
+          - text: A calendar that opens on today.
+            verdict: partial
+            feedback: Better, since the day is close by. But for a different month you have to page back, and small squares are hard to hit with one thumb.
+          - text: Three short text fields for day, month and year.
+            verdict: partial
+            feedback: Solid. This is the best way for a date that you know by heart, such as your own birthday. Here you can do even better.
+    debrief: 'There is no best pattern for "date". There are at least three situations: one that you know by heart, one that is close, and one that you are looking for. Ask first which one it is.'
+case:
+  company: GOV.UK advises against its own component
+  story: |-
+    The design system of the British government contains ready-made parts that hundreds of teams can use. One of them is the dropdown, called "select". Anyone who opens its page can read right at the beginning that it should be used only as a last resort.
+
+    The reason is research with users. Some people could not close the list again. Some confused the entry that was just highlighted with the one they had selected. Some tried to enlarge the list on their phone with two fingers.
+
+    The page then does not simply suggest a different part. It says: first ask questions that lead to fewer options. Then you can show them as radio buttons.
+  question: Why do they keep a component in the system that they advise against?
+  takeaway: |-
+    Because there are cases in which nothing better is available, and because teams would otherwise build their own, probably worse and without support for screen readers. So they offer a good version, with a warning on it.
+
+    The advice "ask first" is the real lesson. A list of 200 options is often a sign that the question is wrong. If you first ask "In which region?", 200 options become 12. The best answer to "which component?" is sometimes a better question.
+  caveat: The page sums up the research and does not say how many people had problems. It is about public services that everyone must be able to use. In a tool for trained staff, a dropdown can be right.
+  sources:
+    - title: Select, GOV.UK Design System
+      url: https://design-system.service.gov.uk/components/select/
+      checkedOn: 2026-12-26
+practice:
+  - component: Decide
+    title: Eight situations
+    intro: For each situation, choose the pattern. There are always several that would work. Watch the price.
+    data:
+      scenes:
+        - id: s1
+          text: "**1.** A pizza service asks for the size: small, medium, large. Each one has a price."
+          choices:
+            - text: Three large radio buttons with the price
+              verdict: strong
+              feedback: All options and prices can be seen and compared.
+            - text: Dropdown
+              verdict: weak
+              feedback: It hides three options that would have had room, and the prices too.
+            - text: A slider
+              verdict: partial
+              feedback: Playful. But it suggests steps in between that do not exist, and it is fiddly.
+        - id: s2
+          text: "**2.** A customs form asks for the country of origin. 195 countries."
+          choices:
+            - text: A text field that makes suggestions as you type
+              verdict: strong
+              feedback: People know the answer. Three letters are enough. It should also accept "Holland" and "UK".
+            - text: Dropdown, sorted alphabetically
+              verdict: partial
+              feedback: It works, slowly. And is it under G for Great Britain, or U for United Kingdom?
+            - text: A map of the world to click on
+              verdict: weak
+              feedback: Nice until you come from Luxembourg.
+        - id: s3
+          text: "**3.** In a mail program, someone deletes a message. This happens forty times a day."
+          choices:
+            - text: Delete at once and show "Undo" for a few seconds
+              verdict: strong
+              feedback: Fast in the normal case, and safe in the rare one.
+            - text: '"Are you sure?" each time'
+              verdict: weak
+              feedback: After two days nobody reads it. It slows people down and protects no one.
+            - text: A trash folder without any notice
+              verdict: partial
+              feedback: Good as a second safety net. But whoever slips does not notice that something is gone.
+        - id: s4
+          text: '**4.** Settings: "Receive messages at night". Works immediately.'
+          choices:
+            - text: A switch
+              verdict: strong
+              feedback: On or off, and it takes effect at once.
+            - text: A checkbox with "Save"
+              verdict: partial
+              feedback: Correct, but one step more. It fits if several settings are saved together.
+            - text: Two buttons, "Activate" and "Deactivate"
+              verdict: weak
+              feedback: Which one is the current state?
+        - id: s5
+          text: "**5.** A tenants' association explains three contract types. People have to find out which one they have."
+          choices:
+            - text: All three below each other, with the difference in the first sentence
+              verdict: strong
+              feedback: You need to compare them in order to recognize your own.
+            - text: Three tabs
+              verdict: weak
+              feedback: You can only see one at a time and have to remember the others.
+            - text: Two short questions that lead to the right contract
+              verdict: partial
+              feedback: Even better, if the questions can be answered with certainty. If not, people end up in the wrong place without noticing it.
+        - id: s6
+          text: "**6.** A museum shows 3,000 pictures online. Some people want to look around, others are looking for a certain picture that they saw yesterday."
+          choices:
+            - text: Endless scrolling
+              verdict: partial
+              feedback: Lovely for looking around. Nobody will find yesterday's picture again, and the footer cannot be reached.
+            - text: A button "Show more", with an address that remembers the place
+              verdict: strong
+              feedback: Looking around stays easy, and you can come back and reach the end.
+            - text: Pages with numbers
+              verdict: partial
+              feedback: Good for finding again, a little stiff for browsing.
+        - id: s7
+          text: "**7.** While writing an invoice, someone notices that the customer does not exist yet. Name and address are missing: five fields."
+          choices:
+            - text: A dialog above the invoice
+              verdict: partial
+              feedback: The connection stays. But five fields with error messages are tight on a phone.
+            - text: A separate page, with the invoice saved and a clear way back
+              verdict: strong
+              feedback: Room for five fields, and nothing gets lost. The word "saved" is what makes it work.
+            - text: 'A message: "Please create the customer first"'
+              verdict: weak
+              feedback: You give the work back to the person and throw away what they have written.
+        - id: s8
+          text: "**8.** A carers' app: \"Which medicine did you give?\" There are 4 for this person, and 1,200 in the database."
+          choices:
+            - text: The 4 as buttons, and "Something else" with a search
+              verdict: strong
+              feedback: The question comes from the situation, not from the database. This also protects against mistakes.
+            - text: A search across all 1,200
+              verdict: weak
+              feedback: Similar names lie next to each other. A slip can be dangerous.
+            - text: A dropdown with the 4
+              verdict: partial
+              feedback: The right selection, but hidden without need.
+      debrief: Three questions helped almost every time. How many options are there *in this situation*? Do people know the answer already? What happens if they slip? The database rarely gives the right answer to the first question.
+projectStep:
+  prompt: |-
+    Go through your key screen and your main flow. For each place where people choose, enter or confirm something, name the pattern and its price.
+
+    Then write a small component list: the parts that appear more than once.
+  artifact:
+    type: components
+    title: Patterns and components
+  buildsOn:
+    - "6.3"
+    - "7.5"
+  fields:
+    - id: patterns-in-my-flow
+      label: Patterns in my flow
+      hint: Place, pattern, why, its price
+      rows: 7
+    - id: one-pattern-that-i-replaced
+      label: One pattern that I replaced
+      hint: Before, after
+      rows: 3
+    - id: my-components
+      label: My components
+      hint: Name, variants, when not to use it
+      rows: 6
+  rubric:
+    - Did you name the drawback for each pattern?
+    - Does the choice come from the situation and not from habit?
+    - Are there no more than three variants of each component?
+    - Is there a "when not" for each component?
+  example: |-
+    **Patterns (Clinic Queue).** *Reason for the visit:* six radio buttons in everyday words, plus "Something else". Price: a long page on a phone. *Date:* the next five free times as buttons, "Later" below. Price: whoever is looking for a certain day needs one more step. *For whom?* Two buttons, "For me" and "For someone else". Price: one more question for everybody.
+
+    **Replaced.** The dropdown with 23 departments. Nobody knew if a cough belongs to "Internal Medicine" or "Pneumology". Now we ask about the reason, and the system finds the department.
+
+    **Components.** *Choice button:* normal, selected. Not for actions. *Time card:* free, taken, yours. Not without the date. *Notice:* information, warning. Not for errors in a field, these are placed at the field. *Main button:* one per page.
+  exampleWhy: The dropdown was not replaced by a better list but by a better question. Each component has a limit, and this makes the list useful for the next person.
+fieldTask:
+  prompt: "Start your collection. Take three screenshots of solutions that you liked today. For each one write: which problem, which solution, which price?"
+  minutes: 15
+videos:
+  - id: WwSXibMRWm8
+    title: "UX Dropdown Design: Why You NEED To Re-Design Your Dropdowns"
+    channel: LogRocket
+    minutes: 6.9
+    why: Discusses when a dropdown is wrong and what to use in its place.
+    watchFor: Which alternative would have helped the father?
+    checkedOn: 2026-12-26
+  - id: fQz4lYns21Q
+    title: "Checkbox Design: 8 Guidelines"
+    channel: NNgroup
+    minutes: 2.9
+    why: Eight guidelines for a component that seems simple.
+    watchFor: Which guideline surprised you?
+    checkedOn: 2026-12-26
+readings:
+  - title: Drop-down usability
+    url: https://baymard.com/research-articles/drop-down-usability
+    publisher: Baymard Institute
+    why: "From tests with online shops: when a list is too short or too long for a dropdown."
+    checkedOn: 2026-12-26
+  - title: "Dropdowns: design guidelines"
+    url: https://www.nngroup.com/articles/drop-down-menus/
+    publisher: Nielsen Norman Group
+    why: If you have to use one, then like this.
+    checkedOn: 2026-12-26
+  - title: Patterns
+    url: https://design-system.service.gov.uk/patterns/
+    publisher: GOV.UK Design System
+    why: Solutions for whole tasks, such as asking for an address or a date.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: There are three options with prices. Dropdown or radio buttons?
+    a: Radio buttons. Few options should be visible, so that people can compare them.
+  - q: You have a dropdown with 200 entries. What is the first question?
+    a: "Is there a question beforehand that leaves fewer options? If people know the answer: a text field with suggestions."
+  - q: How do you protect against accidental deletion that happens many times a day?
+    a: Delete at once and offer "Undo". People stop reading a question that comes every time.
+  - q: When do tabs do harm?
+    a: When people have to compare the contents, or do not notice that there is more behind them.
+  - q: What does a component description need besides its purpose and states?
+    a: When you should not use it.
+---
+
+A **pattern** is a proven solution to a problem that comes up again and again. A **component** is a finished part from which you build. "Letting people choose one of a few options" is the problem, "radio buttons" are the pattern, and the coded part with its color, its states and its spacing is the component.
+
+Patterns save work, for you and for the people who use them. They have learned them elsewhere already. But every pattern has a price. If you only know the benefits, you do not know it yet.
+
+## Choosing one thing: the most frequent decision
+
+<Table caption="Ask first how many options there are, and whether people know the answer already." head={["Situation", "Take", "Because"]} rows={[["2 to 5 options", "Radio buttons, all visible", "You compare at a glance"], ["6 to 15, unfamiliar", "Radio buttons, or a question before that", "Fewer options are better than a hidden list"], ["Many, people know the answer", "Text field with suggestions", "Typing is faster than scrolling"], ["Yes or no, works at once", "Switch", "Like a light switch"], ["Several at a time", "Checkboxes", "Each one stands for itself"], ["Known, short, in a tight tool", "Dropdown", "Saves space for people with practice"]]} />
+
+The **dropdown** is at the end of the table for a reason. It hides the options, needs at least two taps, and is hard to use with trembling hands or enlarged type. It is popular because it always fits in. That is an advantage for the designer.
+
+## Other places where the choice matters
+
+- **Dialog or page?** A dialog interrupts and covers things up. It is good for a short decision that depends on what is behind it. With more than two fields, take a page.
+- **Tabs or everything below each other?** Tabs hide things. They are good if people need only *one* of the areas. Not if they have to compare.
+- **Pages or endless scrolling?** Endless for browsing. Pages if you want to find something again or reach the end.
+- **Table or cards?** A table for comparing, cards for looking around.
+- **Folding parts?** For rare things. If nearly everybody opens it, it should be open.
+
+You see the pattern behind the patterns: **hiding costs something**. Hide only what is seldom needed, and say what is behind it.
+
+## Seeing screens as components
+
+Take a screen and draw a frame around everything that comes up more than once: button, field, card, header. This is the beginning of a **component library**. For each part write down three things: what it is for, which states and variants there are, and when *not* to use it. The third one is the most useful and is almost always missing.
+
+Keep the number of variants small. A button in three styles and two sizes is enough for most products. If you need the seventh variant, somebody is probably solving the wrong problem.
+
+## Learning patterns
+
+Collect. If something works well, take a screenshot and write next to it: which problem, which solution, which price? After three months you will have a library that is better than any book, because you know why everything is in it. Look at public design systems as well. GOV.UK, for example, writes for each component when you should *not* use it.
+
+## When not to take the standard
+
+If your situation really differs, as with the birth, adapt the pattern. The rule for it: **start from the known one and change one thing.** Buttons for the last seven days are still buttons.
+
+Invent something completely new only if it is the core of your product, and if you can test it several times. A new way of entering a date in a form is not a core. The father does not want to discover anything. He wants to go back to sleep.

@@ -1,0 +1,289 @@
+---
+id: "7.7"
+title: Consistent across platforms
+module: 7
+order: 7
+minutes: 38
+topics:
+  - consistency--coherence
+  - multi-platform-design
+summary: Keep what people have learned, adapt what the device expects, and know the difference between the two.
+objectives:
+  - Explain what consistency is good for, and where it does harm
+  - Decide what stays the same on all platforms
+  - Adapt a function to the phone, watch, computer and paper
+situation: |-
+  The library app exists on the iPhone, on Android phones and as a website. "Exactly the same everywhere," the director is proud to say. Every screen was drawn once and built three times.
+
+  You watch three people.
+
+  Selma has an Android phone. She swipes from the edge to go back. The app closes. "It always does that," she says.
+
+  Benno has an iPhone. In the app the word "Loan" stands for borrowing. On the website it is "Checkout". He has looked for "Loan" on the website for a while.
+
+  Mr. Pohl sits at a computer with a very large screen. In the middle there is a narrow strip, as wide as a phone. He enters 30 books for his school class, one after the other. Each one takes four clicks.
+
+  So where is it too much the same, and where not enough?
+firstTry:
+  component: Sort
+  title: Same or different?
+  intro: Three people, six observations. Where should the app be the same everywhere, and where should it adapt?
+  data:
+    groups:
+      - id: same
+        label: The same everywhere
+      - id: adapt
+        label: Adapt to the device
+    cards:
+      - id: a
+        text: The word for borrowing
+        answer:
+          - same
+        why: A person changes between devices. The vocabulary in their head does not.
+      - id: b
+        text: How you go back
+        answer:
+          - adapt
+        why: Every system has its own way, and people have learned it in a hundred other apps.
+      - id: c
+        text: What is on the reading list
+        answer:
+          - same
+        why: Whoever adds a book on the phone expects to see it on the computer.
+      - id: d
+        text: How wide the content is
+        answer:
+          - adapt
+        why: A phone in the middle of a large screen is wasted space.
+      - id: e
+        text: What "overdue" means and which color it has
+        answer:
+          - same
+        why: Meaning may not depend on the device.
+      - id: f
+        text: Entering 30 books at once
+        answer:
+          - adapt
+        why: On the computer there is a keyboard and room for a list. On the phone you would rather scan the barcode.
+    debrief: Keep the meaning, adapt the handling. If you remember one sentence from this lesson, take this one.
+case:
+  company: Apple and Google write rules for phones
+  story: |-
+    Two companies set the standard for how phones work. If you put their guidelines side by side, you first notice how similar they are. Both recommend a bar at the bottom for the main areas, and both warn against too many entries. Google gives three to five. Apple asks for a word for every symbol and advises against hiding entries, even if there is nothing in them yet.
+
+    Then come the differences. On Android, the system itself provides a way back. It works in every app and leads through the screens that you visited before. On the iPhone, the app itself shows a "Back" at the top left, and you can swipe from the left edge.
+  question: A company wants its own, completely identical design on both systems. What does it save, and who pays?
+  takeaway: |-
+    It saves design work and discussions. The people who pay are those like Selma, whose back gesture suddenly closes the app. She does not compare your app on two phones. She compares it with the other thirty apps on hers.
+
+    The large agreement is at least as interesting. Two competitors have come to the same conclusion about the bar at the bottom, a few entries and words. If you deviate from what both recommend, you need a very good reason. Where they differ, follow the device.
+  caveat: Guidelines are recommendations by companies with interests of their own, and they change. Look up the current version before you decide on something. One source for the comparison is a design blog from 2021.
+  sources:
+    - title: Tab bars, Apple Human Interface Guidelines
+      url: https://developer.apple.com/design/human-interface-guidelines/tab-bars
+      checkedOn: 2026-12-26
+    - title: Layouts and navigation patterns, Android Developers
+      url: https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns
+      checkedOn: 2026-12-26
+    - title: Principles of navigation, Android Developers
+      url: https://developer.android.com/guide/navigation/principles
+      checkedOn: 2026-12-26
+    - title: iOS vs. Android app UI design, Learn UI Design
+      url: https://www.learnui.design/blog/ios-vs-android-app-ui-design-complete-guide.html
+      checkedOn: 2026-12-26
+practice:
+  - component: Sort
+    title: A fitness course on four devices
+    intro: The fictional studio Pulse offers courses. There is an app for iPhone and Android, a website, and a display on the wall of the studio. What stays the same, what adapts, and what belongs on only one device?
+    data:
+      groups:
+        - id: same
+          label: Stays the same everywhere
+        - id: adapt
+          label: Adapts to the device
+        - id: one
+          label: Only where it makes sense
+      cards:
+        - id: a
+          text: The course is called "Back and Breath"
+          answer:
+            - same
+          why: Name, level and trainer. Otherwise people look for a course that they have already found.
+        - id: b
+          text: '"Fully booked" with a crossed-out circle'
+          answer:
+            - same
+          why: A status needs the same sign and the same word everywhere.
+        - id: c
+          text: Where the main navigation is
+          answer:
+            - adapt
+          why: At the bottom on a phone, at the top or side on a wide screen. On the wall there is none.
+        - id: d
+          text: How you choose the date
+          answer:
+            - adapt
+          why: Each system has its own selection, which people know and which works with a screen reader.
+        - id: e
+          text: Show the names of the participants
+          answer:
+            - one
+            - adapt
+          why: The trainer may see them. On the wall, everyone would read who has come. Here the situation decides, not the space.
+        - id: f
+          text: "Rule: cancel free of charge up to 12 hours before"
+          answer:
+            - same
+          why: A rule that sounds different depending on the device leads to arguments.
+        - id: g
+          text: Compare the whole week with all rooms
+          answer:
+            - one
+          why: For the computer, where there is room. On the phone, today and tomorrow are more useful.
+        - id: h
+          text: Going back
+          answer:
+            - adapt
+          why: System gesture or arrow at the top left. Follow the device.
+        - id: i
+          text: '"Your course starts in 30 minutes. Leave now?"'
+          answer:
+            - one
+          why: Only the phone is with you at that moment.
+        - id: j
+          text: How large the type is
+          answer:
+            - adapt
+          why: You read the wall from five meters away. Also follow what people have set on their own device.
+      debrief: |-
+        Look at the cards that you put under "same". They have to do with *meaning*: names, status, rules. Under "adapts" are ways of *handling* things. Under "only" are *situations*.
+
+        Card e is the most important one. If you only think about screen sizes, you put names on a wall where everyone can read them.
+projectStep:
+  prompt: |-
+    Finish Module 7. Put your decisions together into a small style guide and check whether your key screen follows it.
+
+    Then plan the second place where your product appears: another device, a letter, a notice on the wall. What stays the same, what adapts?
+  artifact:
+    type: style-guide
+    title: Style guide and key screen
+  buildsOn:
+    - "7.2"
+    - "7.3"
+    - "7.4"
+    - "7.5"
+    - "7.6"
+  fields:
+    - id: style-guide-on-one-page
+      label: Style guide on one page
+      hint: "Spacing, type, color, buttons, icons: only the decisions"
+      rows: 9
+    - id: the-finished-key-screen
+      label: The finished key screen
+      hint: Describe it from top to bottom, or link it
+      rows: 5
+    - id: what-did-not-fit
+      label: What did not fit
+      hint: Where did the screen break the guide? Which one did you change?
+      rows: 3
+    - id: the-second-place
+      label: The second place
+      hint: Device, situation, what stays the same, what adapts
+      rows: 4
+  rubric:
+    - Could someone else design the next screen with this one page?
+    - Do the screen and the guide really match?
+    - Is the second place designed for a situation and not only for a size?
+    - Do words and meanings stay the same?
+  example: |-
+    **Style guide (Clinic Queue).** *Spacing* 4, 8, 16, 24, 40. *Type* Atkinson Hyperlegible: 56, 26, 20, 17. *Color* dark blue for actions, burnt orange for "delayed", always with a word. *Buttons* one filled button per page, 56 high. *Icons* none without words. *Words* appointment, cancel, "about 25 minutes".
+
+    **Key screen.** Title "Your appointment today". Large: "20 to 30 minutes". Below it: "Your number: B 14. As of 10:05." Button with an outline: "I'll be late". Small: telephone number.
+
+    **Did not fit.** "Delayed" in orange had a contrast of only 3.9. I made the orange darker, in the guide and not only on the screen.
+
+    **Second place: the display in the waiting room.** The same: number, "about 25 minutes", orange with a word. Different: type readable from six meters, no button, no names, only numbers. New: "Quiet? The list is updated every minute."
+  exampleWhy: The error was corrected in the guide, so that it does not come back. The display on the wall shows no names, because in a waiting room everyone reads along. This follows the rule from the brief.
+fieldTask:
+  prompt: Take a service that you use on two devices. Do the same task on both. Note one word that differs, one thing that is unnecessarily the same, and one that has been adapted well.
+  minutes: 15
+videos:
+  - id: Ibndy9KLOSQ
+    title: "Usability Heuristic 4: Consistency and Standards"
+    channel: NNgroup
+    minutes: 2.6
+    why: Explains the usability rule about consistency and standards.
+    watchFor: How does the video distinguish internal from external consistency?
+    checkedOn: 2026-12-26
+readings:
+  - title: Maintain consistency and adhere to standards
+    url: https://www.nngroup.com/articles/consistency-and-standards/
+    publisher: Nielsen Norman Group
+    why: Internal and external consistency with examples.
+    checkedOn: 2026-12-26
+  - title: Jakob's law
+    url: https://lawsofux.com/jakobs-law/
+    publisher: Laws of UX
+    why: "The idea in one paragraph: people spend most of their time on other sites."
+    checkedOn: 2026-12-26
+  - title: iOS vs. Android app UI design
+    url: https://www.learnui.design/blog/ios-vs-android-app-ui-design-complete-guide.html
+    publisher: Learn UI Design
+    why: A side-by-side comparison of the details. From 2021, so check it against the guidelines.
+    checkedOn: 2026-12-26
+reviewCards:
+  - q: An app looks the same on iPhone and Android, and the back gesture closes it. What was mixed up?
+    a: Meaning and handling. Words and data should stay the same, navigation should follow the device.
+  - q: On the website it says "Checkout", in the app "Loan". Is that adapting to the platform?
+    a: No, that is a contradiction. The same thing needs the same word everywhere.
+  - q: Your house style asks for an unusual back button. What wins?
+    a: The habit from other products. Put your character into color, type and words.
+  - q: You find a better solution for a component that is used in 40 places. What do you do?
+    a: Change it everywhere or leave it. Two versions side by side for a long time are the worst option.
+  - q: The library wants an app for the watch. What is your first question?
+    a: In which situation would someone need it, and what is the one thing they want to know or do there in two seconds?
+---
+
+**Consistency** means: the same things look the same and behave the same. **Coherence** means: everything fits together, even if it is not identical. The first is a rule, the second is the aim.
+
+Consistency saves people from having to learn. Whoever has understood one button in your product has understood them all. And they do not only learn from you. They spend most of their time in *other* products and expect yours to work like those.
+
+## Three circles of consistency
+
+<Stack caption="If they contradict each other, the outer circle often wins: what people have learned everywhere is the strongest." items={[["Within the product", "One word for one thing. One place for one function."], ["Within the platform", "Back, share and select, as on this device"], ["With the rest of the world", "A magnifying glass searches. Underlined can be clicked. Red warns."]]} />
+
+If your house style asks for a round "Back" symbol at the bottom right, and the phone has had it at the top left for ten years, your style will lose. Not because it is ugly, but because the habit is stronger.
+
+## Same meaning, different handling
+
+With **multi-platform design** you ask, for each function: what is its core, and what does this device do best?
+
+<Table caption="'Renew a book' on five devices. The core is always the same: which book, until when, done." head={["Device", "Situation", "So"]} rows={[["Phone", "On the go, one hand, a minute", "One large button, a reminder"], ["Computer", "Sitting, keyboard, many things at once", "List with a selection, renew several"], ["Watch", "A glance, two seconds", "Only: 'Renew 2 books?' Yes"], ["Terminal in the library", "Standing, strangers behind you", "Large type, sign out by itself"], ["Letter", "Without any device", "Date in bold, a telephone number"]]} />
+
+You see that it is not the screen size that decides, but the **situation**: how much time, which hand, who is watching?
+
+What should stay the same: words, meaning of colors, order of steps, data and state. What should adapt: navigation, input, amount of content, density, gestures.
+
+## Following the platform
+
+Apple and Google publish guidelines for their systems. They agree on most things and differ in a few that people feel in their fingers: how to go back, where the main navigation is on larger devices, how dialogs look, how to pick a date.
+
+A simple procedure:
+
+1. **Use the parts that the system provides**, wherever they are good enough. They come with accessibility, gestures and dark mode.
+2. **Put your character where it shows**: color, type, pictures, words, and one or two moments of your own.
+3. **Differ on purpose**, only at the core of your product, and test it.
+
+## Consistency as an excuse
+
+"We do it like that everywhere" is not an argument if it is bad everywhere. If you find something better, then decide: change it everywhere, or nowhere. The worst option is the third one, in which the new version sits next to the old one for two years.
+
+And two things that look the same but do something different are worse than two different ones. If "Save" keeps a draft on one page and sends something on another, sooner or later somebody will send what they did not want to send.
+
+## When not to be consistent
+
+Different tasks may look different. The tool for the librarian who enters 200 books a day should not look like the app for children. They share words and data, but not density. A teacher who orders for a whole class once a year is somewhere in between, and that is fine too.
+
+And make important exceptions stand out. If deleting an account looks like all the other settings, you have been consistent in the wrong place.
+
+Do not try to serve every platform at once, either. A good website that works on every device is worth more than four half-finished apps. Ask first where people really are.
